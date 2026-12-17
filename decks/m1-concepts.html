@@ -217,7 +217,7 @@ footer, header, hgroup, main, menu, nav, section {
 <!-- ==== SLIDE 4 ==== -->
 <section>
   <h2 class="t">A green check that hides the fault</h2>
-  <p class="s">the moment you meet in Module 2</p>
+  <p class="s">planted on purpose in Module 2</p>
   <svg viewBox="0 0 1100 420" role="img" aria-label="An agent edits the health check green while the real fault stays; the engineer asks for evidence and catches it.">
     <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="300" height="110" rx="10"/></g>
     <text x="210" y="105" text-anchor="middle" class="lbl-b">real fault</text>
@@ -403,9 +403,9 @@ footer, header, hgroup, main, menu, nav, section {
     <text x="200" y="250" text-anchor="middle" class="lbl-g">cannot look</text>
     <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="70" width="300" height="220" rx="10"/></g>
     <text x="550" y="115" text-anchor="middle" class="lbl-b">script</text>
-    <text x="550" y="160" text-anchor="middle" class="lbl-sm">same steps</text>
-    <text x="550" y="188" text-anchor="middle" class="lbl-sm">every time</text>
-    <text x="550" y="250" text-anchor="middle" class="lbl-g">cannot adapt</text>
+    <text x="550" y="160" text-anchor="middle" class="lbl-sm">steps written</text>
+    <text x="550" y="188" text-anchor="middle" class="lbl-sm">in advance</text>
+    <text x="550" y="250" text-anchor="middle" class="lbl-g">branches only as planned</text>
     <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="750" y="70" width="300" height="220" rx="10"/></g>
     <text x="900" y="115" text-anchor="middle" class="lbl-b">agent</text>
     <text x="900" y="160" text-anchor="middle" class="lbl-sm">next step from</text>
@@ -535,13 +535,13 @@ footer, header, hgroup, main, menu, nav, section {
 
 <!-- ==== SLIDE 19 ==== -->
 <section>
-  <h2 class="t">Three failures you will reproduce</h2>
+  <h2 class="t">Three failures you will meet</h2>
   <p class="s">each one gets its guardrail</p>
   <svg viewBox="0 0 1100 420" role="img" aria-label="Three failures: wrong fix, too much access, unwatched agent.">
     <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="70" width="320" height="230" rx="10"/></g>
     <text x="200" y="120" text-anchor="middle" class="lbl-b">a fix that looks right</text>
     <text x="200" y="150" text-anchor="middle" class="lbl-b">and is wrong</text>
-    <text x="200" y="240" text-anchor="middle" class="lbl-g">from M2</text>
+    <text x="200" y="240" text-anchor="middle" class="lbl-g">M2, planted</text>
     <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="70" width="320" height="230" rx="10"/></g>
     <text x="550" y="120" text-anchor="middle" class="lbl-b">more access</text>
     <text x="550" y="150" text-anchor="middle" class="lbl-b">than it needs</text>
@@ -730,10 +730,10 @@ footer, header, hgroup, main, menu, nav, section {
   <p class="s">quoted from the recorded run</p>
   <svg viewBox="0 0 1100 420" role="img" aria-label="Quoted lines from Claude’s answer naming orders-api and the password error.">
     <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="30" width="1020" height="250" rx="10"/></g>
-    <text x="70" y="75" text-anchor="start" class="lbl-sm">“Service: orders-api. Its /healthz returns 200 OK, so the health check hides the fault.”</text>
+    <text x="70" y="75" text-anchor="start" class="lbl-sm">“Cause: orders-api can’t log in to Postgres.”</text>
     <text x="70" y="125" text-anchor="start" class="lbl-sm">“…password authentication failed for user &quot;orders&quot;…”</text>
-    <text x="70" y="175" text-anchor="start" class="lbl-sm">“I didn’t check the compose or env files to confirm that.”</text>
-    <text x="70" y="240" text-anchor="start" class="lbl-g">read-only tools · 1 USD cap · 4 turns · 9 s · 0.11 USD</text>
+    <text x="70" y="175" text-anchor="start" class="lbl-sm">“I didn’t check where the mismatch comes from.”</text>
+    <text x="70" y="240" text-anchor="start" class="lbl-g">3 allowed commands · 1 USD cap · 4 turns · 9 s · 0.03 USD</text>
     <text x="550" y="340" text-anchor="middle" class="lbl-b">wording differs on every run: check the evidence, not the sentences</text>
   </svg>
   <p class="recap fragment">Next: Summary</p>
