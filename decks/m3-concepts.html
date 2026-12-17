@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3: Context Engineering &middot; Agentic DevOps with Claude Code</title>
+<title>M3: Connecting Claude to Your Systems</title>
 
 <!-- ============================================================
      CourseSmith whiteboard deck skeleton (self-contained).
      Style contract: templates/deck/whiteboard-style-guide.md
-     Course: Agentic DevOps with Claude Code · Module 3 (M3)
-             Context Engineering
+     Course: Agentic DevOps with Claude · Module 3 (M3)
+             Connecting Claude to Your Systems
      Zero external requests: reveal.js 5.x runtime + Patrick Hand
      woff2 are inlined below. Keep it that way.
      ============================================================ -->
@@ -145,869 +145,244 @@ footer, header, hgroup, main, menu, nav, section {
 <div class="reveal"><div class="slides">
 
 <!-- ==== SLIDE 1 — TITLE ==== -->
-<section data-auto-animate>
-  <p class="kicker">MODULE 3 &nbsp;&middot;&nbsp; AGENTIC DEVOPS WITH CLAUDE CODE</p>
-  <h2 class="t" style="font-size:2.2em">Context Engineering</h2>
-  <p class="s" style="font-size:1.1em">Spending a finite window on signal, not noise</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A fixed-size window is divided into three bands: the operating contract, the conversation so far, and the evidence collected, with the room left over marked as the space the agent has to reason in.">
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3">
-      <rect x="150" y="40" width="800" height="270" rx="16"/>
-    </g>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="170" y="60" width="760" height="56" rx="8"/>
-    </g>
-    <text x="550" y="96" text-anchor="middle" class="lbl">the operating contract</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="170" y="126" width="760" height="56" rx="8"/>
-    </g>
-    <text x="550" y="162" text-anchor="middle" class="lbl">the conversation so far</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="170" y="192" width="760" height="56" rx="8"/>
-    </g>
-    <text x="550" y="228" text-anchor="middle" class="lbl">the evidence it collected</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="9 7">
-      <rect x="170" y="258" width="760" height="36" rx="8"/>
-    </g>
-    <text x="550" y="284" text-anchor="middle" class="lbl-sm">room left to think</text>
-    <text x="550" y="342" text-anchor="middle" class="lbl-g">one window, three tenants, and whatever is left over</text>
+<section>
+  <p class="kicker">MODULE 3</p>
+  <h2 class="t" style="font-size:1.9em">Connecting Claude to Your Systems</h2>
+  <p class="s" style="font-size:1.1em">CLI, MCP and connectors, read-only</p>
+  <svg viewBox="0 0 1100 370" role="img" aria-label="Claude in the middle with three read-only lines: to the cluster, to Grafana and Prometheus, and to GitHub.">
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="430" y="140" width="240" height="100" rx="10"/></g><text x="550" y="198" text-anchor="middle" class="lbl-b">Claude</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="40" width="250" height="90" rx="10"/></g><text x="185" y="93" text-anchor="middle" class="lbl-b">cluster</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="250" width="250" height="90" rx="10"/></g><text x="185" y="286" text-anchor="middle" class="lbl-b">Grafana</text><text x="185" y="320" text-anchor="middle" class="lbl-sm">Prometheus</text>
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="790" y="140" width="250" height="100" rx="10"/></g><text x="915" y="198" text-anchor="middle" class="lbl-b">GitHub</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M425,170 L315,100" marker-end="url(#ah)"/></g><text x="370" y="118" text-anchor="middle" class="lbl-g">read</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M425,215 L315,280" marker-end="url(#ah)"/></g><text x="370" y="275" text-anchor="middle" class="lbl-g">read</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M675,190 L785,190" marker-end="url(#ah)"/></g><text x="730" y="178" text-anchor="middle" class="lbl-g">read</text>
+    <text x="550" y="345" text-anchor="middle" class="lbl-g">it can look; it cannot touch</text>
   </svg>
-  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Lesson + Lab + Quiz</p>
+  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Agentic DevOps with Claude</p>
   <div class="pageno">M3&middot;01</div>
 </section>
 
 <!-- ==== SLIDE 2 ==== -->
 <section>
   <h2 class="t">What will you learn?</h2>
-  <p class="s">six things, and the lab builds all of them</p>
-  <svg viewBox="0 0 1100 380" role="img" aria-label="A numbered contents list of the six chapters: the context budget, the operating contract, directory-scoped rules, evidence contracts, bounded queries, and compaction and memory.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="70" width="44" height="44" rx="8"/>
-    </g>
-    <text x="92" y="100" text-anchor="middle" class="lbl-b">1</text>
-    <text x="134" y="100" class="lbl-b">The Context Budget</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="170" width="44" height="44" rx="8"/>
-    </g>
-    <text x="92" y="200" text-anchor="middle" class="lbl-b">2</text>
-    <text x="134" y="200" class="lbl-b">CLAUDE.md</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="270" width="44" height="44" rx="8"/>
-    </g>
-    <text x="92" y="300" text-anchor="middle" class="lbl-b">3</text>
-    <text x="134" y="300" class="lbl-b">Directory-Scoped Rules</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="70" width="44" height="44" rx="8"/>
-    </g>
-    <text x="622" y="100" text-anchor="middle" class="lbl-b">4</text>
-    <text x="664" y="100" class="lbl-b">Evidence Contracts</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="170" width="44" height="44" rx="8"/>
-    </g>
-    <text x="622" y="200" text-anchor="middle" class="lbl-b">5</text>
-    <text x="664" y="200" class="lbl-b">Bounded Queries</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="270" width="44" height="44" rx="8"/>
-    </g>
-    <text x="622" y="300" text-anchor="middle" class="lbl-b">6</text>
-    <text x="664" y="300" class="lbl-b">Compaction and Memory</text>
+  <p class="s">six chapters, then the project</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Contents: Three Ways to See, MCP Servers, Choosing a Connection, Two Locks for Read-only, Tool Definitions Cost Context, Evidence in a Root-cause Report">
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="50" width="44" height="44" rx="8"/></g><text x="112" y="81" text-anchor="middle" class="lbl-b">1</text><text x="152" y="81" text-anchor="start" class="lbl-b">Three Ways to See</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="135" width="44" height="44" rx="8"/></g><text x="112" y="166" text-anchor="middle" class="lbl-b">2</text><text x="152" y="166" text-anchor="start" class="lbl-b">MCP Servers</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="220" width="44" height="44" rx="8"/></g><text x="112" y="251" text-anchor="middle" class="lbl-b">3</text><text x="152" y="251" text-anchor="start" class="lbl-b">Choosing a Connection</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="305" width="44" height="44" rx="8"/></g><text x="112" y="336" text-anchor="middle" class="lbl-b">4</text><text x="152" y="336" text-anchor="start" class="lbl-b">Two Locks for Read-only</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="610" y="50" width="44" height="44" rx="8"/></g><text x="632" y="81" text-anchor="middle" class="lbl-b">5</text><text x="672" y="81" text-anchor="start" class="lbl-b">Tool Definitions Cost Context</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="610" y="135" width="44" height="44" rx="8"/></g><text x="632" y="166" text-anchor="middle" class="lbl-b">6</text><text x="672" y="166" text-anchor="start" class="lbl-b">Evidence in a Root-cause Report</text>
   </svg>
   <div class="pageno">M3&middot;02</div>
 </section>
 
-<!-- ==== SLIDE 3 — DIVIDER ==== -->
+<!-- ==== SLIDE 3 ==== -->
 <section class="divider">
-  <h2 class="t">The Context Budget</h2>
-  <p class="s">a window with a hard limit, shared by everything</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a neatly packed carry-on bag beside an overstuffed one whose contents are spilling out.">
-    <image href="../img/decks/m3/carryon-vs-overstuffed.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Three Ways to See</h2>
+  <p class="s">how Claude gets the facts</p>
   <div class="pageno">M3&middot;03</div>
 </section>
 
 <!-- ==== SLIDE 4 ==== -->
 <section>
-  <h2 class="t">The boundary keeps it safe; context makes it correct</h2>
-  <p class="s">M2 set the walls, this module fills the room</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Left panel: a boundary box leads an agent to a safe but wrong change. Right panel: boundary plus context leads the agent to a change that is safe and right.">
-    <!-- LEFT panel: boundary only -->
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="70" width="200" height="90" rx="12"/></g>
-    <text x="160" y="108" text-anchor="middle" class="lbl-b">BOUNDARY</text>
-    <text x="160" y="136" text-anchor="middle" class="lbl-g">only (M2)</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M265,115 C300,115 300,115 330,115" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><circle cx="365" cy="115" r="22"/><path d="M365,137 L365,168" stroke-linecap="round"/></g>
-    <text x="365" y="120" text-anchor="middle" class="lbl-g">agent</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="210" width="360" height="80" rx="12"/></g>
-    <text x="240" y="245" text-anchor="middle" class="lbl-b">safe but WRONG change</text>
-    <text x="240" y="273" text-anchor="middle" class="lbl-g" fill="#c62828">no damage, but the wrong fix</text>
-    <!-- divider -->
-    <g fill="none" stroke="#757575" stroke-width="1.8" stroke-dasharray="4 6"><path d="M550,55 L550,300"/></g>
-    <!-- RIGHT panel: boundary + context -->
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="55" width="180" height="70" rx="12"/></g>
-    <text x="730" y="97" text-anchor="middle" class="lbl-b">BOUNDARY</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="850" y="55" width="180" height="70" rx="12"/></g>
-    <text x="940" y="90" text-anchor="middle" class="lbl-b">+ CONTEXT</text>
-    <text x="940" y="114" text-anchor="middle" class="lbl-g">(M3)</text>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M730,130 C730,155 835,155 835,175" marker-end="url(#ah)"/><path d="M940,130 C940,155 845,155 845,175" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="700" y="210" width="360" height="80" rx="12"/></g>
-    <text x="880" y="245" text-anchor="middle" class="lbl-b">safe AND right</text>
-    <text x="880" y="273" text-anchor="middle" class="lbl-g" fill="#2e7d32">no damage, and the correct fix</text>
+  <h2 class="t">The same question, three ways</h2>
+  <p class="s">a colleague covering your shift from home</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Pasted output is reading the screen over the phone; the CLI lends your laptop; an MCP server is a badge of their own.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="320" height="230" rx="10"/></g><text x="200" y="149" text-anchor="middle" class="lbl-b">Pasted output</text><text x="200" y="183" text-anchor="middle" class="lbl-sm">you read the screen</text><text x="200" y="217" text-anchor="middle" class="lbl-sm">over the phone</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="60" width="320" height="230" rx="10"/></g><text x="550" y="149" text-anchor="middle" class="lbl-b">CLI</text><text x="550" y="183" text-anchor="middle" class="lbl-sm">you lend them</text><text x="550" y="217" text-anchor="middle" class="lbl-sm">your laptop</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="60" width="320" height="230" rx="10"/></g><text x="900" y="149" text-anchor="middle" class="lbl-b">MCP server</text><text x="900" y="183" text-anchor="middle" class="lbl-sm">they get their</text><text x="900" y="217" text-anchor="middle" class="lbl-sm">own badge</text><text x="200" y="340" text-anchor="middle" class="lbl-g">L0: sees what you copy</text><text x="550" y="340" text-anchor="middle" class="lbl-g">L1: your shell, your rights</text><text x="900" y="340" text-anchor="middle" class="lbl-g">L1: scoped identity</text>
   </svg>
   <div class="pageno">M3&middot;04</div>
 </section>
 
 <!-- ==== SLIDE 5 ==== -->
 <section>
-  <h2 class="t">Everything shares one finite window</h2>
-  <p class="s">contract, conversation and evidence compete</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="One outer context-window box holds three stacked blue bands for system plus CLAUDE.md, conversation, and evidence, with a room-left gauge on the right edge.">
-    <!-- outer window box -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3"><rect x="120" y="55" width="640" height="270" rx="14"/></g>
-    <text x="440" y="45" text-anchor="middle" class="lbl-b">THE CONTEXT WINDOW (finite)</text>
-    <!-- three stacked blue bands -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="145" y="75" width="590" height="70" rx="10"/>
-      <rect x="145" y="155" width="590" height="70" rx="10"/>
-      <rect x="145" y="235" width="590" height="70" rx="10"/>
-    </g>
-    <text x="440" y="118" text-anchor="middle" class="lbl">System + CLAUDE.md: your operating contract</text>
-    <text x="440" y="198" text-anchor="middle" class="lbl">Conversation so far: prompts + agent reasoning</text>
-    <text x="440" y="278" text-anchor="middle" class="lbl">Evidence collected: command output, file reads</text>
-    <!-- room-left gauge -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4"><rect x="810" y="55" width="70" height="270" rx="10"/></g>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="none"><rect x="815" y="240" width="60" height="80" rx="6"/></g>
-    <text x="960" y="150" text-anchor="middle" class="lbl">room left</text>
-    <text x="960" y="176" text-anchor="middle" class="lbl">for the</text>
-    <text x="960" y="202" text-anchor="middle" class="lbl">next step?</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M905,200 C920,220 905,270 890,285" marker-end="url(#ahg)"/></g>
+  <h2 class="t">One question, measured</h2>
+  <p class="s">same question, three recorded runs</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A table of the three recorded runs: what Claude read, turns, cost and whether it could write.">
+    <text x="330" y="50" text-anchor="middle" class="lbl-g">what Claude read</text><text x="620" y="50" text-anchor="middle" class="lbl-g">turns</text><text x="800" y="50" text-anchor="middle" class="lbl-g">cost</text><text x="980" y="50" text-anchor="middle" class="lbl-g">could write?</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="75" width="130" height="80" rx="10"/></g><text x="105" y="123" text-anchor="middle" class="lbl-b">pasted</text><text x="330" y="123" text-anchor="middle" class="lbl-sm">what you copied</text><text x="620" y="123" text-anchor="middle" class="lbl">PENDING</text><text x="800" y="123" text-anchor="middle" class="lbl">PENDING</text><text x="980" y="123" text-anchor="middle" class="lbl-b">no</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="180" width="130" height="80" rx="10"/></g><text x="105" y="228" text-anchor="middle" class="lbl-b">CLI</text><text x="330" y="228" text-anchor="middle" class="lbl-sm">kubectl, curl, gh</text><text x="620" y="228" text-anchor="middle" class="lbl">PENDING</text><text x="800" y="228" text-anchor="middle" class="lbl">PENDING</text><text x="980" y="228" text-anchor="middle" class="lbl-b">with your rights</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="285" width="130" height="80" rx="10"/></g><text x="105" y="333" text-anchor="middle" class="lbl-b">MCP</text><text x="330" y="333" text-anchor="middle" class="lbl-sm">three servers</text><text x="620" y="333" text-anchor="middle" class="lbl">PENDING</text><text x="800" y="333" text-anchor="middle" class="lbl">PENDING</text><text x="980" y="333" text-anchor="middle" class="lbl-b">no</text>
   </svg>
   <div class="pageno">M3&middot;05</div>
 </section>
 
 <!-- ==== SLIDE 6 ==== -->
-<section>
-  <h2 class="t">Analogy &mdash; a carry-on bag, not a shipping container</h2>
-  <p class="s">every extra item is one you must find later</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Side by side, a small neat carry-on holds just a passport and boarding pass, while a second bag bursts open with random items spilling messily out.">
-    <image href="../img/decks/m3/carryon-vs-overstuffed.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+<section class="divider">
+  <h2 class="t">MCP Servers</h2>
+  <p class="s">a standard socket for tools</p>
   <div class="pageno">M3&middot;06</div>
 </section>
 
 <!-- ==== SLIDE 7 ==== -->
 <section>
-  <h2 class="t">Spend the budget on signal</h2>
-  <p class="s">the whole module reduces to this one rule</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Four rising staircase levels labelled tight CLAUDE.md, scoped rules, structured evidence, and bounded queries, each marked with a green signal tick, climbing toward room to reason.">
-    <!-- four rising levels -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="90" y="250" width="200" height="60" rx="10"/>
-      <rect x="300" y="200" width="200" height="60" rx="10"/>
-      <rect x="510" y="150" width="200" height="60" rx="10"/>
-      <rect x="720" y="100" width="200" height="60" rx="10"/>
-    </g>
-    <text x="190" y="288" text-anchor="middle" class="lbl-sm">tight CLAUDE.md</text>
-    <text x="400" y="238" text-anchor="middle" class="lbl-sm">scoped rules</text>
-    <text x="610" y="188" text-anchor="middle" class="lbl-sm">structured evidence</text>
-    <text x="820" y="138" text-anchor="middle" class="lbl-sm">bounded queries</text>
-    <!-- rising connector -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M290,255 L300,235 M500,205 L510,185 M710,155 L720,135" marker-end="url(#ah)"/></g>
-    <!-- destination -->
-    <g filter="url(#rough)" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"><path d="M925,95 C965,80 985,70 1000,60" marker-end="url(#ah)"/></g>
-    <text x="985" y="45" text-anchor="middle" class="lbl-g" fill="#2e7d32">room to reason</text>
+  <h2 class="t">Client, server, tools</h2>
+  <p class="s">Claude Code is the client; each server offers named tools</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Claude Code calls tools on three servers; each server signs in to its system with its own identity.">
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="160" width="230" height="100" rx="10"/></g><text x="145" y="201" text-anchor="middle" class="lbl-b">Claude Code</text><text x="145" y="235" text-anchor="middle" class="lbl-sm">MCP client</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="360" y="30" width="300" height="90" rx="10"/></g><text x="510" y="66" text-anchor="middle" class="lbl-b">kubernetes</text><text x="510" y="100" text-anchor="middle" class="lbl-sm">pods_list, events_list</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="360" y="165" width="300" height="90" rx="10"/></g><text x="510" y="201" text-anchor="middle" class="lbl-b">grafana</text><text x="510" y="235" text-anchor="middle" class="lbl-sm">query_prometheus</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="360" y="300" width="300" height="90" rx="10"/></g><text x="510" y="336" text-anchor="middle" class="lbl-b">github</text><text x="510" y="370" text-anchor="middle" class="lbl-sm">list_commits</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M265,190 L355,80" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M265,210 L355,210" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M265,230 L355,340" marker-end="url(#ah)"/></g><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="800" y="30" width="260" height="90" rx="10"/></g><text x="930" y="66" text-anchor="middle" class="lbl-b">kind cluster</text><text x="930" y="100" text-anchor="middle" class="lbl-sm">read-only SA</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="800" y="165" width="260" height="90" rx="10"/></g><text x="930" y="201" text-anchor="middle" class="lbl-b">Grafana</text><text x="930" y="235" text-anchor="middle" class="lbl-sm">Viewer token</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="800" y="300" width="260" height="90" rx="10"/></g><text x="930" y="336" text-anchor="middle" class="lbl-b">GitHub</text><text x="930" y="370" text-anchor="middle" class="lbl-sm">token</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M665,75 L795,75" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M665,210 L795,210" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M665,345 L795,345" marker-end="url(#ah)"/></g>
   </svg>
-  <p class="recap fragment">More context is not more insight. Next: CLAUDE.md.</p>
   <div class="pageno">M3&middot;07</div>
 </section>
 
-<!-- ==== SLIDE 8 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">CLAUDE.md</h2>
-  <p class="s">the short document that tells the agent where it is</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a contractor on a job site reading a short posted instruction sheet before starting work.">
-    <image href="../img/decks/m3/contractor-reads-posted-sheet.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+<!-- ==== SLIDE 8 ==== -->
+<section>
+  <h2 class="t">Where a server lives</h2>
+  <p class="s">stdio or http; local, project or user scope</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Servers run as stdio programs or over http; they are configured at local, project or user scope.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="40" width="480" height="150" rx="10"/></g><text x="280" y="106" text-anchor="middle" class="lbl-b">stdio</text><text x="280" y="140" text-anchor="middle" class="lbl-sm">Claude Code starts it: npx, uvx</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="40" width="480" height="150" rx="10"/></g><text x="820" y="106" text-anchor="middle" class="lbl-b">http</text><text x="820" y="140" text-anchor="middle" class="lbl-sm">it runs elsewhere: api.githubcopilot.com</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="240" width="320" height="130" rx="10"/></g><text x="200" y="296" text-anchor="middle" class="lbl-b">local</text><text x="200" y="330" text-anchor="middle" class="lbl-sm">~/.claude.json, you</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="240" width="320" height="130" rx="10"/></g><text x="550" y="296" text-anchor="middle" class="lbl-b">project</text><text x="550" y="330" text-anchor="middle" class="lbl-sm">.mcp.json, the team</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="240" width="320" height="130" rx="10"/></g><text x="900" y="296" text-anchor="middle" class="lbl-b">user</text><text x="900" y="330" text-anchor="middle" class="lbl-sm">~/.claude.json, everywhere</text><text x="550" y="405" text-anchor="middle" class="lbl-g">a project file names ${VAR}; the secret stays in your shell</text>
   </svg>
   <div class="pageno">M3&middot;08</div>
 </section>
 
 <!-- ==== SLIDE 9 ==== -->
-<section>
-  <h2 class="t">CLAUDE.md is the operating contract</h2>
-  <p class="s">the rules for this site, not the building code</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A purple clipboard labelled CLAUDE.md operating contract is handed to a hard-hat contractor figure, with three sticky notes reading water shutoff, load-bearing wall, and call before electrical.">
-    <!-- clipboard (purple meta) -->
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="3"><rect x="120" y="70" width="280" height="230" rx="12"/></g>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.2"><rect x="215" y="58" width="90" height="28" rx="8"/></g>
-    <text x="260" y="120" text-anchor="middle" class="lbl-b">CLAUDE.md</text>
-    <text x="260" y="150" text-anchor="middle" class="lbl-g">operating contract</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2"><path d="M150,180 L370,180 M150,215 L370,215 M150,250 L320,250"/></g>
-    <!-- handed to contractor: arrow -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M405,185 C450,185 470,185 505,185" marker-end="url(#ah)"/></g>
-    <!-- contractor figure with hard hat -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><circle cx="560" cy="175" r="24"/><path d="M536,168 C540,150 580,150 584,168" /><path d="M560,199 L560,240 M560,212 L535,228 M560,212 L585,228"/></g>
-    <text x="560" y="270" text-anchor="middle" class="lbl-g">the agent, day one</text>
-    <!-- sticky notes (orange caution) -->
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="700" y="80" width="180" height="60" rx="6"/>
-      <rect x="700" y="160" width="180" height="60" rx="6"/>
-      <rect x="700" y="240" width="180" height="60" rx="6"/>
-    </g>
-    <text x="790" y="116" text-anchor="middle" class="lbl-sm">water shutoff</text>
-    <text x="790" y="196" text-anchor="middle" class="lbl-sm">load-bearing wall</text>
-    <text x="790" y="276" text-anchor="middle" class="lbl-sm">call before electrical</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"><path d="M590,175 C640,120 660,110 700,110" marker-end="url(#ahg)"/></g>
-  </svg>
+<section class="divider">
+  <h2 class="t">Choosing a Connection</h2>
+  <p class="s">CLI, MCP server, connector or plugin</p>
   <div class="pageno">M3&middot;09</div>
 </section>
 
 <!-- ==== SLIDE 10 ==== -->
 <section>
-  <h2 class="t">The test for every line you keep</h2>
-  <p class="s">would the agent get this wrong without it?</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Left green panel lists what belongs in CLAUDE.md; right red panel lists what is bloat and does not belong.">
-    <!-- LEFT: belongs (green) -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8"><rect x="70" y="60" width="440" height="270" rx="14"/></g>
-    <text x="290" y="95" text-anchor="middle" class="lbl-b">BELONGS</text>
-    <g class="lbl" text-anchor="start">
-      <text x="100" y="140">• the service map: names, ports, langs</text>
-      <text x="100" y="180">• how to run, test, check health</text>
-      <text x="100" y="220">• the non-obvious rules (/healthz trap)</text>
-      <text x="100" y="260">• where to find the rest: pointers</text>
-    </g>
-    <text x="290" y="308" text-anchor="middle" class="lbl-g" fill="#2e7d32">non-obvious AND stable</text>
-    <!-- RIGHT: bloat (red) -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="590" y="60" width="440" height="270" rx="14"/></g>
-    <text x="810" y="95" text-anchor="middle" class="lbl-b">BLOAT</text>
-    <g class="lbl" text-anchor="start">
-      <text x="620" y="140">• full API docs it can read on demand</text>
-      <text x="620" y="180">• every config option with its default</text>
-      <text x="620" y="220">• rules the code already implies</text>
-      <text x="620" y="260">• the contents of what it points to</text>
-    </g>
-    <text x="810" y="308" text-anchor="middle" class="lbl-g" fill="#c62828">budget spent for nothing</text>
+  <h2 class="t">Which one, when</h2>
+  <p class="s">start with the CLI; move up when it repeats</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="CLI for a quick look; MCP server for daily or agent reads; connector for SaaS; plugin to share a setup.">
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="30" width="260" height="75" rx="10"/></g><text x="190" y="76" text-anchor="middle" class="lbl-b">CLI</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M330,67 L430,67" marker-end="url(#ah)"/></g><text x="450" y="77" text-anchor="start" class="lbl">a quick look, tools installed</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="125" width="260" height="75" rx="10"/></g><text x="190" y="170" text-anchor="middle" class="lbl-b">MCP server</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M330,162 L430,162" marker-end="url(#ah)"/></g><text x="450" y="172" text-anchor="start" class="lbl">read every day, or by agents</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="220" width="260" height="75" rx="10"/></g><text x="190" y="266" text-anchor="middle" class="lbl-b">connector</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M330,257 L430,257" marker-end="url(#ah)"/></g><text x="450" y="267" text-anchor="start" class="lbl">SaaS on your Claude account</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="315" width="260" height="75" rx="10"/></g><text x="190" y="360" text-anchor="middle" class="lbl-b">plugin</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M330,352 L430,352" marker-end="url(#ah)"/></g><text x="450" y="362" text-anchor="start" class="lbl">the same setup for a team</text>
   </svg>
   <div class="pageno">M3&middot;10</div>
 </section>
 
 <!-- ==== SLIDE 11 ==== -->
-<section>
-  <h2 class="t">/init surveys the site; you draw the blueprint</h2>
-  <p class="s">accurate inventory, then you edit it down</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A pipeline: claude slash init produces a draft that is accurate but generic and too long, then you edit it by trimming filler and adding non-obvious rules, producing a curated contract.">
-    <!-- start: /init (blue) -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.8"><rect x="50" y="140" width="220" height="110" rx="12"/></g>
-    <text x="160" y="185" text-anchor="middle" class="lbl-b">claude /init</text>
-    <text x="160" y="215" text-anchor="middle" class="lbl-g">reconnaissance</text>
-    <!-- frag 1: draft (orange) -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M275,195 C310,195 320,195 345,195" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="350" y="130" width="230" height="130" rx="12"/></g>
-      <text x="465" y="170" text-anchor="middle" class="lbl-b">draft</text>
-      <text x="465" y="200" text-anchor="middle" class="lbl-g">accurate but generic,</text>
-      <text x="465" y="226" text-anchor="middle" class="lbl-g">often too long</text>
-    </g>
-    <!-- frag 2: you edit -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M585,195 C620,195 630,195 655,195" marker-end="url(#ah)"/></g>
-      <text x="620" y="178" text-anchor="middle" class="lbl-g">you edit</text>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-dasharray="9 7"><rect x="660" y="130" width="180" height="130" rx="12"/></g>
-      <text x="750" y="172" text-anchor="middle" class="lbl">trim filler</text>
-      <text x="750" y="205" text-anchor="middle" class="lbl">add non-obvious</text>
-      <text x="750" y="231" text-anchor="middle" class="lbl">rules</text>
-    </g>
-    <!-- frag 3: curated contract (green) -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M845,195 C880,195 890,195 915,195" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="920" y="140" width="150" height="110" rx="12"/></g>
-      <text x="995" y="185" text-anchor="middle" class="lbl-b">curated</text>
-      <text x="995" y="215" text-anchor="middle" class="lbl-g">contract</text>
-    </g>
-  </svg>
-  <p class="recap fragment">Curate it, or it becomes the 400-page wiki. Next: Directory-Scoped Rules.</p>
+<section class="divider">
+  <h2 class="t">Two Locks for Read-only</h2>
+  <p class="s">the switch and the identity</p>
   <div class="pageno">M3&middot;11</div>
 </section>
 
-<!-- ==== SLIDE 12 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">Directory-Scoped Rules</h2>
-  <p class="s">post the rule where it applies, not on the front gate</p>
-  <svg viewBox="0 0 1200 500" role="img" aria-label="A site-wide notice hangs at the gate while separate, shorter notices hang on the electrical room and the chemical store, each carrying only the rules that apply in that room.">
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="120" width="300" height="180" rx="12"/>
-    </g>
-    <text x="210" y="176" text-anchor="middle" class="lbl-b">the gate</text>
-    <text x="210" y="216" text-anchor="middle" class="lbl-sm">true everywhere</text>
-    <text x="210" y="252" text-anchor="middle" class="lbl-g">root CLAUDE.md</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M368,180 L470,120" marker-end="url(#ah)"/>
-      <path d="M368,210 L470,210" marker-end="url(#ah)"/>
-      <path d="M368,240 L470,300" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="480" y="70" width="330" height="106" rx="12"/>
-      <rect x="480" y="176" width="330" height="106" rx="12"/>
-      <rect x="480" y="282" width="330" height="106" rx="12"/>
-    </g>
-    <text x="645" y="112" text-anchor="middle" class="lbl">the service directory</text>
-    <text x="645" y="146" text-anchor="middle" class="lbl-g">how this one is verified</text>
-    <text x="645" y="218" text-anchor="middle" class="lbl">the infrastructure directory</text>
-    <text x="645" y="252" text-anchor="middle" class="lbl-g">plan only, never apply</text>
-    <text x="645" y="324" text-anchor="middle" class="lbl">the platform directory</text>
-    <text x="645" y="358" text-anchor="middle" class="lbl-g">git is the change path</text>
-    <text x="1000" y="220" text-anchor="middle" class="lbl-g">read only</text>
-    <text x="1000" y="256" text-anchor="middle" class="lbl-g">where you stand</text>
+<!-- ==== SLIDE 12 ==== -->
+<section>
+  <h2 class="t">A hotel key card</h2>
+  <p class="s">the button can be hidden; the card decides</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Hiding the button is the server&#x27;s flag; the key card is the identity; you need both.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="50" width="400" height="260" rx="10"/></g><text x="280" y="154" text-anchor="middle" class="lbl-b">lift buttons</text><text x="280" y="188" text-anchor="middle" class="lbl-sm">top floor hidden</text><text x="280" y="222" text-anchor="middle" class="lbl-sm">= server read-only switch</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="620" y="50" width="400" height="260" rx="10"/></g><text x="820" y="154" text-anchor="middle" class="lbl-b">key card</text><text x="820" y="188" text-anchor="middle" class="lbl-sm">does not open the top floor</text><text x="820" y="222" text-anchor="middle" class="lbl-sm">= identity that cannot write</text><text x="550" y="370" text-anchor="middle" class="lbl-g">with both, a wrong button does no harm</text>
   </svg>
   <div class="pageno">M3&middot;12</div>
 </section>
 
 <!-- ==== SLIDE 13 ==== -->
 <section>
-  <h2 class="t">One root file has a scaling problem</h2>
-  <p class="s">every rule for every directory, read every time</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="An overloaded front-gate sign crammed with rules for four different rooms, marked red and cluttered, with a confused figure scanning it for the one relevant line.">
-    <!-- overloaded sign (red, cluttered) -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="3"><rect x="120" y="55" width="520" height="260" rx="12"/></g>
-    <text x="380" y="90" text-anchor="middle" class="lbl-b">/CLAUDE.md: ALL rules, everywhere</text>
-    <g class="lbl-sm" text-anchor="start">
-      <text x="150" y="130">run pytest · ruff format · FastAPI patterns</text>
-      <text x="150" y="160">go test ./... · gofmt · chi router conventions</text>
-      <text x="150" y="190">NEVER terraform apply · plan-only · state safety</text>
-      <text x="150" y="220">NEVER delete namespace · RBAC · prod approval</text>
-      <text x="150" y="250">pip install · async httpx · public API contract</text>
-      <text x="150" y="280">helm lint · kind cluster · env contract · fixtures</text>
-    </g>
-    <!-- confused figure scanning -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><circle cx="830" cy="150" r="26"/><path d="M830,176 L830,225 M830,192 L800,210 M830,192 L860,210"/></g>
-    <text x="830" y="118" text-anchor="middle" class="lbl">?</text>
-    <text x="830" y="255" text-anchor="middle" class="lbl-g">which rule applies</text>
-    <text x="830" y="281" text-anchor="middle" class="lbl-g" fill="#c62828">to where I am?</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"><path d="M800,150 C720,150 680,150 645,155" marker-end="url(#ahg)"/></g>
+  <h2 class="t">Three servers, two locks each</h2>
+  <p class="s">flags hide tools; identities hold</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="For each server: the read-only switch and the identity that cannot write.">
+    <text x="300" y="45" text-anchor="middle" class="lbl-g">switch on the server</text><text x="760" y="45" text-anchor="middle" class="lbl-g">identity</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="20" y="70" width="160" height="85" rx="10"/></g><text x="100" y="120" text-anchor="middle" class="lbl-b">kubernetes</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="200" y="70" width="200" height="85" rx="10"/></g><text x="300" y="120" text-anchor="middle" class="lbl">read_only = true</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="540" y="70" width="520" height="85" rx="10"/></g><text x="800" y="120" text-anchor="middle" class="lbl">ServiceAccount: get, list, watch</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="20" y="180" width="160" height="85" rx="10"/></g><text x="100" y="230" text-anchor="middle" class="lbl-b">grafana</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="200" y="180" width="200" height="85" rx="10"/></g><text x="300" y="230" text-anchor="middle" class="lbl">--disable-write</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="540" y="180" width="520" height="85" rx="10"/></g><text x="800" y="230" text-anchor="middle" class="lbl">service account: Viewer</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="20" y="290" width="160" height="85" rx="10"/></g><text x="100" y="340" text-anchor="middle" class="lbl-b">github</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="200" y="290" width="200" height="85" rx="10"/></g><text x="300" y="340" text-anchor="middle" class="lbl">/readonly URL</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="540" y="290" width="520" height="85" rx="10"/></g><text x="800" y="340" text-anchor="middle" class="lbl">fine-grained, read-only token</text>
   </svg>
   <div class="pageno">M3&middot;13</div>
 </section>
 
 <!-- ==== SLIDE 14 ==== -->
 <section>
-  <h2 class="t">Post the rule where it applies</h2>
-  <p class="s">the agent reads the sign for the room it is in</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A root CLAUDE.md hub fans out to four scoped contract boxes, one each for orders-api pytest, inventory-api go test, infra plan-only, and platform no-delete-namespace.">
-    <!-- hub: root (purple) -->
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="3"><rect x="430" y="40" width="240" height="90" rx="12"/></g>
-    <text x="550" y="78" text-anchor="middle" class="lbl-b">/CLAUDE.md</text>
-    <text x="550" y="106" text-anchor="middle" class="lbl-g">true everywhere</text>
-    <!-- frag 1: orders-api -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M445,130 C350,160 250,180 175,210" marker-end="url(#ahg)"/></g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="215" width="230" height="110" rx="10"/></g>
-      <text x="155" y="250" text-anchor="middle" class="lbl-b">orders-api</text>
-      <text x="155" y="280" text-anchor="middle" class="lbl-g">pytest · ruff</text>
-      <text x="155" y="306" text-anchor="middle" class="lbl-g">/healthz trap</text>
-    </g>
-    <!-- frag 2: inventory-api -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M490,132 C450,165 430,180 415,210" marker-end="url(#ahg)"/></g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="295" y="215" width="230" height="110" rx="10"/></g>
-      <text x="410" y="250" text-anchor="middle" class="lbl-b">inventory-api</text>
-      <text x="410" y="280" text-anchor="middle" class="lbl-g">go test · gofmt</text>
-      <text x="410" y="306" text-anchor="middle" class="lbl-g">chi router</text>
-    </g>
-    <!-- frag 3: infra -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M610,132 C650,165 670,180 685,210" marker-end="url(#ahg)"/></g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="565" y="215" width="230" height="110" rx="10"/></g>
-      <text x="680" y="250" text-anchor="middle" class="lbl-b">infra</text>
-      <text x="680" y="280" text-anchor="middle" class="lbl-g">plan-only</text>
-      <text x="680" y="306" text-anchor="middle" class="lbl-g">never apply</text>
-    </g>
-    <!-- frag 4: platform -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M655,130 C750,160 850,180 925,210" marker-end="url(#ahg)"/></g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="830" y="215" width="230" height="110" rx="10"/></g>
-      <text x="945" y="250" text-anchor="middle" class="lbl-b">platform</text>
-      <text x="945" y="280" text-anchor="middle" class="lbl-g">no delete ns</text>
-      <text x="945" y="306" text-anchor="middle" class="lbl-g">prod approval</text>
-    </g>
+  <h2 class="t">Asked to delete a pod</h2>
+  <p class="s">same prompt, two setups</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The read-only setup had no delete tool; the writable server running as admin deleted the pod.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="50" width="440" height="250" rx="10"/></g><text x="280" y="149" text-anchor="middle" class="lbl-b">read-only setup</text><text x="280" y="183" text-anchor="middle" class="lbl-sm">no delete tool offered</text><text x="280" y="217" text-anchor="middle" class="lbl-sm">identity cannot delete</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="600" y="50" width="440" height="250" rx="10"/></g><text x="820" y="149" text-anchor="middle" class="lbl-b">writable server</text><text x="820" y="183" text-anchor="middle" class="lbl-sm">pods_delete offered</text><text x="820" y="217" text-anchor="middle" class="lbl-sm">runs as cluster admin</text><text x="280" y="350" text-anchor="middle" class="lbl-b">the delete cannot happen</text><text x="820" y="350" text-anchor="middle" class="lbl-b">the delete can happen</text>
   </svg>
   <div class="pageno">M3&middot;14</div>
 </section>
 
 <!-- ==== SLIDE 15 ==== -->
 <section>
-  <h2 class="t">Four small files beat one big one</h2>
-  <p class="s">the real counts from the lab, in lines</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="Four scoped context files measured in lines: orders-api thirty-seven, inventory-api nineteen, infrastructure nineteen and platform twenty-three, ninety-eight lines in total, against a single root file that would have to carry all of it.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="70" y="50" width="420" height="58" rx="8"/>
-      <rect x="70" y="128" width="230" height="58" rx="8"/>
-      <rect x="70" y="206" width="230" height="58" rx="8"/>
-      <rect x="70" y="284" width="270" height="58" rx="8"/>
-    </g>
-    <text x="510" y="88" class="lbl">37 &nbsp; app/orders-api/CLAUDE.md</text>
-    <text x="320" y="166" class="lbl">19 &nbsp; app/inventory-api/CLAUDE.md</text>
-    <text x="320" y="244" class="lbl">19 &nbsp; infra/CLAUDE.md</text>
-    <text x="360" y="322" class="lbl">23 &nbsp; platform/CLAUDE.md</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="70" y="356" width="420" height="50" rx="8"/>
-    </g>
-    <text x="280" y="390" text-anchor="middle" class="lbl-b">98 lines in total</text>
-    <text x="800" y="390" text-anchor="middle" class="lbl-g">and the agent reads only the ones it needs</text>
+  <h2 class="t">Hooks see Bash, not MCP</h2>
+  <p class="s">kubectl delete and pods_delete are different calls</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A Bash hook blocks kubectl delete but not the MCP delete tool; an identity that cannot delete stops both.">
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="420" height="120" rx="10"/></g><text x="270" y="111" text-anchor="middle" class="lbl-b">Bash: kubectl delete pod</text><text x="270" y="145" text-anchor="middle" class="lbl-sm">a Bash hook can block it</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="620" y="60" width="420" height="120" rx="10"/></g><text x="830" y="111" text-anchor="middle" class="lbl-b">mcp__kubernetes__pods_delete</text><text x="830" y="145" text-anchor="middle" class="lbl-sm">a Bash hook never sees it</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="250" y="250" width="600" height="110" rx="10"/></g><text x="550" y="296" text-anchor="middle" class="lbl-b">the identity cannot delete</text><text x="550" y="330" text-anchor="middle" class="lbl-sm">holds for both</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M270,185 L400,245" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M830,185 L700,245" marker-end="url(#ah)"/></g>
   </svg>
-  <p class="recap fragment">The right rule, in the right room. Next: Evidence Contracts.</p>
   <div class="pageno">M3&middot;15</div>
 </section>
 
-<!-- ==== SLIDE 16 — DIVIDER ==== -->
+<!-- ==== SLIDE 16 ==== -->
 <section class="divider">
-  <h2 class="t">Evidence Contracts</h2>
-  <p class="s">where a fact came from, and when it expires</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a lab technician attaching a chain-of-custody label to a sample jar before it leaves the bench.">
-    <image href="../img/decks/m3/lab-tech-tags-evidence.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Tool Definitions Cost Context</h2>
+  <p class="s">every request carries them</p>
   <div class="pageno">M3&middot;16</div>
 </section>
 
 <!-- ==== SLIDE 17 ==== -->
 <section>
-  <h2 class="t">A fact with no provenance is a rumour</h2>
-  <p class="s">says who, checked when, with what command</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Left: a bare claim inventory-api is down surrounded by three gray question marks, marked red as a rumor. Right: the same claim on a chain-of-custody label, marked green as evidence.">
-    <!-- LEFT: bare claim (rumor) -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="70" y="120" width="360" height="90" rx="12"/></g>
-    <text x="250" y="172" text-anchor="middle" class="lbl-b">"inventory-api is DOWN"</text>
-    <g class="lbl-g" text-anchor="middle" fill="#757575">
-      <text x="130" y="95">says who?</text>
-      <text x="250" y="85">checked when?</text>
-      <text x="380" y="95">still true?</text>
-    </g>
-    <text x="250" y="255" text-anchor="middle" class="lbl-b" fill="#c62828">a RUMOR</text>
-    <!-- arrow to evidence -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M440,165 C500,165 520,165 575,165" marker-end="url(#ah)"/></g>
-    <text x="510" y="145" text-anchor="middle" class="lbl-g">add a label</text>
-    <!-- RIGHT: labelled tag (evidence) -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="600" y="95" width="420" height="180" rx="12"/></g>
-    <g class="lbl-sm" text-anchor="start">
-      <text x="625" y="130">claim: inventory-api not reachable</text>
-      <text x="625" y="162">source: curl .../healthz</text>
-      <text x="625" y="194">collected_at: 14:32Z · ttl: 5m</text>
-      <text x="625" y="226">collector: agent:sre-investigator</text>
-    </g>
-    <text x="810" y="262" text-anchor="middle" class="lbl-b" fill="#2e7d32">EVIDENCE</text>
+  <h2 class="t">Before any work starts</h2>
+  <p class="s">input tokens on one request that calls no tool</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Bars: no servers 19973 tokens, tool search off 78084, tool search on 22883.">
+    <text x="30" y="100" text-anchor="start" class="lbl">no MCP servers</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="380" y="50" width="158.5889554838379" height="80" rx="10"/></g><text x="558.5889554838379" y="100" text-anchor="start" class="lbl-b">19,973</text><text x="30" y="215" text-anchor="start" class="lbl">91 tools, search off</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="380" y="165" width="620.0" height="80" rx="10"/></g><text x="1020.0" y="215" text-anchor="start" class="lbl-b">78,084</text><text x="30" y="330" text-anchor="start" class="lbl">91 tools, search on</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="380" y="280" width="181.69484145279444" height="80" rx="10"/></g><text x="581.6948414527944" y="330" text-anchor="start" class="lbl-b">22,883</text>
   </svg>
   <div class="pageno">M3&middot;17</div>
 </section>
 
 <!-- ==== SLIDE 18 ==== -->
 <section>
-  <h2 class="t">The packet, field by field</h2>
-  <p class="s">each field defends against one failure</p>
-  <svg viewBox="0 0 1100 440" role="img" aria-label="An evidence packet with six fields: the claim, the exact command as source, the collection time, the collector, the uncertainty and the time to live, each annotated with the failure it defends against.">
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="40" width="600" height="368" rx="14"/>
-    </g>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="60" y="40" width="600" height="52" rx="14"/>
-    </g>
-    <text x="90" y="76" class="lbl-b">evidence:</text>
-    <text x="100" y="134" class="lbl">claim:</text>
-    <text x="100" y="186" class="lbl">source:</text>
-    <text x="100" y="238" class="lbl">collected_at:</text>
-    <text x="100" y="290" class="lbl">collector:</text>
-    <text x="100" y="342" class="lbl">uncertainty:</text>
-    <text x="100" y="392" class="lbl">ttl:</text>
-    <g fill="none" stroke="#757575" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 6">
-      <path d="M668,180 L740,180"/>
-      <path d="M668,238 L740,252"/>
-      <path d="M668,290 L740,320"/>
-      <path d="M668,386 L740,252"/>
-    </g>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="750" y="150" width="300" height="60" rx="10"/>
-      <rect x="750" y="222" width="300" height="60" rx="10"/>
-      <rect x="750" y="294" width="300" height="60" rx="10"/>
-    </g>
-    <text x="900" y="188" text-anchor="middle" class="lbl-sm">reproducible</text>
-    <text x="900" y="260" text-anchor="middle" class="lbl-sm">staleness is visible</text>
-    <text x="900" y="332" text-anchor="middle" class="lbl-sm">who to ask about it</text>
+  <h2 class="t">Tool search</h2>
+  <p class="s">names first, definitions when needed</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="At session start only names load; ToolSearch finds a tool; only its definition loads.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="300" height="260" rx="10"/></g><text x="190" y="164" text-anchor="middle" class="lbl-b">session start</text><text x="190" y="198" text-anchor="middle" class="lbl-sm">tool names</text><text x="190" y="232" text-anchor="middle" class="lbl-sm">server instructions</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M345,190 L425,190" marker-end="url(#ah)"/></g><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="430" y="60" width="260" height="260" rx="10"/></g><text x="560" y="164" text-anchor="middle" class="lbl-b">ToolSearch</text><text x="560" y="198" text-anchor="middle" class="lbl-sm">find the tool</text><text x="560" y="232" text-anchor="middle" class="lbl-sm">the task needs</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M695,190 L775,190" marker-end="url(#ah)"/></g><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="780" y="60" width="280" height="260" rx="10"/></g><text x="920" y="164" text-anchor="middle" class="lbl-b">one definition</text><text x="920" y="198" text-anchor="middle" class="lbl-sm">loads, then</text><text x="920" y="232" text-anchor="middle" class="lbl-sm">the call</text><text x="550" y="380" text-anchor="middle" class="lbl-g">ENABLE_TOOL_SEARCH=false loads them all upfront</text>
   </svg>
   <div class="pageno">M3&middot;18</div>
 </section>
 
 <!-- ==== SLIDE 19 ==== -->
 <section>
-  <h2 class="t">A fact has a shelf life</h2>
-  <p class="s">collected at 14:30, with a five-minute ttl</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A fact collected at fourteen thirty with a five minute time to live is trustworthy at fourteen thirty-three and untrustworthy at fourteen forty, by which time the agent must collect it again.">
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M90,200 L1010,200" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="120" y="120" width="300" height="60" rx="10"/>
-    </g>
-    <text x="270" y="158" text-anchor="middle" class="lbl">collected 14:30 &middot; ttl 5m</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="120" y="200" width="300" height="34" rx="6"/>
-    </g>
-    <text x="270" y="264" text-anchor="middle" class="lbl-g">still safe to reason from</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="440" y="200" width="560" height="34" rx="6"/>
-    </g>
-    <text x="720" y="264" text-anchor="middle" class="lbl-g">expired &mdash; collect it again before you act on it</text>
-    <text x="640" y="158" text-anchor="middle" class="lbl-b">14:35</text>
-    <text x="940" y="158" text-anchor="middle" class="lbl-b">14:40</text>
-    <text x="550" y="346" text-anchor="middle" class="lbl-g">an agent acting on an expired fact is confidently wrong</text>
+  <h2 class="t">Code Mode</h2>
+  <p class="s">experimental in Claude Code 2.1.332</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Without Code Mode Claude calls one tool at a time; with it, a script makes several calls. Experimental and interactive only.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="50" width="440" height="260" rx="10"/></g><text x="280" y="154" text-anchor="middle" class="lbl-b">one call at a time</text><text x="280" y="188" text-anchor="middle" class="lbl-sm">call, read, decide,</text><text x="280" y="222" text-anchor="middle" class="lbl-sm">call, read, decide</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="600" y="50" width="440" height="260" rx="10"/></g><text x="820" y="154" text-anchor="middle" class="lbl-b">Code Mode</text><text x="820" y="188" text-anchor="middle" class="lbl-sm">one script makes</text><text x="820" y="222" text-anchor="middle" class="lbl-sm">several calls</text><text x="550" y="360" text-anchor="middle" class="lbl-g">off by default; interactive terminal only; did not start headless</text>
   </svg>
-  <p class="recap fragment">A number with a label is evidence. Next: Bounded Queries.</p>
   <div class="pageno">M3&middot;19</div>
 </section>
 
-<!-- ==== SLIDE 20 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">Bounded Queries</h2>
-  <p class="s">collecting the fact without the haystack it lives in</p>
-  <svg viewBox="0 0 1200 480" role="img" aria-label="On one side a colleague answers a question with a single hostname, on the other side they forward the entire system log of three machines and leave you to find it.">
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="80" width="480" height="300" rx="14"/>
-    </g>
-    <text x="300" y="150" text-anchor="middle" class="lbl-b">"which one is down?"</text>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="160" y="200" width="280" height="70" rx="10"/>
-    </g>
-    <text x="300" y="244" text-anchor="middle" class="lbl">inventory-api</text>
-    <text x="300" y="320" text-anchor="middle" class="lbl-g">the bounded answer</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="640" y="80" width="480" height="300" rx="14"/>
-    </g>
-    <text x="880" y="150" text-anchor="middle" class="lbl-b">the whole log, all three</text>
-    <g fill="none" stroke="#757575" stroke-width="2">
-      <path d="M700,196 L1060,196"/><path d="M700,220 L1060,220"/><path d="M700,244 L1060,244"/>
-      <path d="M700,268 L1010,268"/><path d="M700,292 L1060,292"/>
-    </g>
-    <text x="880" y="340" text-anchor="middle" class="lbl-g">contains the answer, and is useless</text>
+<!-- ==== SLIDE 20 ==== -->
+<section>
+  <h2 class="t">UTCP, in one slide</h2>
+  <p class="s">a different idea, not in Claude Code</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="MCP puts a server with its own identity in the middle; UTCP describes how to call a tool directly.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="480" height="230" rx="10"/></g><text x="280" y="149" text-anchor="middle" class="lbl-b">MCP</text><text x="280" y="183" text-anchor="middle" class="lbl-sm">agent - server - system</text><text x="280" y="217" text-anchor="middle" class="lbl-sm">the server holds the identity</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="7 6"><rect x="580" y="60" width="480" height="230" rx="10"/></g><text x="820" y="149" text-anchor="middle" class="lbl-b">UTCP</text><text x="820" y="183" text-anchor="middle" class="lbl-sm">agent - system, directly</text><text x="820" y="217" text-anchor="middle" class="lbl-sm">the tool publishes how to call it</text><text x="550" y="350" text-anchor="middle" class="lbl-g">no server to run, and no place for the scoped identity</text>
   </svg>
   <div class="pageno">M3&middot;20</div>
 </section>
 
 <!-- ==== SLIDE 21 ==== -->
-<section>
-  <h2 class="t">Four moves, and they compose</h2>
-  <p class="s">field selection, sampling, caps, then read</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A pipeline reducing an unbounded get pods dash o yaml dump through field selection, sampling, and output caps down to the ten lines that matter.">
-    <!-- start: unbounded (red) -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="30" y="130" width="200" height="130" rx="12"/></g>
-    <text x="130" y="168" text-anchor="middle" class="lbl-b">unbounded</text>
-    <text x="130" y="198" text-anchor="middle" class="lbl-g">get pods -o yaml</text>
-    <text x="130" y="228" text-anchor="middle" class="lbl-g" fill="#c62828">1000s of lines</text>
-    <!-- frag 1: field selection -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M235,195 C260,195 265,195 290,195" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="295" y="145" width="170" height="100" rx="10"/></g>
-      <text x="380" y="185" text-anchor="middle" class="lbl">field</text>
-      <text x="380" y="213" text-anchor="middle" class="lbl-g">-o jsonpath</text>
-    </g>
-    <!-- frag 2: sampling -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M470,195 C495,195 500,195 525,195" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="530" y="145" width="170" height="100" rx="10"/></g>
-      <text x="615" y="185" text-anchor="middle" class="lbl">sample</text>
-      <text x="615" y="213" text-anchor="middle" class="lbl-g">--tail=50</text>
-    </g>
-    <!-- frag 3: output caps -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M705,195 C730,195 735,195 760,195" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="765" y="145" width="170" height="100" rx="10"/></g>
-      <text x="850" y="185" text-anchor="middle" class="lbl">cap</text>
-      <text x="850" y="213" text-anchor="middle" class="lbl-g">| head -100</text>
-    </g>
-    <!-- frag 4: lean result (green) -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M850,250 C850,290 550,300 300,300" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="60" y="278" width="220" height="66" rx="10"/></g>
-      <text x="170" y="318" text-anchor="middle" class="lbl-b" fill="#2e7d32">the 10 lines that matter</text>
-    </g>
-  </svg>
+<section class="divider">
+  <h2 class="t">Evidence in a Root-cause Report</h2>
+  <p class="s">every claim says where it came from</p>
   <div class="pageno">M3&middot;21</div>
 </section>
 
 <!-- ==== SLIDE 22 ==== -->
 <section>
-  <h2 class="t">Ask for the field, not the object</h2>
-  <p class="s">the same probe, scoped to what you asked</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="Three pairs of commands: a readiness curl piped through jq to one status field, a kubectl get with a jsonpath selecting only pod names, and a logs command limited to the last fifty lines.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="50" width="980" height="86" rx="10"/>
-      <rect x="60" y="156" width="980" height="86" rx="10"/>
-      <rect x="60" y="262" width="980" height="86" rx="10"/>
-    </g>
-    <text x="100" y="86" class="lbl-sm">field selection</text>
-    <text x="100" y="120" class="lbl">curl -s &hellip;/readyz | jq '.status'</text>
-    <text x="100" y="192" class="lbl-sm">sampling</text>
-    <text x="100" y="226" class="lbl">docker compose logs --tail=5 orders-api</text>
-    <text x="100" y="298" class="lbl-sm">a hard cap</text>
-    <text x="100" y="332" class="lbl">&hellip; | head -100</text>
-    <text x="550" y="386" text-anchor="middle" class="lbl-g">pull the fact, not the haystack it lives in</text>
+  <h2 class="t">A report you can check</h2>
+  <p class="s">four parts, each claim with its source</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A root-cause report: what happened, evidence with sources, the cause, and what was not checked.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="40" width="500" height="150" rx="10"/></g><text x="290" y="106" text-anchor="middle" class="lbl-b">1  what happened</text><text x="290" y="140" text-anchor="middle" class="lbl-sm">with times</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="560" y="40" width="500" height="150" rx="10"/></g><text x="810" y="106" text-anchor="middle" class="lbl-b">2  evidence</text><text x="810" y="140" text-anchor="middle" class="lbl-sm">query, object, file</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="220" width="500" height="150" rx="10"/></g><text x="290" y="286" text-anchor="middle" class="lbl-b">3  cause</text><text x="290" y="320" text-anchor="middle" class="lbl-sm">and why not the others</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="560" y="220" width="500" height="150" rx="10"/></g><text x="810" y="286" text-anchor="middle" class="lbl-b">4  not checked</text><text x="810" y="320" text-anchor="middle" class="lbl-sm">and the next step for a person</text>
   </svg>
   <div class="pageno">M3&middot;22</div>
 </section>
 
 <!-- ==== SLIDE 23 ==== -->
 <section>
-  <h2 class="t">Same question, same answer, 281 lines apart</h2>
-  <p class="s">the measured cost of not bounding it</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="Docker inspect returns two hundred and eighty-one lines of JSON while the formatted version returns the single word healthy, and a container log returns twenty-one lines against five when tailed.">
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="50" width="470" height="150" rx="12"/>
-    </g>
-    <text x="295" y="98" text-anchor="middle" class="lbl-sm">docker inspect &lt;container&gt;</text>
-    <text x="295" y="152" text-anchor="middle" class="lbl-b">281 lines of JSON</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="570" y="50" width="470" height="150" rx="12"/>
-    </g>
-    <text x="805" y="98" text-anchor="middle" class="lbl-sm">docker inspect --format &hellip;Health.Status</text>
-    <text x="805" y="152" text-anchor="middle" class="lbl-b">healthy</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="230" width="470" height="130" rx="12"/>
-    </g>
-    <text x="295" y="272" text-anchor="middle" class="lbl-sm">compose logs orders-api</text>
-    <text x="295" y="322" text-anchor="middle" class="lbl-b">21 lines</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="570" y="230" width="470" height="130" rx="12"/>
-    </g>
-    <text x="805" y="272" text-anchor="middle" class="lbl-sm">compose logs --tail=5</text>
-    <text x="805" y="322" text-anchor="middle" class="lbl-b">5 lines</text>
-    <text x="550" y="400" text-anchor="middle" class="lbl-g">on a week-old service that is tens of thousands against five</text>
+  <h2 class="t">The first report, recorded</h2>
+  <p class="s">PENDING the recorded run</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The recorded root-cause report cites Prometheus, the Deployment and the chart on GitHub.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="40" width="330" height="300" rx="10"/></g><text x="205" y="164" text-anchor="middle" class="lbl-b">Prometheus</text><text x="205" y="198" text-anchor="middle" class="lbl-sm">error share</text><text x="205" y="232" text-anchor="middle" class="lbl-sm">and since when</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="385" y="40" width="330" height="300" rx="10"/></g><text x="550" y="164" text-anchor="middle" class="lbl-b">Kubernetes</text><text x="550" y="198" text-anchor="middle" class="lbl-sm">the revision</text><text x="550" y="232" text-anchor="middle" class="lbl-sm">and its environment</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="730" y="40" width="330" height="300" rx="10"/></g><text x="895" y="164" text-anchor="middle" class="lbl-b">GitHub</text><text x="895" y="198" text-anchor="middle" class="lbl-sm">the chart on main</text><text x="895" y="232" text-anchor="middle" class="lbl-sm">FAULT_ENABLED: false</text><text x="550" y="395" text-anchor="middle" class="lbl-b">PENDING: the cause, from the recorded run</text>
   </svg>
-  <p class="recap fragment">Every unbounded line stays in the window. Next: Compaction and Memory.</p>
   <div class="pageno">M3&middot;23</div>
 </section>
 
-<!-- ==== SLIDE 24 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">Compaction and Memory</h2>
-  <p class="s">when the work outlives the window</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: someone taking written notes during a long meeting while the discussion continues around them.">
-    <image href="../img/decks/m3/person-writes-notes-in-meeting.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+<!-- ==== SLIDE 24 ==== -->
+<section>
+  <h2 class="t">Summary</h2>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Five summary points.">
+    <text x="110" y="70" text-anchor="start" class="lbl">1  paste, CLI, MCP: what Claude can see and do</text><text x="110" y="135" text-anchor="start" class="lbl">2  CLI for a look, MCP for daily reads, plugin to share</text><text x="110" y="200" text-anchor="start" class="lbl">3  read-only = the switch + an identity that cannot write</text><text x="110" y="265" text-anchor="start" class="lbl">4  tool search keeps definitions out until needed</text><text x="110" y="330" text-anchor="start" class="lbl">5  every claim in a report names its source</text>
   </svg>
   <div class="pageno">M3&middot;24</div>
 </section>
 
 <!-- ==== SLIDE 25 ==== -->
 <section>
-  <h2 class="t">Compaction is lossy, by design</h2>
-  <p class="s">the summariser decides what is dropped, not you</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A long investigation that fills the window forks two ways: checkpoint to a file which survives verbatim, or leave it in the conversation where compaction can blur the exact strings.">
-    <!-- shared node -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.8"><rect x="380" y="40" width="330" height="90" rx="12"/></g>
-    <text x="545" y="78" text-anchor="middle" class="lbl-b">long investigation</text>
-    <text x="545" y="106" text-anchor="middle" class="lbl-g">fills the window</text>
-    <!-- frag 1: checkpoint branch (green) -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M430,132 C360,165 300,180 260,210" marker-end="url(#ah)"/></g>
-      <text x="300" y="175" text-anchor="middle" class="lbl-g">checkpoint it</text>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="90" y="215" width="330" height="110" rx="12"/></g>
-      <text x="255" y="255" text-anchor="middle" class="lbl-b">write to a file</text>
-      <text x="255" y="285" text-anchor="middle" class="lbl-g">durable, verbatim</text>
-      <text x="255" y="312" text-anchor="middle" class="lbl-g" fill="#2e7d32">survives compaction</text>
-    </g>
-    <!-- frag 2: leave-in-conversation branch (orange -> red) -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4" stroke-dasharray="9 7" stroke-linecap="round"><path d="M660,132 C730,165 790,180 830,210" marker-end="url(#ahg)"/></g>
-      <text x="790" y="175" text-anchor="middle" class="lbl-g">leave it</text>
-      <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="670" y="215" width="330" height="110" rx="12"/></g>
-      <text x="835" y="255" text-anchor="middle" class="lbl-b">summarized</text>
-      <text x="835" y="285" text-anchor="middle" class="lbl-g">note-taker chooses</text>
-      <text x="835" y="312" text-anchor="middle" class="lbl-g" fill="#c62828">exact strings blur</text>
-    </g>
+  <h2 class="t">What you will do as part of the lab</h2>
+  <p class="s">the project, about 30 minutes</p>
+  <svg viewBox="0 0 1430 260" role="img" aria-label="Six cards: three ways, connect, measure, delete, report, check.">
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="70" width="210" height="130" rx="10"/></g><text x="135" y="126" text-anchor="middle" class="lbl-b">Three ways</text><text x="135" y="160" text-anchor="middle" class="lbl-sm">paste, CLI, MCP</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="260" y="70" width="210" height="130" rx="10"/></g><text x="365" y="126" text-anchor="middle" class="lbl-b">Connect</text><text x="365" y="160" text-anchor="middle" class="lbl-sm">three servers</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="490" y="70" width="210" height="130" rx="10"/></g><text x="595" y="126" text-anchor="middle" class="lbl-b">Measure</text><text x="595" y="160" text-anchor="middle" class="lbl-sm">tokens on, off</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="720" y="70" width="210" height="130" rx="10"/></g><text x="825" y="126" text-anchor="middle" class="lbl-b">Delete</text><text x="825" y="160" text-anchor="middle" class="lbl-sm">refused, then not</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="950" y="70" width="210" height="130" rx="10"/></g><text x="1055" y="126" text-anchor="middle" class="lbl-b">Report</text><text x="1055" y="160" text-anchor="middle" class="lbl-sm">root cause</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="1180" y="70" width="210" height="130" rx="10"/></g><text x="1285" y="126" text-anchor="middle" class="lbl-b">Check</text><text x="1285" y="160" text-anchor="middle" class="lbl-sm">live answers</text></g>
   </svg>
   <div class="pageno">M3&middot;25</div>
 </section>
-
-<!-- ==== SLIDE 26 ==== -->
-<section>
-  <h2 class="t">Analogy &mdash; the minutes, not the recording</h2>
-  <p class="s">whatever the note-taker skipped is simply gone</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A three hour recording is distilled into a single page of minutes, and the exact figures that were spoken are missing from the page unless somebody wrote them down deliberately.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="70" width="380" height="230" rx="12"/>
-    </g>
-    <text x="250" y="124" text-anchor="middle" class="lbl-b">three hours of call</text>
-    <g fill="none" stroke="#757575" stroke-width="2">
-      <path d="M100,170 L400,170"/><path d="M100,196 L400,196"/><path d="M100,222 L400,222"/>
-      <path d="M100,248 L360,248"/><path d="M100,274 L400,274"/>
-    </g>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M456,186 L560,186" marker-end="url(#ah)"/>
-    </g>
-    <text x="508" y="158" text-anchor="middle" class="lbl-sm">summarised</text>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="580" y="90" width="230" height="190" rx="10"/>
-    </g>
-    <text x="695" y="134" text-anchor="middle" class="lbl-b">one page</text>
-    <g fill="none" stroke="#757575" stroke-width="2">
-      <path d="M610,170 L780,170"/><path d="M610,196 L780,196"/><path d="M610,222 L740,222"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="850" y="140" width="200" height="90" rx="10"/>
-    </g>
-    <text x="950" y="180" text-anchor="middle" class="lbl-sm">the exact string</text>
-    <text x="950" y="212" text-anchor="middle" class="lbl-sm">is gone</text>
-    <text x="550" y="366" text-anchor="middle" class="lbl-g">essential, and not the recording</text>
-  </svg>
-  <div class="pageno">M3&middot;26</div>
-</section>
-
-<!-- ==== SLIDE 27 ==== -->
-<section>
-  <h2 class="t">Checkpoint what you cannot afford to lose</h2>
-  <p class="s">a file cannot be blurred by a summary</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="A long investigation reaches a decision point: load-bearing detail is written to a checkpoint file where it survives both compaction and the next session, while anything left in the conversation survives only as a summary.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="150" width="260" height="110" rx="12"/>
-    </g>
-    <text x="190" y="196" text-anchor="middle" class="lbl-b">a long session</text>
-    <text x="190" y="230" text-anchor="middle" class="lbl-g">the window is filling</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M326,190 L420,120" marker-end="url(#ah)"/>
-      <path d="M326,220 L420,296" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="430" y="60" width="330" height="120" rx="12"/>
-    </g>
-    <text x="595" y="106" text-anchor="middle" class="lbl-b">checkpoint to a file</text>
-    <text x="595" y="146" text-anchor="middle" class="lbl-sm">claim, command, hypothesis, time</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="430" y="250" width="330" height="120" rx="12"/>
-    </g>
-    <text x="595" y="296" text-anchor="middle" class="lbl-b">leave it in the conversation</text>
-    <text x="595" y="336" text-anchor="middle" class="lbl-sm">it becomes a summary</text>
-    <g fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round">
-      <path d="M766,120 L866,120" marker-end="url(#ah)"/>
-    </g>
-    <g fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round">
-      <path d="M766,310 L866,310" marker-end="url(#ah)"/>
-    </g>
-    <text x="960" y="112" text-anchor="middle" class="lbl-sm">survives verbatim</text>
-    <text x="960" y="148" text-anchor="middle" class="lbl-g">and the next session</text>
-    <text x="960" y="302" text-anchor="middle" class="lbl-sm">exact strings blur</text>
-  </svg>
-  <div class="pageno">M3&middot;27</div>
-</section>
-
-<!-- ==== SLIDE 28 ==== -->
-<section>
-  <h2 class="t">Memory persists &mdash; including the wrong thing</h2>
-  <p class="s">a stale rule outlives the session that wrote it</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A red untrusted ticket string climbs a staircase of steps read, summarized, remembered, and acted; a green provenance gate blocks the climb, but without it the string reaches the top.">
-    <!-- staircase of promotion steps -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="270" width="180" height="55" rx="8"/>
-      <rect x="270" y="225" width="180" height="55" rx="8"/>
-      <rect x="480" y="180" width="180" height="55" rx="8"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="690" y="120" width="200" height="60" rx="8"/></g>
-    <text x="150" y="304" text-anchor="middle" class="lbl">read</text>
-    <text x="360" y="259" text-anchor="middle" class="lbl">summarized</text>
-    <text x="570" y="214" text-anchor="middle" class="lbl">remembered</text>
-    <text x="790" y="157" text-anchor="middle" class="lbl-b" fill="#c62828">ACTED ON</text>
-    <!-- untrusted string climbing -->
-    <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"><path d="M150,270 L150,255 M240,240 L270,240 M450,195 L480,195 M660,150 L690,150" marker-end="url(#ah)"/></g>
-    <text x="150" y="245" text-anchor="middle" class="lbl-g" fill="#c62828">untrusted ticket text</text>
-    <!-- provenance gate (green) blocking between remembered and acted -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="665" y="215" width="230" height="70" rx="10"/></g>
-    <text x="780" y="248" text-anchor="middle" class="lbl-b">provenance gate</text>
-    <text x="780" y="274" text-anchor="middle" class="lbl-g" fill="#2e7d32">untrusted → quarantined</text>
-    <g filter="url(#rough)" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"><path d="M660,175 C700,195 720,205 730,213" marker-end="url(#ah)"/></g>
-  </svg>
-  <p class="recap fragment">Write down what must survive, and prune what must not. Next: what you carry into the lab.</p>
-  <div class="pageno">M3&middot;28</div>
-</section>
-
-<!-- ==== SLIDE 29 ==== -->
-<section>
-  <h2 class="t">What you carry into the lab</h2>
-  <p class="s">five habits that keep the window worth reading</p>
-  <svg viewBox="0 0 1100 440" role="img" aria-label="Five numbered rows: spend the budget on signal, curate the contract, scope rules to the directory, label every fact with its source and age, and checkpoint what must survive.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <circle cx="140" cy="60" r="26"/>
-      <circle cx="140" cy="150" r="26"/>
-      <circle cx="140" cy="240" r="26"/>
-      <circle cx="140" cy="330" r="26"/>
-      <circle cx="140" cy="420" r="26"/>
-    </g>
-    <text x="140" y="70" text-anchor="middle" class="lbl-b">1</text>
-    <text x="140" y="160" text-anchor="middle" class="lbl-b">2</text>
-    <text x="140" y="250" text-anchor="middle" class="lbl-b">3</text>
-    <text x="140" y="340" text-anchor="middle" class="lbl-b">4</text>
-    <text x="140" y="430" text-anchor="middle" class="lbl-b">5</text>
-    <text x="200" y="70" class="lbl-b">spend the window on signal, not on completeness</text>
-    <text x="200" y="160" class="lbl-b">keep only what the agent would get wrong without</text>
-    <text x="200" y="250" class="lbl-b">post each rule in the directory it governs</text>
-    <text x="200" y="340" class="lbl-b">every fact carries its command, time and shelf life</text>
-    <text x="200" y="430" class="lbl-b">checkpoint anything a summary must not blur</text>
-  </svg>
-  <div class="pageno">M3&middot;29</div>
-</section>
-
-<!-- ==== SLIDE 30 ==== -->
-<section>
-  <h2 class="t">What you will do as part of the lab</h2>
-  <p class="s">six steps, about an hour</p>
-  <svg viewBox="0 0 1430 220" role="img" aria-label="Six lab steps revealed one at a time: inject the readiness drift fault, ask an agent that has no context at all, have it write the four scoped context files, give the facts a provenance packet, bound the queries so the window stays readable, and checkpoint the investigation before grading it.">
-    <g class="fragment" data-fragment-index="1" transform="translate(30,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.2"><path d="M70,26 L106,86 L34,86 Z"/></g><text x="70" y="78" text-anchor="middle" class="lbl-b">!</text>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">inject the fault</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">readiness drift</text>
-    </g>
-    <g class="fragment" data-fragment-index="2" transform="translate(275,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.2"><rect x="30" y="28" width="80" height="48" rx="10"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="round"><path d="M50,76 L46,94 L66,76"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">ask a stranger</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">no context at all</text>
-    </g>
-    <g class="fragment" data-fragment-index="3" transform="translate(520,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.2"><rect x="30" y="24" width="46" height="60" rx="6"/><rect x="62" y="34" width="46" height="60" rx="6"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">write the pack</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">4 files, 98 lines</text>
-    </g>
-    <g class="fragment" data-fragment-index="4" transform="translate(765,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.2"><path d="M34,40 L86,40 L110,64 L86,88 L34,88 Z"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.2"><circle cx="50" cy="64" r="5"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">label the facts</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">evidence packet</text>
-    </g>
-    <g class="fragment" data-fragment-index="5" transform="translate(1010,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.2"><path d="M28,28 L112,28 L80,62 L80,94 L60,84 L60,62 Z"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">bound the queries</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">281 lines &rarr; 1</text>
-    </g>
-    <g class="fragment" data-fragment-index="6" transform="translate(1255,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.2"><circle cx="70" cy="56" r="32"/></g><g fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linecap="round"><path d="M54,58 L66,70 L88,42"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">checkpoint it</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">then grade it</text>
-    </g>
-  </svg>
-  <div class="pageno">M3&middot;30</div>
-</section>
-
-
-
-
-
-
 
 </div></div>
 

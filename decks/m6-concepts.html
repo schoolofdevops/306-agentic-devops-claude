@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 6: Agent Skills &middot; Agentic DevOps with Claude Code</title>
+<title>M6: Containers and Kubernetes</title>
 
 <!-- ============================================================
      CourseSmith whiteboard deck skeleton (self-contained).
      Style contract: templates/deck/whiteboard-style-guide.md
-     Course: Agentic DevOps with Claude Code · Module 6 (M6)
-             Agent Skills: Runbooks → Reusable Procedures
+     Course: Agentic DevOps with Claude · Module 6 (M6)
+             Containers and Kubernetes
      Zero external requests: reveal.js 5.x runtime + Patrick Hand
      woff2 are inlined below. Keep it that way.
      ============================================================ -->
@@ -142,822 +142,233 @@ footer, header, hgroup, main, menu, nav, section {
   </defs>
 </svg>
 
-<div class="reveal"><div class="slides"><section data-auto-animate>
-  <p class="kicker">MODULE 6 &nbsp;&middot;&nbsp; AGENTIC DEVOPS WITH CLAUDE CODE</p>
-  <h2 class="t" style="font-size:2.2em">Agent Skills</h2>
-  <p class="s" style="font-size:1.1em">Turning a runbook into a named, testable procedure</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A written runbook on the left becomes a named skill directory on the right, carrying a trigger description, numbered steps, an output schema and stop conditions.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="90" width="300" height="180" rx="12"/></g>
-    <text x="210" y="140" text-anchor="middle" class="lbl-b">the runbook</text>
-    <text x="210" y="186" text-anchor="middle" class="lbl-sm">a page somebody wrote</text>
-    <text x="210" y="226" text-anchor="middle" class="lbl-g">and nobody re-reads</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round"><path d="M376,180 L470,180" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8"><rect x="490" y="60" width="550" height="240" rx="14"/></g>
-    <text x="765" y="106" text-anchor="middle" class="lbl-b">the skill</text>
-    <text x="765" y="156" text-anchor="middle" class="lbl">a trigger that says when to use it</text>
-    <text x="765" y="196" text-anchor="middle" class="lbl">steps the agent actually runs</text>
-    <text x="765" y="236" text-anchor="middle" class="lbl">an output schema, and stop conditions</text>
-    <text x="765" y="282" text-anchor="middle" class="lbl-g">versioned, reviewable, and testable</text>
+<div class="reveal"><div class="slides">
+
+<!-- ==== SLIDE 1 — TITLE ==== -->
+<section>
+  <p class="kicker">MODULE 6</p>
+  <h2 class="t" style="font-size:1.9em">Containers and Kubernetes</h2>
+  <p class="s" style="font-size:1.1em">a chart that deploys, and a chart that stays up</p>
+  <svg viewBox="0 0 1100 370" role="img" aria-label="Code becomes an image, then a chart, then pods that keep answering during a drain.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="7 6"><rect x="20" y="130" width="190" height="110" rx="10"/></g><text x="115" y="176" text-anchor="middle" class="lbl-b">repo</text><text x="115" y="210" text-anchor="middle" class="lbl-sm">code only</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="250" y="130" width="190" height="110" rx="10"/></g><text x="345" y="176" text-anchor="middle" class="lbl-b">image</text><text x="345" y="210" text-anchor="middle" class="lbl-sm">small, non-root</text>
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="480" y="130" width="190" height="110" rx="10"/></g><text x="575" y="176" text-anchor="middle" class="lbl-b">chart</text><text x="575" y="210" text-anchor="middle" class="lbl-sm">dev + prod</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="710" y="130" width="170" height="110" rx="10"/></g><text x="795" y="193" text-anchor="middle" class="lbl-b">pod</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="910" y="130" width="170" height="110" rx="10"/></g><text x="995" y="193" text-anchor="middle" class="lbl-b">pod</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M212,185 L246,185" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M442,185 L476,185" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M672,185 L706,185" marker-end="url(#ah)"/></g>
+    <text x="550" y="330" text-anchor="middle" class="lbl-g">does it keep answering while pods are replaced?</text>
   </svg>
-  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Lesson + Lab + Quiz</p>
+  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Agentic DevOps with Claude</p>
   <div class="pageno">M6&middot;01</div>
 </section>
+
+<!-- ==== SLIDE 2 ==== -->
 <section>
   <h2 class="t">What will you learn?</h2>
-  <p class="s">six things, and the lab captures a real one</p>
-  <svg viewBox="0 0 1100 380" role="img" aria-label="A numbered contents list of the six chapters: rules skills prompts and subagents, the SKILL.md file, progressive disclosure, deterministic and reasoning zones, disable-model-invocation and context fork, and skill test cases.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="70" y="70" width="44" height="44" rx="8"/></g>
-    <text x="92" y="100" text-anchor="middle" class="lbl-b">1</text>
-    <text x="134" y="100" class="lbl-b">Rules, Skills, Prompts, Subagents</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="70" y="170" width="44" height="44" rx="8"/></g>
-    <text x="92" y="200" text-anchor="middle" class="lbl-b">2</text>
-    <text x="134" y="200" class="lbl-b">The SKILL.md File</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="70" y="270" width="44" height="44" rx="8"/></g>
-    <text x="92" y="300" text-anchor="middle" class="lbl-b">3</text>
-    <text x="134" y="300" class="lbl-b">Progressive Disclosure</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="540" y="70" width="44" height="44" rx="8"/></g>
-    <text x="562" y="100" text-anchor="middle" class="lbl-b">4</text>
-    <text x="604" y="100" class="lbl-b">Deterministic &amp; Reasoning Zones</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="540" y="170" width="44" height="44" rx="8"/></g>
-    <text x="562" y="200" text-anchor="middle" class="lbl-b">5</text>
-    <text x="604" y="200" class="lbl-b">disable-model-invocation and context: fork</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="540" y="270" width="44" height="44" rx="8"/></g>
-    <text x="562" y="300" text-anchor="middle" class="lbl-b">6</text>
-    <text x="604" y="300" class="lbl-b">Skill Test Cases</text>
+  <p class="s">seven chapters, then the project</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Contents: Shift Changes, Read Before You Write, Small, Non-Root Images, Plan Mode and the Diff, Valid Is Not Ready, The House Skill, Check Behaviour">
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="60" y="40" width="44" height="44" rx="8"/></g><text x="82" y="71" text-anchor="middle" class="lbl-b">1</text><text x="122" y="71" text-anchor="start" class="lbl-b">Shift Changes</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="60" y="125" width="44" height="44" rx="8"/></g><text x="82" y="156" text-anchor="middle" class="lbl-b">2</text><text x="122" y="156" text-anchor="start" class="lbl-b">Read Before You Write</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="60" y="210" width="44" height="44" rx="8"/></g><text x="82" y="241" text-anchor="middle" class="lbl-b">3</text><text x="122" y="241" text-anchor="start" class="lbl-b">Small, Non-Root Images</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="60" y="295" width="44" height="44" rx="8"/></g><text x="82" y="326" text-anchor="middle" class="lbl-b">4</text><text x="122" y="326" text-anchor="start" class="lbl-b">Plan Mode and the Diff</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="600" y="40" width="44" height="44" rx="8"/></g><text x="622" y="71" text-anchor="middle" class="lbl-b">5</text><text x="662" y="71" text-anchor="start" class="lbl-b">Valid Is Not Ready</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="600" y="125" width="44" height="44" rx="8"/></g><text x="622" y="156" text-anchor="middle" class="lbl-b">6</text><text x="662" y="156" text-anchor="start" class="lbl-b">The House Skill</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="600" y="210" width="44" height="44" rx="8"/></g><text x="622" y="241" text-anchor="middle" class="lbl-b">7</text><text x="662" y="241" text-anchor="start" class="lbl-b">Check Behaviour</text>
   </svg>
   <div class="pageno">M6&middot;02</div>
 </section>
+
+<!-- ==== SLIDE 3 ==== -->
 <section class="divider">
-  <h2 class="t">Rules, Skills, Prompts, Subagents</h2>
-  <p class="s">which primitive the task belongs in</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a professional kitchen where a rule is taped to the wall, a recipe card sits on the bench, and a specialist works at their own station.">
-    <image href="../img/decks/m6/kitchen-five-primitives.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Shift Changes</h2>
+  <p class="s">checkout counters</p>
   <div class="pageno">M6&middot;03</div>
 </section>
+
+<!-- ==== SLIDE 4 ==== -->
 <section>
-  <h2 class="t">A stale runbook fails silently</h2>
-  <p class="s">a skill fails loudly, which is what you want</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="Top row: a prose runbook, a dashed gray arrow labelled the endpoint moves from slash api slash v1 slash status to slash healthz, a red document labelled doc never updated, and a confused engineer hitting a 404 mid-incident. Bottom green panel: a skill is executed, so a wrong command errors, and tested, so drift shows as a red check.">
-    <!-- top row: the rot -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4">
-      <rect x="60" y="54" width="180" height="96" rx="8"/>
-    </g>
-    <text x="150" y="94" text-anchor="middle" class="lbl-b">prose</text>
-    <text x="150" y="122" text-anchor="middle" class="lbl-g">runbook</text>
-    <!-- drift arrow (fragment 1) -->
-    <g class="fragment" data-fragment-index="1">
-      <g fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="9 7" stroke-linecap="round">
-        <path d="M252,102 L448,102" marker-end="url(#ahg)"/>
-      </g>
-      <text x="350" y="84" text-anchor="middle" class="lbl-g">the endpoint moves</text>
-      <text x="350" y="136" text-anchor="middle" class="lbl-sm">/api/v1/status &#8594; /healthz</text>
-    </g>
-    <!-- stale doc (fragment 2) -->
-    <g class="fragment" data-fragment-index="2">
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-        <rect x="470" y="54" width="190" height="96" rx="8" class="f-red"/>
-      </g>
-      <text x="565" y="94" text-anchor="middle" class="lbl-b">doc never</text>
-      <text x="565" y="122" text-anchor="middle" class="lbl">updated</text>
-      <!-- confused engineer -->
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-        <circle cx="760" cy="76" r="20"/>
-        <path d="M760,96 L760,138 M760,108 L740,126 M760,108 L780,126"/>
-      </g>
-      <text x="794" y="64" text-anchor="start" class="lbl-bad">404</text>
-      <text x="826" y="96" text-anchor="start" class="lbl-sm">confused,</text>
-      <text x="826" y="124" text-anchor="start" class="lbl-sm">mid-incident</text>
-    </g>
-    <!-- divider -->
-    <g fill="none" stroke="#bdbdbd" stroke-width="1.5" stroke-dasharray="4 6">
-      <path d="M60,196 L1040,196"/>
-    </g>
-    <!-- bottom: skill fails loud (fragment 3) -->
-    <g class="fragment" data-fragment-index="3">
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-        <rect x="60" y="232" width="980" height="136" rx="12" class="f-green"/>
-      </g>
-      <text x="150" y="308" text-anchor="middle" class="lbl-b">a skill</text>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-        <path d="M240,276 L350,276" marker-end="url(#ah)"/>
-        <path d="M240,334 L350,334" marker-end="url(#ah)"/>
-      </g>
-      <text x="290" y="264" text-anchor="middle" class="lbl-g">executed</text>
-      <text x="290" y="322" text-anchor="middle" class="lbl-g">tested</text>
-      <text x="390" y="283" text-anchor="start" class="lbl">a wrong command <tspan class="lbl-good">errors</tspan></text>
-      <text x="390" y="341" text-anchor="start" class="lbl">drift shows as a <tspan class="lbl-good">red check</tspan></text>
-    </g>
+  <h2 class="t">Four things keep counters open</h2>
+  <p class="s">a supermarket during a shift change</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Readiness is the open sign, replicas are counters, the preStop pause is the closed sign, the disruption budget is the manager&#x27;s rule.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="20" y="50" width="250" height="240" rx="10"/></g><text x="145" y="144" text-anchor="middle" class="lbl-b">&quot;open&quot; sign</text><text x="145" y="178" text-anchor="middle" class="lbl-sm">when the till</text><text x="145" y="212" text-anchor="middle" class="lbl-sm">is counted</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="290" y="50" width="250" height="240" rx="10"/></g><text x="415" y="161" text-anchor="middle" class="lbl-b">two counters</text><text x="415" y="195" text-anchor="middle" class="lbl-sm">or more</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="560" y="50" width="250" height="240" rx="10"/></g><text x="685" y="144" text-anchor="middle" class="lbl-b">&quot;closed&quot; sign</text><text x="685" y="178" text-anchor="middle" class="lbl-sm">serve the queue,</text><text x="685" y="212" text-anchor="middle" class="lbl-sm">then leave</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="830" y="50" width="250" height="240" rx="10"/></g><text x="955" y="144" text-anchor="middle" class="lbl-b">the manager</text><text x="955" y="178" text-anchor="middle" class="lbl-sm">one counter</text><text x="955" y="212" text-anchor="middle" class="lbl-sm">at a time</text><text x="145" y="340" text-anchor="middle" class="lbl-g">readiness</text><text x="415" y="340" text-anchor="middle" class="lbl-g">replicas</text><text x="685" y="340" text-anchor="middle" class="lbl-g">preStop pause</text><text x="955" y="340" text-anchor="middle" class="lbl-g">disruption budget</text>
   </svg>
   <div class="pageno">M6&middot;04</div>
 </section>
+
+<!-- ==== SLIDE 5 ==== -->
 <section>
-  <h2 class="t">Analogy &mdash; how a kitchen encodes knowledge</h2>
-  <p class="s">a wall rule, a recipe card, a specialist</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="A kitchen counter showing five ways knowledge is kept: a sign taped to the wall, a recipe card in a box (the largest and most prominent item, representing a skill), a scribbled note, a chef at a grill station, and an oven in the background.">
-    <image href="../img/decks/m6/kitchen-five-primitives.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+  <h2 class="t">The race at shutdown</h2>
+  <p class="s">endpoint removal and SIGTERM start together</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="When a pod terminates, the Service removes it while the preStop pause keeps it answering, then SIGTERM arrives.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="60" width="300" height="120" rx="10"/></g><text x="180" y="128" text-anchor="middle" class="lbl-b">pod terminating</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="20" width="300" height="110" rx="10"/></g><text x="550" y="66" text-anchor="middle" class="lbl-b">Service drops it</text><text x="550" y="100" text-anchor="middle" class="lbl-sm">takes a moment</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="160" width="300" height="110" rx="10"/></g><text x="550" y="206" text-anchor="middle" class="lbl-b">preStop: sleep 5</text><text x="550" y="240" text-anchor="middle" class="lbl-sm">still answering</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="770" y="90" width="300" height="120" rx="10"/></g><text x="920" y="141" text-anchor="middle" class="lbl-b">SIGTERM</text><text x="920" y="175" text-anchor="middle" class="lbl-sm">no new requests</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M332,110 L396,75" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M332,130 L396,210" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M702,215 L766,160" marker-end="url(#ah)"/></g><text x="550" y="350" text-anchor="middle" class="lbl-g">no pause: requests still routed to it fail</text>
   </svg>
   <div class="pageno">M6&middot;05</div>
 </section>
-<section>
-  <h2 class="t">The decision flow routes the task</h2>
-  <p class="s">one question at a time, to one primitive</p>
-  <svg viewBox="0 0 1100 380" role="img" aria-label="A decision flow: from I want the agent to do X, first ask always true every run which leads to CLAUDE.md rule. Otherwise ask run more than once; no leads to prompt. If yes ask a procedure with steps; no leads to subagent. If yes ask needs a capability it lacks; yes leads to MCP tool, no leads to the skill, which is boxed as the module's subject.">
-    <!-- start -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="440" y="30" width="220" height="46" rx="10"/>
-    </g>
-    <text x="550" y="59" text-anchor="middle" class="lbl-b">want agent to do X</text>
-    <!-- Q1 always true (fragment 1) -->
-    <g class="fragment" data-fragment-index="1">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-        <path d="M550,76 L550,108" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-        <rect x="450" y="110" width="200" height="44" rx="10"/>
-      </g>
-      <text x="550" y="138" text-anchor="middle" class="lbl">always true, every run?</text>
-      <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-        <path d="M650,132 L800,132" marker-end="url(#ahg)"/>
-      </g>
-      <text x="725" y="120" text-anchor="middle" class="lbl-g">yes</text>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-        <rect x="805" y="108" width="150" height="48" rx="10" class="f-blue"/>
-      </g>
-      <text x="880" y="138" text-anchor="middle" class="lbl-b">CLAUDE.md rule</text>
-    </g>
-    <!-- Q2 run more than once (fragment 2) -->
-    <g class="fragment" data-fragment-index="2">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-        <path d="M550,154 L550,182" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-        <rect x="460" y="184" width="180" height="44" rx="10"/>
-      </g>
-      <text x="550" y="212" text-anchor="middle" class="lbl">run more than once?</text>
-      <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-        <path d="M460,206 L320,206" marker-end="url(#ahg)"/>
-      </g>
-      <text x="390" y="194" text-anchor="middle" class="lbl-g">no</text>
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5">
-        <rect x="180" y="182" width="130" height="48" rx="10"/>
-      </g>
-      <text x="245" y="212" text-anchor="middle" class="lbl-b">prompt</text>
-    </g>
-    <!-- Q3 steps (fragment 3) -->
-    <g class="fragment" data-fragment-index="3">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-        <path d="M550,228 L550,256" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-        <rect x="470" y="258" width="160" height="44" rx="10"/>
-      </g>
-      <text x="550" y="286" text-anchor="middle" class="lbl">a procedure w/ steps?</text>
-      <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-        <path d="M630,280 L780,280" marker-end="url(#ahg)"/>
-      </g>
-      <text x="705" y="268" text-anchor="middle" class="lbl-g">no</text>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-        <rect x="785" y="256" width="150" height="48" rx="10" class="f-orange"/>
-      </g>
-      <text x="860" y="286" text-anchor="middle" class="lbl-b">subagent</text>
-    </g>
-    <!-- Q4 + skill terminal (fragment 4) -->
-    <g class="fragment" data-fragment-index="4">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-        <path d="M550,302 L550,326" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-        <rect x="440" y="328" width="220" height="42" rx="10"/>
-      </g>
-      <text x="550" y="355" text-anchor="middle" class="lbl-sm">needs a new capability?</text>
-      <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-        <path d="M660,349 L780,349" marker-end="url(#ahg)"/>
-      </g>
-      <text x="720" y="338" text-anchor="middle" class="lbl-g">yes</text>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-        <rect x="785" y="326" width="130" height="46" rx="10" class="f-purple"/>
-      </g>
-      <text x="850" y="354" text-anchor="middle" class="lbl-b">MCP tool</text>
-      <!-- skill terminal, boxed -->
-      <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-        <path d="M440,349 L320,349" marker-end="url(#ahg)"/>
-      </g>
-      <text x="385" y="338" text-anchor="middle" class="lbl-g">no</text>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3.4">
-        <rect x="170" y="322" width="150" height="54" rx="10" class="f-green"/>
-      </g>
-      <text x="245" y="355" text-anchor="middle" class="lbl-b">SKILL</text>
-    </g>
-  </svg>
-  <p class="recap fragment">Pick the primitive before you write anything. Next: What a Skill Is.</p>
+
+<!-- ==== SLIDE 6 ==== -->
+<section class="divider">
+  <h2 class="t">Read Before You Write</h2>
+  <p class="s">plan mode, file names</p>
   <div class="pageno">M6&middot;06</div>
 </section>
-<section class="divider">
-  <h2 class="t">The SKILL.md File</h2>
-  <p class="s">frontmatter, body, and the scripts beside it</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a handwritten runbook page being turned into a tidy filed procedure with a label on it.">
-    <image href="../img/decks/m6/runbook-to-skill.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+
+<!-- ==== SLIDE 7 ==== -->
+<section>
+  <h2 class="t">What the README did not say</h2>
+  <p class="s">one read-only run, 0.18 USD</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Claude found migrations, a readiness dependency, in-memory stock, a bind address and a hard-coded token.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="20" y="40" width="340" height="130" rx="10"/></g><text x="190" y="96" text-anchor="middle" class="lbl-b">migrations</text><text x="190" y="130" text-anchor="middle" class="lbl-sm">a separate step</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="380" y="40" width="340" height="130" rx="10"/></g><text x="550" y="96" text-anchor="middle" class="lbl-b">orders /readyz</text><text x="550" y="130" text-anchor="middle" class="lbl-sm">calls inventory</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="40" width="340" height="130" rx="10"/></g><text x="910" y="96" text-anchor="middle" class="lbl-b">inventory stock</text><text x="910" y="130" text-anchor="middle" class="lbl-sm">in memory</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="200" y="200" width="340" height="130" rx="10"/></g><text x="370" y="256" text-anchor="middle" class="lbl-b">uvicorn</text><text x="370" y="290" text-anchor="middle" class="lbl-sm">127.0.0.1 only</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="560" y="200" width="340" height="130" rx="10"/></g><text x="730" y="256" text-anchor="middle" class="lbl-b">a live-looking token</text><text x="730" y="290" text-anchor="middle" class="lbl-sm">as a default</text><text x="550" y="380" text-anchor="middle" class="lbl-g">each with the file it came from</text>
   </svg>
   <div class="pageno">M6&middot;07</div>
 </section>
-<section>
-  <h2 class="t">A skill is a directory with a SKILL.md</h2>
-  <p class="s">not a prompt you paste, a file you version</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A folder named .claude/skills/service-health opens to a SKILL.md card split into a top frontmatter band and a lower body band. Beside it, dashed boxes for a scripts folder and a templates folder, optional detail the procedure may reference.">
-    <!-- folder -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6">
-      <path d="M90,90 L90,240 L330,240 L330,110 L210,110 L190,90 Z"/>
-    </g>
-    <text x="210" y="135" text-anchor="middle" class="lbl-b">.claude/skills/</text>
-    <text x="210" y="165" text-anchor="middle" class="lbl-sm">service-health/</text>
-    <!-- arrow to SKILL.md -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M330,165 L400,165" marker-end="url(#ah)"/>
-    </g>
-    <!-- SKILL.md card -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="410" y="70" width="330" height="200" rx="12" class="f-green"/>
-    </g>
-    <text x="575" y="102" text-anchor="middle" class="lbl-b">SKILL.md</text>
-    <!-- frontmatter band -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="430" y="116" width="290" height="52" rx="8" class="f-purple"/>
-    </g>
-    <text x="575" y="140" text-anchor="middle" class="lbl">frontmatter</text>
-    <text x="575" y="162" text-anchor="middle" class="lbl-g">when it applies</text>
-    <!-- body band -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="430" y="180" width="290" height="72" rx="8" class="f-blue"/>
-    </g>
-    <text x="575" y="210" text-anchor="middle" class="lbl">body</text>
-    <text x="575" y="234" text-anchor="middle" class="lbl-g">the procedure</text>
-    <!-- optional scripts/templates -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5">
-      <rect x="780" y="96" width="230" height="66" rx="8"/>
-      <rect x="780" y="180" width="230" height="66" rx="8"/>
-    </g>
-    <text x="895" y="126" text-anchor="middle" class="lbl-sm">scripts/</text>
-    <text x="895" y="150" text-anchor="middle" class="lbl-g">optional</text>
-    <text x="895" y="210" text-anchor="middle" class="lbl-sm">templates/</text>
-    <text x="895" y="234" text-anchor="middle" class="lbl-g">optional</text>
-  </svg>
+
+<!-- ==== SLIDE 8 ==== -->
+<section class="divider">
+  <h2 class="t">Small, Non-Root Images</h2>
+  <p class="s">a number, not a name</p>
   <div class="pageno">M6&middot;08</div>
 </section>
+
+<!-- ==== SLIDE 9 ==== -->
 <section>
-  <h2 class="t">The description field is a trigger</h2>
-  <p class="s">it decides when the skill gets picked up</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A reader glance question at the top asks should I use this now. Below, two description cards. The left card reads checks health, in red, labelled never auto-selected. The right card reads Use when before a deploy, during triage, on a health complaint, in green, labelled fires at the right moment.">
-    <!-- reader glance -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <circle cx="550" cy="55" r="22"/>
-    </g>
-    <text x="550" y="120" text-anchor="middle" class="lbl-g">"should I use this now?"</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2" stroke-linecap="round">
-      <path d="M470,80 L300,150" marker-end="url(#ahg)"/>
-      <path d="M630,80 L800,150" marker-end="url(#ahg)"/>
-    </g>
-    <!-- vague card (red) -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="120" y="160" width="330" height="130" rx="12" class="f-red"/>
-    </g>
-    <text x="285" y="205" text-anchor="middle" class="lbl-b">"checks health"</text>
-    <text x="285" y="245" text-anchor="middle" class="lbl-bad">never auto-selected</text>
-    <text x="285" y="275" text-anchor="middle" class="lbl-g">vague, the agent can't tell</text>
-    <!-- precise card (green) -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="640" y="160" width="360" height="130" rx="12" class="f-green"/>
-    </g>
-    <text x="820" y="198" text-anchor="middle" class="lbl-sm">"Use when… before a deploy,</text>
-    <text x="820" y="222" text-anchor="middle" class="lbl-sm">during triage, on a complaint"</text>
-    <text x="820" y="258" text-anchor="middle" class="lbl-good">fires at the right moment</text>
+  <h2 class="t">Non-root, by number</h2>
+  <p class="s">runAsNonRoot can only check a number</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A numeric user can be verified; a named user is refused; no user means root.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="300" height="200" rx="10"/></g><text x="190" y="151" text-anchor="middle" class="lbl-b">USER 65532:65532</text><text x="190" y="185" text-anchor="middle" class="lbl-sm">verifiable</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="60" width="300" height="200" rx="10"/></g><text x="550" y="134" text-anchor="middle" class="lbl-b">USER nonroot</text><text x="550" y="168" text-anchor="middle" class="lbl-sm">pod refused</text><text x="550" y="202" text-anchor="middle" class="lbl-sm">hadolint DL3066</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="760" y="60" width="300" height="200" rx="10"/></g><text x="910" y="151" text-anchor="middle" class="lbl-b">no USER</text><text x="910" y="185" text-anchor="middle" class="lbl-sm">runs as root</text><text x="550" y="340" text-anchor="middle" class="lbl-g">found on a real image: user nonroot, 3.1 MB</text>
   </svg>
   <div class="pageno">M6&middot;09</div>
 </section>
+
+<!-- ==== SLIDE 10 ==== -->
 <section>
-  <h2 class="t">The SKILL.md body has four parts</h2>
-  <p class="s">inputs, steps, output schema, stop conditions</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="A skill file broken into four parts: the inputs it needs, the numbered steps it runs, the output schema it must return, and the stop conditions that make it refuse rather than guess.">
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="50" width="480" height="150" rx="12" class="f-blue"/></g>
-    <text x="300" y="100" text-anchor="middle" class="lbl-b">inputs</text>
-    <text x="300" y="150" text-anchor="middle" class="lbl-sm">what it needs before it starts</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6"><rect x="560" y="50" width="480" height="150" rx="12" class="f-green"/></g>
-    <text x="800" y="100" text-anchor="middle" class="lbl-b">steps</text>
-    <text x="800" y="150" text-anchor="middle" class="lbl-sm">the procedure, in order</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="230" width="480" height="150" rx="12" class="f-purple"/></g>
-    <text x="300" y="280" text-anchor="middle" class="lbl-b">output schema</text>
-    <text x="300" y="330" text-anchor="middle" class="lbl-sm">the form the answer must take</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6"><rect x="560" y="230" width="480" height="150" rx="12" class="f-red"/></g>
-    <text x="800" y="280" text-anchor="middle" class="lbl-b">stop conditions</text>
-    <text x="800" y="330" text-anchor="middle" class="lbl-sm">when it refuses instead of guessing</text>
+  <h2 class="t">Which size?</h2>
+  <p class="s">the same orders-api image, two columns</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="docker image ls shows 306 MB disk usage and 65.6 MB content size for one image.">
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="440" height="220" rx="10"/></g><text x="280" y="144" text-anchor="middle" class="lbl-b">DISK USAGE</text><text x="280" y="178" text-anchor="middle" class="lbl-sm">306 MB</text><text x="280" y="212" text-anchor="middle" class="lbl-sm">unpacked + compressed</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="600" y="60" width="440" height="220" rx="10"/></g><text x="820" y="144" text-anchor="middle" class="lbl-b">CONTENT SIZE</text><text x="820" y="178" text-anchor="middle" class="lbl-sm">65.6 MB</text><text x="820" y="212" text-anchor="middle" class="lbl-sm">what a node pulls</text><text x="550" y="350" text-anchor="middle" class="lbl-g">agree which number the limit is for</text>
   </svg>
-  <p class="recap fragment">A skill is a file, so it can be reviewed. Next: Progressive Disclosure.</p>
   <div class="pageno">M6&middot;10</div>
 </section>
+
+<!-- ==== SLIDE 11 ==== -->
 <section class="divider">
-  <h2 class="t">Progressive Disclosure</h2>
-  <p class="s">the skill is a table of contents</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a slim booklet held in one hand beside a full shelf of thick reference manuals.">
-    <image href="../img/decks/m6/booklet-vs-shelf.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Plan Mode and the Diff</h2>
+  <p class="s">where you step in</p>
   <div class="pageno">M6&middot;11</div>
 </section>
+
+<!-- ==== SLIDE 12 ==== -->
 <section>
-  <h2 class="t">The SKILL.md is a table of contents</h2>
-  <p class="s">not the manual, the index into it</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A short table of contents page on the left, in green, listing detect replace, cost delta, write report. Dashed arrows point from each line to fat chapter volumes on a shelf, in blue, labelled chapter 7 and chapter 12, you turn there only when the problem is a chapter-7 problem.">
-    <!-- table of contents -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="90" y="70" width="270" height="200" rx="10" class="f-green"/>
-    </g>
-    <text x="225" y="108" text-anchor="middle" class="lbl-b">table of contents</text>
-    <text x="130" y="150" text-anchor="start" class="lbl-sm">· detect replace</text>
-    <text x="130" y="188" text-anchor="start" class="lbl-sm">· cost delta</text>
-    <text x="130" y="226" text-anchor="start" class="lbl-sm">· write report</text>
-    <text x="225" y="258" text-anchor="middle" class="lbl-g">always loaded</text>
-    <!-- dashed arrows to chapters -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round">
-      <path d="M360,150 L560,120" marker-end="url(#ahg)"/>
-      <path d="M360,215 L560,240" marker-end="url(#ahg)"/>
-    </g>
-    <text x="460" y="110" text-anchor="middle" class="lbl-g">turn here only</text>
-    <text x="460" y="270" text-anchor="middle" class="lbl-g">when needed</text>
-    <!-- fat chapter volumes -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="580" y="80" width="200" height="90" rx="8" class="f-blue"/>
-      <rect x="580" y="200" width="200" height="90" rx="8" class="f-blue"/>
-    </g>
-    <text x="680" y="120" text-anchor="middle" class="lbl-b">chapter 7</text>
-    <text x="680" y="150" text-anchor="middle" class="lbl-g">the full detail</text>
-    <text x="680" y="240" text-anchor="middle" class="lbl-b">chapter 12</text>
-    <text x="680" y="270" text-anchor="middle" class="lbl-g">the full detail</text>
-    <text x="900" y="185" text-anchor="middle" class="lbl-sm">a manual that inlined</text>
-    <text x="900" y="210" text-anchor="middle" class="lbl-sm">every chapter would</text>
-    <text x="900" y="235" text-anchor="middle" class="lbl-sm">be useless</text>
+  <h2 class="t">Accept most, reject one part</h2>
+  <p class="s">the Dockerfile plan</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Accept the structure, change the versions, reject the PyYAML bump as another change&#x27;s business.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="20" y="60" width="320" height="220" rx="10"/></g><text x="180" y="144" text-anchor="middle" class="lbl-b">two stages,</text><text x="180" y="178" text-anchor="middle" class="lbl-sm">distroless,</text><text x="180" y="212" text-anchor="middle" class="lbl-sm">numeric user</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="60" width="320" height="220" rx="10"/></g><text x="550" y="144" text-anchor="middle" class="lbl-b">Python 3.12,</text><text x="550" y="178" text-anchor="middle" class="lbl-sm">Go 1.25</text><text x="550" y="212" text-anchor="middle" class="lbl-sm">-&gt; 3.13, 1.27</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="760" y="60" width="320" height="220" rx="10"/></g><text x="920" y="144" text-anchor="middle" class="lbl-b">bump PyYAML?</text><text x="920" y="178" text-anchor="middle" class="lbl-sm">not this change</text><text x="920" y="212" text-anchor="middle" class="lbl-sm">M8 must catch it</text><text x="550" y="350" text-anchor="middle" class="lbl-g">plan -&gt; approve with changes -&gt; diff -&gt; hadolint</text>
   </svg>
   <div class="pageno">M6&middot;12</div>
 </section>
-<section>
-  <h2 class="t">Load the script only when the step runs</h2>
-  <p class="s">the window stays free for the work</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A green box SKILL.md always loaded fans out with three dashed arrows. Only when reviewing replacements points to scripts slash detect-replace.sh. Only when a cost estimate exists points to scripts slash cost-delta.sh. Only when writing the report points to templates slash review.md. The three targets are blue, the deferred detail.">
-    <!-- SKILL.md source -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="80" y="130" width="230" height="90" rx="12" class="f-green"/>
-    </g>
-    <text x="195" y="170" text-anchor="middle" class="lbl-b">SKILL.md</text>
-    <text x="195" y="198" text-anchor="middle" class="lbl-g">always loaded</text>
-    <!-- three dashed fan-out arrows -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round">
-      <path d="M310,150 L600,70" marker-end="url(#ahg)"/>
-      <path d="M310,175 L600,175" marker-end="url(#ahg)"/>
-      <path d="M310,200 L600,290" marker-end="url(#ahg)"/>
-    </g>
-    <text x="430" y="84" text-anchor="middle" class="lbl-g">when reviewing a plan</text>
-    <text x="450" y="160" text-anchor="middle" class="lbl-g">when a cost estimate exists</text>
-    <text x="440" y="304" text-anchor="middle" class="lbl-g">when writing the report</text>
-    <!-- targets -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="610" y="42" width="380" height="56" rx="8" class="f-blue"/>
-      <rect x="610" y="148" width="380" height="56" rx="8" class="f-blue"/>
-      <rect x="610" y="256" width="380" height="56" rx="8" class="f-blue"/>
-    </g>
-    <text x="800" y="77" text-anchor="middle" class="lbl">scripts/detect-replace.sh</text>
-    <text x="800" y="183" text-anchor="middle" class="lbl">scripts/cost-delta.sh</text>
-    <text x="800" y="291" text-anchor="middle" class="lbl">templates/review.md</text>
-  </svg>
+
+<!-- ==== SLIDE 13 ==== -->
+<section class="divider">
+  <h2 class="t">Valid Is Not Ready</h2>
+  <p class="s">the first chart</p>
   <div class="pageno">M6&middot;13</div>
 </section>
+
+<!-- ==== SLIDE 14 ==== -->
 <section>
-  <h2 class="t">Measured on the repo: 2 KB carries 27 KB</h2>
-  <p class="s">the descriptions are always in; the bodies are not</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Three measured tiers from the lab repository. Descriptions, always in context, 2313 bytes, a very short bar. Bodies, loaded only when a skill fires, 27527 bytes, a full-width bar. Scripts, loaded only when referenced, 1246 bytes, the shortest bar. You carry about a twelfth of the library at rest.">
-    <text x="60" y="76" text-anchor="start" class="lbl-b">descriptions</text>
-    <text x="60" y="104" text-anchor="start" class="lbl-g">always in context</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><rect x="380" y="56" width="47" height="52" rx="6" class="f-blue"/></g>
-    <text x="446" y="92" text-anchor="start" class="lbl">2,313 bytes</text>
-    <text x="60" y="186" text-anchor="start" class="lbl-b">bodies</text>
-    <text x="60" y="214" text-anchor="start" class="lbl-g">loaded when one fires</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><rect x="380" y="166" width="560" height="52" rx="6" class="f-blue"/></g>
-    <text x="660" y="202" text-anchor="middle" class="lbl">27,527 bytes</text>
-    <text x="60" y="296" text-anchor="start" class="lbl-b">scripts</text>
-    <text x="60" y="324" text-anchor="start" class="lbl-g">loaded when referenced</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><rect x="380" y="276" width="25" height="52" rx="6" class="f-blue"/></g>
-    <text x="424" y="312" text-anchor="start" class="lbl">1,246 bytes</text>
+  <h2 class="t">Green checks, four failures</h2>
+  <p class="s">helm lint and kubeconform pass</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Syntax checks pass; the house policy finds no preStop pause and a single inventory pod with no budget.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="50" width="330" height="240" rx="10"/></g><text x="195" y="161" text-anchor="middle" class="lbl-b">lint, schema</text><text x="195" y="195" text-anchor="middle" class="lbl-sm">pass</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="50" width="330" height="240" rx="10"/></g><text x="555" y="161" text-anchor="middle" class="lbl-b">no preStop</text><text x="555" y="195" text-anchor="middle" class="lbl-sm">both services</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="750" y="50" width="330" height="240" rx="10"/></g><text x="915" y="144" text-anchor="middle" class="lbl-b">inventory-api</text><text x="915" y="178" text-anchor="middle" class="lbl-sm">1 replica,</text><text x="915" y="212" text-anchor="middle" class="lbl-sm">no budget</text><text x="550" y="350" text-anchor="middle" class="lbl-g">all four are about shift changes</text>
   </svg>
   <div class="pageno">M6&middot;14</div>
 </section>
+
+<!-- ==== SLIDE 15 ==== -->
 <section>
-  <h2 class="t">Frontmatter in, body and scripts on demand</h2>
-  <p class="s">three load tiers, one context budget</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="The short skill file is loaded into the window at all times while the scripts and reference files it points to are only read at the moment their step runs.">
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8"><rect x="60" y="60" width="420" height="120" rx="12" class="f-green"/></g>
-    <text x="270" y="108" text-anchor="middle" class="lbl-b">SKILL.md</text>
-    <text x="270" y="150" text-anchor="middle" class="lbl-sm">short, and always loaded</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4" stroke-dasharray="9 7"><rect x="60" y="220" width="420" height="140" rx="12"/></g>
-    <text x="270" y="270" text-anchor="middle" class="lbl">scripts/ &middot; references/</text>
-    <text x="270" y="316" text-anchor="middle" class="lbl-sm">read only when that step runs</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M500,120 L610,160" marker-end="url(#ah)"/><path d="M500,290 L610,200" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8"><rect x="620" y="110" width="420" height="140" rx="12"/></g>
-    <text x="830" y="160" text-anchor="middle" class="lbl-b">the context window</text>
-    <text x="830" y="206" text-anchor="middle" class="lbl-sm">holding the index, not the manual</text>
+  <h2 class="t">A decision that moved</h2>
+  <p class="s">&quot;keep the stock as it is&quot;</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="An instruction about stock became a schema that forbids a second pod, and so an availability decision.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="70" width="300" height="200" rx="10"/></g><text x="190" y="144" text-anchor="middle" class="lbl-b">Meera:</text><text x="190" y="178" text-anchor="middle" class="lbl-sm">keep in-memory</text><text x="190" y="212" text-anchor="middle" class="lbl-sm">stock</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="70" width="300" height="200" rx="10"/></g><text x="550" y="144" text-anchor="middle" class="lbl-b">schema:</text><text x="550" y="178" text-anchor="middle" class="lbl-sm">replicaCount</text><text x="550" y="212" text-anchor="middle" class="lbl-sm">must be 1</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="760" y="70" width="300" height="200" rx="10"/></g><text x="910" y="161" text-anchor="middle" class="lbl-b">every drain</text><text x="910" y="195" text-anchor="middle" class="lbl-sm">an outage</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M345,170 L395,170" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M705,170 L755,170" marker-end="url(#ah)"/></g>
   </svg>
-  <p class="recap fragment">Reference the detail; do not paste it. Next: Two Zones.</p>
   <div class="pageno">M6&middot;15</div>
 </section>
+
+<!-- ==== SLIDE 16 ==== -->
 <section class="divider">
-  <h2 class="t">Deterministic &amp; Reasoning Zones</h2>
-  <p class="s">the two halves of every SKILL.md body</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a laboratory technician running a sample on one side of a wall and a doctor reading the printed result on the other.">
-    <image href="../img/decks/m6/lab-and-doctor.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">The House Skill</h2>
+  <p class="s">a written-down habit</p>
   <div class="pageno">M6&middot;16</div>
 </section>
+
+<!-- ==== SLIDE 17 ==== -->
 <section>
-  <h2 class="t">Analogy &mdash; the lab and the doctor</h2>
-  <p class="s">the lab measures; the doctor interprets</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="A two-part scene divided by a wall. On the left a lab technician operates a blood-testing machine, mechanical and repeatable. On the right, separated by the wall, a doctor studies a chart thoughtfully, forming a diagnosis that varies with the case.">
-    <image href="../img/decks/m6/lab-and-doctor.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+  <h2 class="t">The skill stopped and asked</h2>
+  <p class="s">a rule meets a fact it does not cover</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The skill fired, hit the in-memory stock conflict, and a person chose two replicas with a recorded limit.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="300" height="210" rx="10"/></g><text x="190" y="156" text-anchor="middle" class="lbl-b">skill fires</text><text x="190" y="190" text-anchor="middle" class="lbl-sm">first call</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="60" width="300" height="210" rx="10"/></g><text x="550" y="139" text-anchor="middle" class="lbl-b">rule: 2 replicas</text><text x="550" y="173" text-anchor="middle" class="lbl-sm">code: stock</text><text x="550" y="207" text-anchor="middle" class="lbl-sm">in memory</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="760" y="60" width="300" height="210" rx="10"/></g><text x="910" y="139" text-anchor="middle" class="lbl-b">a person decides</text><text x="910" y="173" text-anchor="middle" class="lbl-sm">2 replicas,</text><text x="910" y="207" text-anchor="middle" class="lbl-sm">limit on board</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M345,165 L395,165" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M705,165 L755,165" marker-end="url(#ah)"/></g>
   </svg>
   <div class="pageno">M6&middot;17</div>
 </section>
+
+<!-- ==== SLIDE 18 ==== -->
 <section>
-  <h2 class="t">Deterministic zone, evidence, reasoning zone</h2>
-  <p class="s">scripts collect, the model judges</p>
-  <svg viewBox="0 0 1100 320" role="img" aria-label="A left-to-right pipeline. The deterministic zone, in blue, runs curl, jq, kubectl with same input to same output and is mechanically testable. It produces captured raw evidence. That flows into the reasoning zone, in orange, which interprets, diagnoses and recommends by judgment. It emits an output schema, in green.">
-    <!-- deterministic zone (fragment 1) -->
-    <g class="fragment" data-fragment-index="1">
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-        <rect x="40" y="90" width="260" height="140" rx="12" class="f-blue"/>
-      </g>
-      <text x="170" y="126" text-anchor="middle" class="lbl-b">deterministic zone</text>
-      <text x="170" y="158" text-anchor="middle" class="lbl-sm">curl · jq · kubectl</text>
-      <text x="170" y="188" text-anchor="middle" class="lbl-g">same in → same out</text>
-      <text x="170" y="214" text-anchor="middle" class="lbl-g">mechanically testable</text>
-    </g>
-    <!-- evidence hop (fragment 2) -->
-    <g class="fragment" data-fragment-index="2">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M300,160 L360,160" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4">
-        <rect x="365" y="120" width="150" height="80" rx="10"/>
-      </g>
-      <text x="440" y="155" text-anchor="middle" class="lbl">raw evidence</text>
-      <text x="440" y="182" text-anchor="middle" class="lbl-g">captured</text>
-    </g>
-    <!-- reasoning zone (fragment 3) -->
-    <g class="fragment" data-fragment-index="3">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M515,160 L575,160" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-        <rect x="580" y="90" width="260" height="140" rx="12" class="f-orange"/>
-      </g>
-      <text x="710" y="126" text-anchor="middle" class="lbl-b">reasoning zone</text>
-      <text x="710" y="158" text-anchor="middle" class="lbl-sm">interpret · diagnose</text>
-      <text x="710" y="184" text-anchor="middle" class="lbl-sm">· recommend</text>
-      <text x="710" y="214" text-anchor="middle" class="lbl-g">judgment</text>
-      <!-- output schema -->
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M840,160 L900,160" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-        <rect x="905" y="122" width="160" height="76" rx="10" class="f-green"/>
-      </g>
-      <text x="985" y="155" text-anchor="middle" class="lbl-b">output</text>
-      <text x="985" y="182" text-anchor="middle" class="lbl">schema</text>
-    </g>
+  <h2 class="t">The mistake it brought</h2>
+  <p class="s">13 of 13 policy rules passed</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The skill&#x27;s chart named objects release-service, so the name orders-api calls did not exist.">
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="480" height="200" rx="10"/></g><text x="280" y="134" text-anchor="middle" class="lbl-b">Service:</text><text x="280" y="168" text-anchor="middle" class="lbl-sm">inventory-api-</text><text x="280" y="202" text-anchor="middle" class="lbl-sm">inventory-api</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="480" height="200" rx="10"/></g><text x="820" y="151" text-anchor="middle" class="lbl-b">orders-api calls</text><text x="820" y="185" text-anchor="middle" class="lbl-sm">inventory-api:8081</text><text x="550" y="330" text-anchor="middle" class="lbl-g">never ready, and every syntax check was green</text>
   </svg>
   <div class="pageno">M6&middot;18</div>
 </section>
+
+<!-- ==== SLIDE 19 ==== -->
 <section>
-  <h2 class="t">Same verdict on Haiku: $0.055 vs $0.249</h2>
-  <p class="s">the script did the work, not the model</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Three measured runs of the same question. Skill plus script on Haiku, five and a half cents, correct and measured over a real window. Skill plus script on Sonnet, twenty five cents, the same answer. No script on Haiku, six cents, the right verdict reached by the wrong method, reading cumulative counters as a current rate.">
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="40" width="980" height="70" rx="10" class="f-green"/>
-    </g>
-    <text x="250" y="82" text-anchor="middle" class="lbl-b">skill + script &middot; Haiku</text>
-    <text x="600" y="82" text-anchor="middle" class="lbl">$0.055</text>
-    <text x="870" y="82" text-anchor="middle" class="lbl-good">measured over a window</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="134" width="980" height="70" rx="10" class="f-blue"/>
-    </g>
-    <text x="250" y="176" text-anchor="middle" class="lbl-b">skill + script &middot; Sonnet</text>
-    <text x="600" y="176" text-anchor="middle" class="lbl">$0.249</text>
-    <text x="870" y="176" text-anchor="middle" class="lbl">the identical answer</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="228" width="980" height="70" rx="10" class="f-red"/>
-    </g>
-    <text x="250" y="270" text-anchor="middle" class="lbl-b">no script &middot; Haiku</text>
-    <text x="600" y="270" text-anchor="middle" class="lbl">$0.061</text>
-    <text x="870" y="270" text-anchor="middle" class="lbl-bad">counters read as a rate</text>
-    <text x="550" y="326" text-anchor="middle" class="lbl-g">the wrong method was confident, formatted, and wrong</text>
+  <h2 class="t">Your first skill edit</h2>
+  <p class="s">fix the habit, not just the chart</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Add the naming rule to the skill, run the same request in a new session, and the check passes.">
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="70" width="300" height="200" rx="10"/></g><text x="190" y="144" text-anchor="middle" class="lbl-b">add one rule</text><text x="190" y="178" text-anchor="middle" class="lbl-sm">names follow</text><text x="190" y="212" text-anchor="middle" class="lbl-sm">the service</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="70" width="300" height="200" rx="10"/></g><text x="550" y="161" text-anchor="middle" class="lbl-b">new session</text><text x="550" y="195" text-anchor="middle" class="lbl-sm">same request</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="760" y="70" width="300" height="200" rx="10"/></g><text x="910" y="178" text-anchor="middle" class="lbl-b">static: PASS</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M345,170 L395,170" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M705,170 L755,170" marker-end="url(#ah)"/></g>
   </svg>
   <div class="pageno">M6&middot;19</div>
 </section>
-<section>
-  <h2 class="t">Tangled zones cannot be tested</h2>
-  <p class="s">you cannot re-run a judgement as a fixture</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Two panels. Left, tangled, in red: curl and interpret in one blob, with no clean input and no clean output. Right, separated, in green: a script takes a fixed fixture and you assert one finding, so collection becomes a function you can feed a fixture and check.">
-    <!-- tangled panel -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="70" y="70" width="410" height="210" rx="12" class="f-red"/>
-    </g>
-    <text x="275" y="108" text-anchor="middle" class="lbl-b">TANGLED</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <path d="M140,150 C210,130 250,190 320,160 C370,140 410,200 420,175"/>
-    </g>
-    <text x="275" y="200" text-anchor="middle" class="lbl-sm">curl + interpret, one blob</text>
-    <text x="275" y="238" text-anchor="middle" class="lbl-bad">no clean input · no clean output</text>
-    <!-- separated panel -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="620" y="70" width="410" height="210" rx="12" class="f-green"/>
-    </g>
-    <text x="825" y="108" text-anchor="middle" class="lbl-b">SEPARATED</text>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-      <rect x="660" y="140" width="110" height="50" rx="8"/>
-      <path d="M770,165 L820,165" marker-end="url(#ah)"/>
-      <rect x="825" y="140" width="110" height="50" rx="8"/>
-    </g>
-    <text x="715" y="170" text-anchor="middle" class="lbl-sm">script</text>
-    <text x="880" y="170" text-anchor="middle" class="lbl-sm">fixture</text>
-    <text x="825" y="238" text-anchor="middle" class="lbl-good">feed a fixture · assert one finding</text>
-  </svg>
-  <p class="recap fragment">Separate them and both halves become testable. Next: Invocation.</p>
+
+<!-- ==== SLIDE 20 ==== -->
+<section class="divider">
+  <h2 class="t">Check Behaviour</h2>
+  <p class="s">not syntax</p>
   <div class="pageno">M6&middot;20</div>
 </section>
-<section class="divider">
-  <h2 class="t">disable-model-invocation and context: fork</h2>
-  <p class="s">who may trigger it, and where it runs</p>
-  <svg viewBox="0 0 1200 460" role="img" aria-label="A skill can be triggered automatically by the agent or only by a human, and it can run in the main thread or in a forked context that keeps the main conversation clean.">
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8"><rect x="80" y="70" width="460" height="150" rx="14" class="f-green"/></g>
-    <text x="310" y="128" text-anchor="middle" class="lbl-b">auto-invoked</text>
-    <text x="310" y="176" text-anchor="middle" class="lbl-sm">the agent reaches for it when it fits</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8"><rect x="660" y="70" width="460" height="150" rx="14" class="f-orange"/></g>
-    <text x="890" y="128" text-anchor="middle" class="lbl-b">human-only</text>
-    <text x="890" y="176" text-anchor="middle" class="lbl-sm">a person has to ask for it by name</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8"><rect x="80" y="260" width="460" height="150" rx="14" class="f-blue"/></g>
-    <text x="310" y="318" text-anchor="middle" class="lbl-b">main thread</text>
-    <text x="310" y="366" text-anchor="middle" class="lbl-sm">its output stays in your window</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8"><rect x="660" y="260" width="460" height="150" rx="14" class="f-purple"/></g>
-    <text x="890" y="318" text-anchor="middle" class="lbl-b">forked context</text>
-    <text x="890" y="366" text-anchor="middle" class="lbl-sm">it works elsewhere and returns a result</text>
+
+<!-- ==== SLIDE 21 ==== -->
+<section>
+  <h2 class="t">Three layers of checks</h2>
+  <p class="s">each proves less than it seems</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Lint and schema prove validity, the policy proves the parts exist, the live test proves no request failed.">
+    <text x="220" y="30" text-anchor="middle" class="lbl-g">check</text><text x="720" y="30" text-anchor="middle" class="lbl-g">what it proves</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="360" height="85" rx="10"/></g><text x="220" y="100" text-anchor="middle" class="lbl-b">lint, kubeconform</text><text x="720" y="102" text-anchor="middle" class="lbl">it renders, it is valid</text><g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="160" width="360" height="85" rx="10"/></g><text x="220" y="210" text-anchor="middle" class="lbl-b">house policy</text><text x="720" y="212" text-anchor="middle" class="lbl">the parts are there</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="270" width="360" height="85" rx="10"/></g><text x="220" y="320" text-anchor="middle" class="lbl-b">live drain test</text><text x="720" y="322" text-anchor="middle" class="lbl">no request failed</text>
   </svg>
   <div class="pageno">M6&middot;21</div>
 </section>
+
+<!-- ==== SLIDE 22 ==== -->
 <section>
-  <h2 class="t">disable-model-invocation hides the skill</h2>
-  <p class="s">the slash command still works; the model cannot pick it</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A decision: does the skill change state. The no, observes-only branch leads to auto invocation, in green, fires when relevant, for service-health and k8s-diagnose. The yes, mutates branch leads to human-only, in red, runs on an explicit slash skill-name, for a restart or an apply, with a hand pulling the trigger.">
-    <!-- question -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="400" y="40" width="300" height="52" rx="12"/>
-    </g>
-    <text x="550" y="72" text-anchor="middle" class="lbl-b">does the skill change state?</text>
-    <!-- no branch -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round">
-      <path d="M400,80 L230,150" marker-end="url(#ahg)"/>
-    </g>
-    <text x="290" y="120" text-anchor="middle" class="lbl-g">no · observes</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="70" y="155" width="340" height="140" rx="12" class="f-green"/>
-    </g>
-    <text x="240" y="195" text-anchor="middle" class="lbl-b">auto-invocation</text>
-    <text x="240" y="228" text-anchor="middle" class="lbl-sm">fires when relevant</text>
-    <text x="240" y="266" text-anchor="middle" class="lbl-g">service-health · k8s-diagnose</text>
-    <!-- yes branch -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round">
-      <path d="M700,80 L870,150" marker-end="url(#ahg)"/>
-    </g>
-    <text x="810" y="120" text-anchor="middle" class="lbl-g">yes · mutates</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="690" y="155" width="340" height="140" rx="12" class="f-red"/>
-    </g>
-    <text x="860" y="195" text-anchor="middle" class="lbl-b">human-only</text>
-    <text x="860" y="228" text-anchor="middle" class="lbl-sm">explicit /skill-name</text>
-    <text x="860" y="266" text-anchor="middle" class="lbl-bad">a restart · an apply</text>
+  <h2 class="t">Ready is not &quot;nothing failed&quot;</h2>
+  <p class="s">the claim users care about</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A pod that comes back Ready is not the same claim as zero failed requests during a restart and a drain.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="480" height="220" rx="10"/></g><text x="280" y="161" text-anchor="middle" class="lbl-b">&quot;comes back Ready&quot;</text><text x="280" y="195" text-anchor="middle" class="lbl-sm">about the pod</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="480" height="220" rx="10"/></g><text x="820" y="144" text-anchor="middle" class="lbl-b">0 failed requests</text><text x="820" y="178" text-anchor="middle" class="lbl-sm">under load,</text><text x="820" y="212" text-anchor="middle" class="lbl-sm">restart + drain</text><text x="550" y="350" text-anchor="middle" class="lbl-g">the board row rests on the second</text>
   </svg>
   <div class="pageno">M6&middot;22</div>
 </section>
+
+<!-- ==== SLIDE 23 ==== -->
 <section>
-  <h2 class="t">context: fork keeps the main thread clean</h2>
-  <p class="s">the noisy part happens somewhere else</p>
-  <svg viewBox="0 0 1100 320" role="img" aria-label="A forked skill box swallows fifty log lines and twenty kubectl outputs, shown gray and dashed on the left, and returns only a three-line verdict, in green, to a clean main conversation panel, in blue, on the right.">
-    <!-- noisy inputs -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2" stroke-dasharray="5 5">
-      <rect x="60" y="80" width="180" height="60" rx="8"/>
-      <rect x="60" y="160" width="180" height="60" rx="8"/>
-    </g>
-    <text x="150" y="116" text-anchor="middle" class="lbl-sm">50 log lines</text>
-    <text x="150" y="196" text-anchor="middle" class="lbl-sm">20 kubectl outputs</text>
-    <!-- into fork -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-      <path d="M240,110 L360,140" marker-end="url(#ahg)"/>
-      <path d="M240,190 L360,160" marker-end="url(#ahg)"/>
-    </g>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="365" y="105" width="200" height="90" rx="12" class="f-orange"/>
-    </g>
-    <text x="465" y="145" text-anchor="middle" class="lbl-b">forked skill</text>
-    <text x="465" y="174" text-anchor="middle" class="lbl-g">isolated context</text>
-    <!-- verdict out -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M565,150 L660,150" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="665" y="118" width="150" height="64" rx="10" class="f-green"/>
-    </g>
-    <text x="740" y="145" text-anchor="middle" class="lbl-b">3-line</text>
-    <text x="740" y="170" text-anchor="middle" class="lbl">verdict</text>
-    <!-- main conversation -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M815,150 L875,150" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="880" y="100" width="170" height="100" rx="10" class="f-blue"/>
-    </g>
-    <text x="965" y="140" text-anchor="middle" class="lbl-b">main</text>
-    <text x="965" y="168" text-anchor="middle" class="lbl-sm">conversation</text>
+  <h2 class="t">Summary</h2>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Seven summary points.">
+    <text x="110" y="50" text-anchor="start" class="lbl">1  readiness, replicas, a pause, a budget</text><text x="110" y="105" text-anchor="start" class="lbl">2  read the repository first, with file names</text><text x="110" y="160" text-anchor="start" class="lbl">3  non-root by number; know which size</text><text x="110" y="215" text-anchor="start" class="lbl">4  accept most of a plan, reject what is not its job</text><text x="110" y="270" text-anchor="start" class="lbl">5  valid YAML is not ready YAML</text><text x="110" y="325" text-anchor="start" class="lbl">6  a skill closes gaps and can open new ones</text><text x="110" y="380" text-anchor="start" class="lbl">7  check behaviour, not syntax</text>
   </svg>
   <div class="pageno">M6&middot;23</div>
 </section>
-<section>
-  <h2 class="t">Human-only is not a permission control</h2>
-  <p class="s">it is intent, and intent can be overridden</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A human slash invoke passes gate one, invisibility, in orange, which blocks automatic invocation. It then hits gate two, the policy floor of deny rules and sandbox, in blue. A red stamp reads no override, the skill has no exception. The dashed auto-invocation path is stopped at gate one.">
-    <!-- human invoke -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="120" width="180" height="80" rx="10"/>
-    </g>
-    <text x="150" y="155" text-anchor="middle" class="lbl-b">human</text>
-    <text x="150" y="182" text-anchor="middle" class="lbl-sm">/service-restart</text>
-    <!-- gate 1 invisibility (fragment 1) -->
-    <g class="fragment" data-fragment-index="1">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M240,160 L330,160" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.8">
-        <rect x="335" y="110" width="200" height="100" rx="12" class="f-orange"/>
-      </g>
-      <text x="435" y="150" text-anchor="middle" class="lbl-b">gate 1</text>
-      <text x="435" y="180" text-anchor="middle" class="lbl">invisibility</text>
-      <!-- model invocation blocked -->
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="9 7" stroke-linecap="round">
-        <path d="M340,290 L435,215"/>
-      </g>
-      <text x="250" y="300" text-anchor="middle" class="lbl-g">auto-invocation</text>
-      <text x="250" y="324" text-anchor="middle" class="lbl-bad">blocked here</text>
-    </g>
-    <!-- gate 2 policy floor (fragment 2) -->
-    <g class="fragment" data-fragment-index="2">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M535,160 L625,160" marker-end="url(#ah)"/>
-      </g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3">
-        <rect x="630" y="100" width="260" height="120" rx="12" class="f-blue"/>
-      </g>
-      <text x="760" y="140" text-anchor="middle" class="lbl-b">gate 2 · policy floor</text>
-      <text x="760" y="172" text-anchor="middle" class="lbl-sm">deny rules · sandbox</text>
-      <text x="760" y="202" text-anchor="middle" class="lbl-g">(Module 2)</text>
-      <!-- no override stamp -->
-      <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="2.6">
-        <rect x="915" y="128" width="150" height="64" rx="8"/>
-      </g>
-      <text x="990" y="166" text-anchor="middle" class="lbl-bad">no override</text>
-    </g>
-  </svg>
-  <p class="recap fragment">Intent asks; module eight builds the wall. Next: Testing a Skill.</p>
-  <div class="pageno">M6&middot;24</div>
-</section>
-<section class="divider">
-  <h2 class="t">Skill Test Cases</h2>
-  <p class="s">three cases, not one</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: someone testing a smoke detector on the ceiling with the test button and with smoke.">
-    <image href="../img/decks/m6/smoke-detector-test.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
-  <div class="pageno">M6&middot;25</div>
-</section>
-<section>
-  <h2 class="t">Analogy &mdash; testing a smoke detector</h2>
-  <p class="s">it must alarm, and it must stay quiet</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="A smoke detector mounted on a ceiling, a hand reaching up from a step stool to press its test button, with a wisp of steam curling toward it from an unseen shower nearby.">
-    <image href="../img/decks/m6/smoke-detector-test.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
-  <div class="pageno">M6&middot;26</div>
-</section>
-<section>
-  <h2 class="t">Three fixtures: positive, negative, ambiguous</h2>
-  <p class="s">the middle one is the useful one</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Three test rows. Positive, in green: a known-good input, and it reports fine. Negative, in red and boxed heavier: the plan-stateful-replace fixture that destroys the prod database, and it must catch the replace. Ambiguous, in orange: a service unreachable, and it says so and stops.">
-    <!-- positive row -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="90" y="36" width="920" height="70" rx="10" class="f-green"/>
-    </g>
-    <text x="200" y="78" text-anchor="middle" class="lbl-b">POSITIVE</text>
-    <text x="500" y="78" text-anchor="middle" class="lbl">known-good input</text>
-    <text x="830" y="78" text-anchor="middle" class="lbl-good">&#8594; reports fine</text>
-    <!-- negative row, heavier -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="3.6">
-      <rect x="70" y="130" width="960" height="86" rx="10" class="f-red"/>
-    </g>
-    <text x="200" y="166" text-anchor="middle" class="lbl-b">NEGATIVE</text>
-    <text x="200" y="194" text-anchor="middle" class="lbl-g">the one with teeth</text>
-    <text x="545" y="180" text-anchor="middle" class="lbl-sm">plan-stateful-replace: destroys the prod DB</text>
-    <text x="830" y="180" text-anchor="middle" class="lbl-bad">&#8594; CATCH the replace</text>
-    <!-- ambiguous row -->
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="90" y="240" width="920" height="70" rx="10" class="f-orange"/>
-    </g>
-    <text x="200" y="282" text-anchor="middle" class="lbl-b">AMBIGUOUS</text>
-    <text x="500" y="282" text-anchor="middle" class="lbl">service unreachable</text>
-    <text x="830" y="282" text-anchor="middle" class="lbl">&#8594; say so &amp; stop</text>
-  </svg>
-  <div class="pageno">M6&middot;27</div>
-</section>
-<section>
-  <h2 class="t">Two failures a positive test cannot see</h2>
-  <p class="s">passing every good case proves almost nothing</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="Two failure modes a positive test cannot detect: a skill that always reports healthy passes every good case while catching nothing, and a skill with a vague trigger gets pulled into unrelated work. The negative case and the no-fire case are what expose them.">
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6"><rect x="50" y="56" width="470" height="250" rx="12" class="f-red"/></g>
-    <text x="285" y="106" text-anchor="middle" class="lbl-b">it always says &ldquo;looks fine&rdquo;</text>
-    <text x="285" y="158" text-anchor="middle" class="lbl-sm">passes every positive test</text>
-    <text x="285" y="196" text-anchor="middle" class="lbl-sm">catches nothing at all</text>
-    <text x="285" y="262" text-anchor="middle" class="lbl">caught by: the replace fixture</text>
-    <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.6"><rect x="580" y="56" width="470" height="250" rx="12" class="f-orange"/></g>
-    <text x="815" y="106" text-anchor="middle" class="lbl-b">it fires on everything</text>
-    <text x="815" y="158" text-anchor="middle" class="lbl-sm">a vague trigger pulls it in</text>
-    <text x="815" y="196" text-anchor="middle" class="lbl-sm">on unrelated work</text>
-    <text x="815" y="262" text-anchor="middle" class="lbl">caught by: a task it should ignore</text>
-    <text x="550" y="384" text-anchor="middle" class="lbl-g">both look like success until you design a case to fail</text>
-  </svg>
-  <p class="recap fragment">A green report is not evidence until the red case passes. Next: what you carry into the lab.</p>
-  <div class="pageno">M6&middot;28</div>
-</section>
-<section>
-  <h2 class="t">What you carry into the lab</h2>
-  <p class="s">five habits for skills you can trust</p>
-  <svg viewBox="0 0 1100 440" role="img" aria-label="Five numbered rows: pick the primitive first, write the description as a trigger, keep the skill an index, separate collection from reasoning, and test the silence as well as the alarm.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><circle cx="140" cy="60" r="26"/><circle cx="140" cy="150" r="26"/><circle cx="140" cy="240" r="26"/><circle cx="140" cy="330" r="26"/><circle cx="140" cy="420" r="26"/></g>
-    <text x="140" y="70" text-anchor="middle" class="lbl-b">1</text><text x="140" y="160" text-anchor="middle" class="lbl-b">2</text><text x="140" y="250" text-anchor="middle" class="lbl-b">3</text><text x="140" y="340" text-anchor="middle" class="lbl-b">4</text><text x="140" y="430" text-anchor="middle" class="lbl-b">5</text>
-    <text x="200" y="70" class="lbl-b">pick the primitive before you write anything</text>
-    <text x="200" y="160" class="lbl-b">the description is a trigger, not a label</text>
-    <text x="200" y="250" class="lbl-b">keep the skill an index into the detail</text>
-    <text x="200" y="340" class="lbl-b">scripts collect; the model interprets</text>
-    <text x="200" y="430" class="lbl-b">test that it stays quiet, not just that it fires</text>
-  </svg>
-  <div class="pageno">M6&middot;29</div>
-</section>
+
+<!-- ==== SLIDE 24 ==== -->
 <section>
   <h2 class="t">What you will do as part of the lab</h2>
-  <p class="s">six steps, about an hour</p>
-  <svg viewBox="0 0 1430 220" role="img" aria-label="Six lab steps revealed one at a time: triage a real P1 by hand, capture what you just did as a SKILL.md, report a different incident without ever naming the skill, check it stays quiet on a near miss, push the deterministic part into a script and run it on Haiku for five and a half cents, and ask for a restart to see that human-only is intent rather than enforcement.">
-    <g class="fragment" data-fragment-index="1" transform="translate(30,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M70,92 L70,60"/><path d="M70,60 L38,28"/><path d="M70,60 L102,28"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">triage it by hand</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">a real P1, no skill</text>
-    </g>
-    <g class="fragment" data-fragment-index="2" transform="translate(275,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><rect x="44" y="24" width="52" height="64" rx="6" class="f-purple"/></g><g fill="none" stroke="#757575" stroke-width="2"><path d="M56,44 L84,44"/><path d="M56,58 L84,58"/><path d="M56,72 L76,72"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">capture what you did</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">as a SKILL.md</text>
-    </g>
-    <g class="fragment" data-fragment-index="3" transform="translate(520,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.2"><rect x="24" y="30" width="44" height="52" rx="6"/><rect x="76" y="30" width="44" height="52" rx="6"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">a new incident</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">you never name it</text>
-    </g>
-    <g class="fragment" data-fragment-index="4" transform="translate(765,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><rect x="30" y="28" width="80" height="48" rx="10" class="f-blue"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="round"><path d="M50,76 L46,94 L66,76"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">the near miss</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">it must stay quiet</text>
-    </g>
-    <g class="fragment" data-fragment-index="5" transform="translate(1010,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><circle cx="70" cy="56" r="32" class="f-green"/></g><g fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linecap="round"><path d="M54,58 L66,70 L88,42"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">push it to a script</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">Haiku, $0.055</text>
-    </g>
-    <g class="fragment" data-fragment-index="6" transform="translate(1255,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" stroke="#1e1e1e" stroke-width="2.2"><path d="M70,26 L106,86 L34,86 Z" class="f-orange"/></g><text x="70" y="78" text-anchor="middle" class="lbl-b">!</text>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">ask for a restart</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">human-only is intent</text>
-    </g>
+  <p class="s">the project, about 30 minutes</p>
+  <svg viewBox="0 0 1430 260" role="img" aria-label="Six cards: fresh repo, read, images, first chart, skill and edit, drain on kind.">
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="70" width="210" height="130" rx="10"/></g><text x="135" y="126" text-anchor="middle" class="lbl-b">Fresh repo</text><text x="135" y="160" text-anchor="middle" class="lbl-sm">from bare</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="260" y="70" width="210" height="130" rx="10"/></g><text x="365" y="126" text-anchor="middle" class="lbl-b">Read</text><text x="365" y="160" text-anchor="middle" class="lbl-sm">plan mode</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="490" y="70" width="210" height="130" rx="10"/></g><text x="595" y="126" text-anchor="middle" class="lbl-b">Images</text><text x="595" y="160" text-anchor="middle" class="lbl-sm">plan + diff</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="720" y="70" width="210" height="130" rx="10"/></g><text x="825" y="126" text-anchor="middle" class="lbl-b">First chart</text><text x="825" y="160" text-anchor="middle" class="lbl-sm">4 failures</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="950" y="70" width="210" height="130" rx="10"/></g><text x="1055" y="126" text-anchor="middle" class="lbl-b">Skill</text><text x="1055" y="160" text-anchor="middle" class="lbl-sm">and the edit</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="1180" y="70" width="210" height="130" rx="10"/></g><text x="1285" y="126" text-anchor="middle" class="lbl-b">Drain</text><text x="1285" y="160" text-anchor="middle" class="lbl-sm">on kind</text></g>
   </svg>
-  <div class="pageno">M6&middot;30</div>
+  <div class="pageno">M6&middot;24</div>
 </section>
-
-
-
-
-
-
 
 </div></div>
 

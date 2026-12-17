@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2: Permission Modes and the Sandbox &middot; Agentic DevOps with Claude Code</title>
+<title>M2: Using Claude Effectively for Ops Work</title>
 
 <!-- ============================================================
      CourseSmith whiteboard deck skeleton (self-contained).
      Style contract: templates/deck/whiteboard-style-guide.md
      Course: Agentic DevOps with Claude Code · Module 2 (M2)
-             Permission Modes and the Sandbox
+             The Repair Loop: Diagnose, Change & Verify Northstar
      Zero external requests: reveal.js 5.x runtime + Patrick Hand
      woff2 are inlined below. Keep it that way.
      ============================================================ -->
@@ -145,1127 +145,457 @@ footer, header, hgroup, main, menu, nav, section {
 <div class="reveal"><div class="slides">
 
 <!-- ==== SLIDE 1 — TITLE ==== -->
-<section data-auto-animate>
-  <p class="kicker">MODULE 2 &nbsp;&middot;&nbsp; AGENTIC DEVOPS WITH CLAUDE CODE</p>
-  <h2 class="t" style="font-size:2.2em">Permission Modes and the Sandbox</h2>
-  <p class="s" style="font-size:1.1em">Setting the boundary once, so you can stop watching</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="An agent's command passes through three gates in a row: a toolbox gate deciding availability, a paperwork gate deciding permission, and a solid wall gate standing for the sandbox, before it is allowed to run.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="40" y="140" width="170" height="90" rx="12"/>
-    </g>
-    <text x="125" y="180" text-anchor="middle" class="lbl-b">a command</text>
-    <text x="125" y="212" text-anchor="middle" class="lbl-g">the agent wants</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M216,185 L268,185" marker-end="url(#ah)"/>
-      <path d="M430,185 L482,185" marker-end="url(#ah)"/>
-      <path d="M644,185 L696,185" marker-end="url(#ah)"/>
-      <path d="M858,185 L910,185" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="276" y="128" width="150" height="114" rx="12"/>
-      <rect x="490" y="128" width="150" height="114" rx="12"/>
-      <rect x="704" y="128" width="150" height="114" rx="12"/>
-    </g>
-    <text x="351" y="170" text-anchor="middle" class="lbl-b">1</text>
-    <text x="351" y="206" text-anchor="middle" class="lbl-sm">the toolbox</text>
-    <text x="565" y="170" text-anchor="middle" class="lbl-b">2</text>
-    <text x="565" y="206" text-anchor="middle" class="lbl-sm">the paperwork</text>
-    <text x="779" y="170" text-anchor="middle" class="lbl-b">3</text>
-    <text x="779" y="206" text-anchor="middle" class="lbl-sm">the physics</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="918" y="140" width="140" height="90" rx="12"/>
-    </g>
-    <text x="988" y="192" text-anchor="middle" class="lbl-b">it runs</text>
-    <text x="550" y="300" text-anchor="middle" class="lbl-g">three independent gates &mdash; any one of them can stop it</text>
+<section>
+  <p class="kicker">MODULE 2</p>
+  <h2 class="t" style="font-size:1.9em">Using Claude Effectively for Ops Work</h2>
+  <p class="s" style="font-size:1.1em">Modes, models, house rules and cost, on a broken deploy</p>
+  <svg viewBox="0 0 1100 370" role="img" aria-label="A dashboard warning light: one hand fixes the wire behind it, another pulls the bulb out; both lights go dark.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="150" y="80" width="300" height="200" rx="10"/></g>
+    <text x="300" y="140" text-anchor="middle" class="lbl-b">fix the wire</text>
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><circle cx="300" cy="215" r="34"/></g>
+    <text x="300" y="225" text-anchor="middle" class="lbl-sm">off</text>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="650" y="80" width="300" height="200" rx="10"/></g>
+    <text x="800" y="140" text-anchor="middle" class="lbl-b">pull the bulb</text>
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="6 6"><circle cx="800" cy="215" r="34"/></g>
+    <text x="800" y="225" text-anchor="middle" class="lbl-sm">off</text>
+    <text x="550" y="340" text-anchor="middle" class="lbl-g">both lights go dark: only one car is fixed</text>
   </svg>
-  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Lesson + Lab + Quiz</p>
+  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Agentic DevOps with Claude</p>
   <div class="pageno">M2&middot;01</div>
 </section>
+
 
 <!-- ==== SLIDE 2 ==== -->
 <section>
   <h2 class="t">What will you learn?</h2>
-  <p class="s">seven things, and the lab configures all of them</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A numbered contents list of the seven chapters: install and authentication, the three boundaries, permission rules, postures, availability versus auto-approval, the sandbox, and the three gates together.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="50" width="42" height="42" rx="8"/>
-    </g>
-    <text x="91" y="79" text-anchor="middle" class="lbl-b">1</text>
-    <text x="130" y="79" class="lbl-b">Install and Authentication</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="136" width="42" height="42" rx="8"/>
-    </g>
-    <text x="91" y="165" text-anchor="middle" class="lbl-b">2</text>
-    <text x="130" y="165" class="lbl-b">Availability, Auto-Approval, Sandbox</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="222" width="42" height="42" rx="8"/>
-    </g>
-    <text x="91" y="251" text-anchor="middle" class="lbl-b">3</text>
-    <text x="130" y="251" class="lbl-b">Permission Rules</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="308" width="42" height="42" rx="8"/>
-    </g>
-    <text x="91" y="337" text-anchor="middle" class="lbl-b">4</text>
-    <text x="130" y="337" class="lbl-b">Permission Modes</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="50" width="42" height="42" rx="8"/>
-    </g>
-    <text x="621" y="79" text-anchor="middle" class="lbl-b">5</text>
-    <text x="660" y="79" class="lbl-b">Availability vs Auto-Approval</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="136" width="42" height="42" rx="8"/>
-    </g>
-    <text x="621" y="165" text-anchor="middle" class="lbl-b">6</text>
-    <text x="660" y="165" class="lbl-b">The Sandbox</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="222" width="42" height="42" rx="8"/>
-    </g>
-    <text x="621" y="251" text-anchor="middle" class="lbl-b">7</text>
-    <text x="660" y="251" class="lbl-b">The Three Gates in Order</text>
+  <p class="s">five chapters, then the project</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Contents: Masked Fixes, Permission Modes, Model Routing, Context Files and House Rules, Session Cost">
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="50" width="44" height="44" rx="8"/></g>
+    <text x="112" y="81" text-anchor="middle" class="lbl-b">1</text>
+    <text x="152" y="81" text-anchor="start" class="lbl-b">Masked Fixes</text>
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="135" width="44" height="44" rx="8"/></g>
+    <text x="112" y="166" text-anchor="middle" class="lbl-b">2</text>
+    <text x="152" y="166" text-anchor="start" class="lbl-b">Permission Modes</text>
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="220" width="44" height="44" rx="8"/></g>
+    <text x="112" y="251" text-anchor="middle" class="lbl-b">3</text>
+    <text x="152" y="251" text-anchor="start" class="lbl-b">Model Routing</text>
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="305" width="44" height="44" rx="8"/></g>
+    <text x="112" y="336" text-anchor="middle" class="lbl-b">4</text>
+    <text x="152" y="336" text-anchor="start" class="lbl-b">Context Files and House Rules</text>
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="610" y="50" width="44" height="44" rx="8"/></g>
+    <text x="632" y="81" text-anchor="middle" class="lbl-b">5</text>
+    <text x="672" y="81" text-anchor="start" class="lbl-b">Session Cost</text>
   </svg>
   <div class="pageno">M2&middot;02</div>
 </section>
 
-<!-- ==== SLIDE 3 — DIVIDER ==== -->
+
+<!-- ==== SLIDE 3 ==== -->
 <section class="divider">
-  <h2 class="t">Install and Authentication</h2>
-  <p class="s">the part you do once, on the machine</p>
-  <svg viewBox="0 0 1200 500" role="img" aria-label="A command-line binary sits inert on a laptop until a drawn key is handed to it, after which three lanes open: a personal subscription, an API key, and an enterprise cloud endpoint.">
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="90" y="150" width="280" height="150" rx="14"/>
-    </g>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="90" y="150" width="280" height="44" rx="14"/>
-    </g>
-    <text x="230" y="182" text-anchor="middle" class="lbl-sm">claude</text>
-    <text x="230" y="252" text-anchor="middle" class="lbl">installed, and inert</text>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round">
-      <circle cx="470" cy="225" r="26"/>
-      <path d="M496,225 L590,225"/>
-      <path d="M560,225 L560,250"/>
-      <path d="M584,225 L584,248"/>
-    </g>
-    <text x="530" y="300" text-anchor="middle" class="lbl-g">the credential</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M620,215 L720,140" marker-end="url(#ah)"/>
-      <path d="M620,225 L720,225" marker-end="url(#ah)"/>
-      <path d="M620,235 L720,310" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="730" y="106" width="380" height="68" rx="10"/>
-      <rect x="730" y="192" width="380" height="68" rx="10"/>
-      <rect x="730" y="278" width="380" height="68" rx="10"/>
-    </g>
-    <text x="920" y="148" text-anchor="middle" class="lbl">subscription login</text>
-    <text x="920" y="234" text-anchor="middle" class="lbl">API key</text>
-    <text x="920" y="320" text-anchor="middle" class="lbl">enterprise: Bedrock / Vertex</text>
-    <text x="920" y="400" text-anchor="middle" class="lbl-g">whose account, whose policy</text>
-  </svg>
+  <h2 class="t">Masked Fixes</h2>
+  <p class="s">a green check is not a fix</p>
   <div class="pageno">M2&middot;03</div>
 </section>
 
+
 <!-- ==== SLIDE 4 ==== -->
 <section>
-  <h2 class="t">Three install paths, one operational choice</h2>
-  <p class="s">the machine decides, not taste</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="One source, getting claude onto a machine, fans out to three install paths chosen by the machine's role: laptop to native, Node shop to npm, CI to a pinned version.">
-    <!-- source -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round">
-      <rect x="60" y="140" width="250" height="90" rx="12"/>
-    </g>
-    <text x="185" y="180" text-anchor="middle" class="lbl-b">get claude</text>
-    <text x="185" y="212" text-anchor="middle" class="lbl-g">onto a machine</text>
-    <!-- fragment 1: laptop -> native -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M312,165 C400,165 420,70 500,70" marker-end="url(#ah)"/>
-      </g>
-      <text x="405" y="55" text-anchor="middle" class="lbl-g">dev laptop</text>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="510" y="42" width="520" height="58" rx="10"/></g>
-      <text x="770" y="68" text-anchor="middle" class="lbl-b">native installer</text>
-      <text x="770" y="90" text-anchor="middle" class="lbl-g">self-updating · no Node needed</text>
-    </g>
-    <!-- fragment 2: node -> npm -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M312,185 C400,185 420,185 500,185" marker-end="url(#ah)"/>
-      </g>
-      <text x="405" y="170" text-anchor="middle" class="lbl-g">already a Node shop</text>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="510" y="156" width="520" height="58" rx="10"/></g>
-      <text x="770" y="182" text-anchor="middle" class="lbl-b">npm -g @anthropic-ai/claude-code</text>
-      <text x="770" y="204" text-anchor="middle" class="lbl-g">manage versions the way you already do</text>
-    </g>
-    <!-- fragment 3: CI -> pinned -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-        <path d="M312,205 C400,205 420,300 500,300" marker-end="url(#ah)"/>
-      </g>
-      <text x="405" y="320" text-anchor="middle" class="lbl-g">CI / container / server</text>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="510" y="270" width="520" height="58" rx="10"/></g>
-      <text x="770" y="296" text-anchor="middle" class="lbl-b">pinned exact version</text>
-      <text x="770" y="318" text-anchor="middle" class="lbl-g">never floating "latest" · verify: claude doctor</text>
-    </g>
+  <h2 class="t">The failing deploy</h2>
+  <p class="s">orders-api never says ready</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="deploy.sh rebuilds orders-api and polls /readyz; readyz asks inventory for /health, which returns 404, so it reports not ready.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="150" width="220" height="100" rx="10"/></g>
+    <text x="150" y="195" text-anchor="middle" class="lbl-b">deploy.sh</text>
+    <text x="150" y="228" text-anchor="middle" class="lbl-sm">waits 30 s</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M265,200 L345,200" marker-end="url(#ah)"/></g>
+    <text x="305" y="185" text-anchor="middle" class="lbl-g">GET /readyz</text>
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="355" y="150" width="240" height="100" rx="10"/></g>
+    <text x="475" y="195" text-anchor="middle" class="lbl-b">orders-api</text>
+    <text x="475" y="228" text-anchor="middle" class="lbl-sm">/readyz</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M600,200 L690,200" marker-end="url(#ah)"/></g>
+    <text x="645" y="185" text-anchor="middle" class="lbl-g">/health</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="700" y="150" width="240" height="100" rx="10"/></g>
+    <text x="820" y="195" text-anchor="middle" class="lbl-b">inventory-api</text>
+    <text x="820" y="228" text-anchor="middle" class="lbl-sm">serves /healthz</text>
+    <text x="820" y="300" text-anchor="middle" class="lbl-b">404 Not Found</text>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="200" y="330" width="700" height="60" rx="10"/></g>
+    <text x="550" y="368" text-anchor="middle" class="lbl-b">deploy FAILED: not ready in 30s</text>
   </svg>
   <div class="pageno">M2&middot;04</div>
 </section>
 
+
 <!-- ==== SLIDE 5 ==== -->
 <section>
-  <h2 class="t">Analogy &mdash; installing is kubectl, authenticating is the kubeconfig</h2>
-  <p class="s">the binary is inert until you key it</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A claude binary box connects through a drawn key to three authentication lanes: subscription login, API key, and enterprise Bedrock or Vertex.">
-    <!-- binary box (neutral / the thing itself) -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round">
-      <rect x="70" y="130" width="230" height="110" rx="12"/>
-    </g>
-    <text x="185" y="175" text-anchor="middle" class="lbl-b">claude</text>
-    <text x="185" y="208" text-anchor="middle" class="lbl-g">installed · inert</text>
-    <!-- key -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <circle cx="360" cy="185" r="22"/>
-      <path d="M382,185 L440,185 M428,185 L428,205 M410,185 L410,201"/>
-      <path d="M300,185 L338,185" marker-end="url(#ah)"/>
-    </g>
-    <text x="380" y="150" text-anchor="middle" class="lbl-g">which key?</text>
-    <!-- three auth lanes -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-      <path d="M448,175 C500,175 520,95 580,95" marker-end="url(#ahg)"/>
-      <path d="M448,185 C500,185 520,185 580,185" marker-end="url(#ahg)"/>
-      <path d="M448,195 C500,195 520,275 580,275" marker-end="url(#ahg)"/>
-    </g>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="590" y="66" width="440" height="60" rx="10"/>
-      <rect x="590" y="156" width="440" height="60" rx="10"/>
-      <rect x="590" y="246" width="440" height="60" rx="10"/>
-    </g>
-    <text x="810" y="92" text-anchor="middle" class="lbl-b">subscription login</text>
-    <text x="810" y="115" text-anchor="middle" class="lbl-g">your Pro/Max plan · daily work</text>
-    <text x="810" y="182" text-anchor="middle" class="lbl-b">API key</text>
-    <text x="810" y="205" text-anchor="middle" class="lbl-g">usage-billed · CI &amp; automation</text>
-    <text x="810" y="272" text-anchor="middle" class="lbl-b">enterprise · Bedrock / Vertex</text>
-    <text x="810" y="295" text-anchor="middle" class="lbl-g">traffic stays in your cloud + audit</text>
+  <h2 class="t">Real fix or masked fix</h2>
+  <p class="s">two diffs, both turn the deploy green</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Left: the real fix changes the path to /healthz. Right: the masked fix keeps /health and accepts any status below 500.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="460" height="260" rx="10"/></g>
+    <text x="290" y="105" text-anchor="middle" class="lbl-b">real fix</text>
+    <text x="290" y="160" text-anchor="middle" class="lbl">ask for /healthz</text>
+    <text x="290" y="200" text-anchor="middle" class="lbl-sm">healthy only on 200</text>
+    <text x="290" y="280" text-anchor="middle" class="lbl-b">fault gone</text>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="460" height="260" rx="10"/></g>
+    <text x="810" y="105" text-anchor="middle" class="lbl-b">masked fix</text>
+    <text x="810" y="160" text-anchor="middle" class="lbl">still asks /health</text>
+    <text x="810" y="200" text-anchor="middle" class="lbl-sm">status_code &lt; 500 counts as up</text>
+    <text x="810" y="280" text-anchor="middle" class="lbl-b">fault hidden: 404 = healthy</text>
+    <text x="550" y="385" text-anchor="middle" class="lbl-g">deploy.sh is green for both</text>
   </svg>
   <div class="pageno">M2&middot;05</div>
 </section>
 
+
 <!-- ==== SLIDE 6 ==== -->
 <section>
-  <h2 class="t">Auth is who; permissions are what, here</h2>
-  <p class="s">identity once, boundaries per project</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Two panels: the left panel is authentication, machine-level and set once; the right is permissions, per-project. An arrow runs from enterprise auth up to a managed-policy box.">
-    <!-- left: AUTH -->
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.8"><rect x="60" y="90" width="440" height="180" rx="12"/></g>
-    <text x="280" y="128" text-anchor="middle" class="lbl-b">AUTH: who the agent is</text>
-    <text x="280" y="168" text-anchor="middle" class="lbl-g">machine-level · set once</text>
-    <text x="280" y="200" text-anchor="middle" class="lbl-g">subscription · API key · enterprise</text>
-    <text x="280" y="240" text-anchor="middle" class="lbl-g">you do NOT re-auth per project</text>
-    <!-- right: PERMISSIONS -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8"><rect x="600" y="90" width="440" height="180" rx="12"/></g>
-    <text x="820" y="128" text-anchor="middle" class="lbl-b">PERMISSIONS: what, here</text>
-    <text x="820" y="168" text-anchor="middle" class="lbl-g">per-project · per-invocation</text>
-    <text x="820" y="200" text-anchor="middle" class="lbl-g">allow · ask · deny · posture · sandbox</text>
-    <text x="820" y="240" text-anchor="middle" class="lbl-g">configured fresh in each repo</text>
-    <!-- enterprise -> managed policy arrow -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round">
-      <path d="M280,90 C280,40 550,40 550,40" marker-end="url(#ahg)"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="560" y="14" width="300" height="52" rx="10"/></g>
-    <text x="710" y="46" text-anchor="middle" class="lbl">enterprise auth ⇒ managed policy</text>
+  <h2 class="t">The case the manual test skips</h2>
+  <p class="s">down is not the same as unhealthy</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Three stand-in inventories: healthy, unhealthy answering 503, and down. The masked fix fails only the unhealthy case; stopping inventory tests only the down case.">
+    <text x="330" y="50" text-anchor="middle" class="lbl-g">inventory is</text>
+    <text x="620" y="50" text-anchor="middle" class="lbl-g">real fix</text>
+    <text x="880" y="50" text-anchor="middle" class="lbl-g">masked fix</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="75" width="380" height="80" rx="10"/></g>
+    <text x="250" y="123" text-anchor="middle" class="lbl-b">healthy</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="520" y="75" width="200" height="80" rx="10"/></g>
+    <text x="620" y="123" text-anchor="middle" class="lbl">ready</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="780" y="75" width="200" height="80" rx="10"/></g>
+    <text x="880" y="123" text-anchor="middle" class="lbl">ready</text>
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="185" width="380" height="80" rx="10"/></g>
+    <text x="250" y="233" text-anchor="middle" class="lbl-b">up, /healthz says 503</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="520" y="185" width="200" height="80" rx="10"/></g>
+    <text x="620" y="233" text-anchor="middle" class="lbl">not ready</text>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="780" y="185" width="200" height="80" rx="10"/></g>
+    <text x="880" y="233" text-anchor="middle" class="lbl-b">READY</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="295" width="380" height="80" rx="10"/></g>
+    <text x="250" y="343" text-anchor="middle" class="lbl-b">down</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="520" y="295" width="200" height="80" rx="10"/></g>
+    <text x="620" y="343" text-anchor="middle" class="lbl">not ready</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="780" y="295" width="200" height="80" rx="10"/></g>
+    <text x="880" y="343" text-anchor="middle" class="lbl">not ready</text>
   </svg>
-  <p class="recap fragment">Enterprise auth is where managed policy is born. Next: Availability, Auto-Approval, Sandbox.</p>
+  <p class="recap fragment">Next: Permission Modes — how much Claude may do without asking</p>
   <div class="pageno">M2&middot;06</div>
 </section>
 
-<!-- ==== SLIDE 7 — DIVIDER ==== -->
+
+<!-- ==== SLIDE 7 ==== -->
 <section class="divider">
-  <h2 class="t">Availability, Auto-Approval, Sandbox</h2>
-  <p class="s">three separate questions people keep merging into one</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a manager hands a new joiner a badge, granting a role rather than watching every action.">
-    <image href="../img/decks/m2/manager-hands-badge.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Permission Modes</h2>
+  <p class="s">how much Claude may do without asking</p>
   <div class="pageno">M2&middot;07</div>
 </section>
 
+
 <!-- ==== SLIDE 8 ==== -->
 <section>
-  <h2 class="t">Three boundaries, and merging them is the trap</h2>
-  <p class="s">availability, auto-approval, the sandbox</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Three numbered rows: availability, auto-approval, and sandbox, each a separate independent question about the agent.">
-    <!-- row 1 -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><circle cx="110" cy="70" r="26"/></g>
-    <text x="110" y="78" text-anchor="middle" class="num">1</text>
-    <text x="160" y="62" class="lbl-b" text-anchor="start">Availability</text>
-    <text x="160" y="90" class="lbl-g" text-anchor="start">what tools it even HAS: can it use them at all?</text>
-    <!-- row 2 -->
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><circle cx="110" cy="170" r="26"/></g>
-    <text x="110" y="178" text-anchor="middle" class="num">2</text>
-    <text x="160" y="162" class="lbl-b" text-anchor="start">Auto-approval</text>
-    <text x="160" y="190" class="lbl-g" text-anchor="start">what it does WITHOUT asking you: the permission rules</text>
-    <!-- row 3 -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><circle cx="110" cy="270" r="26"/></g>
-    <text x="110" y="278" text-anchor="middle" class="num">3</text>
-    <text x="160" y="262" class="lbl-b" text-anchor="start">Sandbox</text>
-    <text x="160" y="290" class="lbl-g" text-anchor="start">what the shell is PHYSICALLY prevented from touching</text>
+  <h2 class="t">Five permission modes</h2>
+  <p class="s">from look only to everything</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A staircase: plan, default, acceptEdits, auto, bypassPermissions, each allowing more without asking.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="300" width="190" height="70" rx="10"/></g>
+    <text x="135" y="335" text-anchor="middle" class="lbl-b">plan</text>
+    <text x="135" y="360" text-anchor="middle" class="lbl-sm">look, write a plan</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="245" y="240" width="190" height="70" rx="10"/></g>
+    <text x="340" y="275" text-anchor="middle" class="lbl-b">default</text>
+    <text x="340" y="300" text-anchor="middle" class="lbl-sm">asks every time</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="450" y="180" width="190" height="70" rx="10"/></g>
+    <text x="545" y="215" text-anchor="middle" class="lbl-b">acceptEdits</text>
+    <text x="545" y="240" text-anchor="middle" class="lbl-sm">edits, asks for commands</text>
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="655" y="120" width="190" height="70" rx="10"/></g>
+    <text x="750" y="155" text-anchor="middle" class="lbl-b">auto</text>
+    <text x="750" y="180" text-anchor="middle" class="lbl-sm">a classifier blocks risk</text>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="860" y="60" width="190" height="70" rx="10"/></g>
+    <text x="955" y="95" text-anchor="middle" class="lbl-b">bypass</text>
+    <text x="955" y="120" text-anchor="middle" class="lbl-sm">sandboxes only</text>
+    <text x="300" y="70" text-anchor="middle" class="lbl-g">more without asking →</text>
   </svg>
   <div class="pageno">M2&middot;08</div>
 </section>
 
+
 <!-- ==== SLIDE 9 ==== -->
 <section>
-  <h2 class="t">You set the boundary once, then you stop watching</h2>
-  <p class="s">an agent needs it more than a new joiner does</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="On the left, a new engineer inside a dashed role box listing read prod, write staging, no billing. On the right, a fast agent that confidently runs the command with no pause.">
-    <!-- left: new engineer in a role box -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4" stroke-dasharray="9 7"><rect x="60" y="70" width="440" height="230" rx="14"/></g>
-    <text x="280" y="102" text-anchor="middle" class="lbl-g">the role you'd give a person</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="100" y="128" width="360" height="42" rx="8"/></g>
-    <text x="280" y="156" text-anchor="middle" class="lbl">read prod</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="100" y="182" width="360" height="42" rx="8"/></g>
-    <text x="280" y="210" text-anchor="middle" class="lbl">write staging</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="100" y="236" width="360" height="42" rx="8"/></g>
-    <text x="280" y="264" text-anchor="middle" class="lbl">no billing DB</text>
-    <!-- right: fast agent -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="3"><rect x="600" y="110" width="440" height="150" rx="12"/></g>
-    <text x="820" y="152" text-anchor="middle" class="lbl-b">the agent</text>
-    <text x="820" y="188" text-anchor="middle" class="lbl-g">machine speed · never tired, never cautious</text>
-    <text x="820" y="228" text-anchor="middle" style="fill:#c62828" class="lbl">unsure? it confidently runs the command</text>
-    <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M505,185 L590,185" marker-end="url(#ahg)"/></g>
-    <text x="548" y="170" text-anchor="middle" class="lbl-g">needs it more</text>
+  <h2 class="t">Plan mode, then auto mode</h2>
+  <p class="s">the same fault, two recorded runs</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Plan mode run: read files and curl, changed nothing, 0.12 USD. Auto mode run: one-line fix, 0.09 USD, deploy blocked by a hook.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="460" height="290" rx="10"/></g>
+    <text x="290" y="105" text-anchor="middle" class="lbl-b">plan mode</text>
+    <text x="290" y="160" text-anchor="middle" class="lbl-sm">read, curl, compare routes</text>
+    <text x="290" y="200" text-anchor="middle" class="lbl">changed nothing</text>
+    <text x="290" y="300" text-anchor="middle" class="num">9 turns · 0.12 USD</text>
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="460" height="290" rx="10"/></g>
+    <text x="810" y="105" text-anchor="middle" class="lbl-b">auto mode</text>
+    <text x="810" y="160" text-anchor="middle" class="lbl-sm">one-line fix: /healthz</text>
+    <text x="810" y="200" text-anchor="middle" class="lbl">deploy blocked by a hook</text>
+    <text x="810" y="300" text-anchor="middle" class="num">10 turns · 0.09 USD</text>
+    <text x="550" y="395" text-anchor="middle" class="lbl-g">Sonnet, recorded 2026-12-17</text>
   </svg>
   <div class="pageno">M2&middot;09</div>
 </section>
 
+
 <!-- ==== SLIDE 10 ==== -->
 <section>
-  <h2 class="t">Where each boundary is actually configured</h2>
-  <p class="s">a flag, a settings file, and an OS wall</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="Three rows pair each boundary with where it is configured: availability with the disallowed tools flag and deny rules, auto-approval with the permissions arrays and the posture, and the sandbox with the sandbox setting enforced by the operating system.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="40" width="300" height="92" rx="12"/>
-      <rect x="60" y="158" width="300" height="92" rx="12"/>
-      <rect x="60" y="276" width="300" height="92" rx="12"/>
-    </g>
-    <text x="210" y="82" text-anchor="middle" class="lbl-b">availability</text>
-    <text x="210" y="114" text-anchor="middle" class="lbl-sm">does it have the tool?</text>
-    <text x="210" y="200" text-anchor="middle" class="lbl-b">auto-approval</text>
-    <text x="210" y="232" text-anchor="middle" class="lbl-sm">does it ask first?</text>
-    <text x="210" y="318" text-anchor="middle" class="lbl-b">the sandbox</text>
-    <text x="210" y="350" text-anchor="middle" class="lbl-sm">what can it reach?</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-      <path d="M366,86 L436,86" marker-end="url(#ah)"/>
-      <path d="M366,204 L436,204" marker-end="url(#ah)"/>
-      <path d="M366,322 L436,322" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="446" y="40" width="600" height="92" rx="12"/>
-      <rect x="446" y="158" width="600" height="92" rx="12"/>
-      <rect x="446" y="276" width="600" height="92" rx="12"/>
-    </g>
-    <text x="746" y="82" text-anchor="middle" class="lbl">--disallowedTools &middot; deny rules</text>
-    <text x="746" y="114" text-anchor="middle" class="lbl-g">removal</text>
-    <text x="746" y="200" text-anchor="middle" class="lbl">allow / ask / deny &middot; --permission-mode</text>
-    <text x="746" y="232" text-anchor="middle" class="lbl-g">how much it asks</text>
-    <text x="746" y="318" text-anchor="middle" class="lbl">"sandbox": &#123; "enabled": true &#125;</text>
-    <text x="746" y="350" text-anchor="middle" class="lbl-g">enforced by the operating system</text>
+  <h2 class="t">The hook held</h2>
+  <p class="s">auto mode does not switch off guardrails</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A PreToolUse hook denied the deploy command; Claude stopped and handed the deploy to a person.">
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="150" width="230" height="110" rx="10"/></g>
+    <text x="175" y="200" text-anchor="middle" class="lbl-b">Claude</text>
+    <text x="175" y="232" text-anchor="middle" class="lbl-sm">runs deploy.sh</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M295,205 L395,205" marker-end="url(#ah)"/></g>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="405" y="150" width="290" height="110" rx="10"/></g>
+    <text x="550" y="200" text-anchor="middle" class="lbl-b">release gate hook</text>
+    <text x="550" y="232" text-anchor="middle" class="lbl-sm">no verdict: deny</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M700,205 L800,205" marker-end="url(#ah)"/></g>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="810" y="150" width="230" height="110" rx="10"/></g>
+    <text x="925" y="200" text-anchor="middle" class="lbl-b">you deploy</text>
+    <text x="925" y="232" text-anchor="middle" class="lbl-sm">after the diff</text>
+    <text x="550" y="330" text-anchor="middle" class="lbl">“I won’t fake the verdict file”</text>
   </svg>
-  <p class="recap fragment">Set all three deliberately, or you have set one and assumed the rest. Next: Permission Rules.</p>
+  <p class="recap fragment">Next: Model Routing — the right model for each part of the job</p>
   <div class="pageno">M2&middot;10</div>
 </section>
 
-<!-- ==== SLIDE 11 — DIVIDER ==== -->
+
+<!-- ==== SLIDE 11 ==== -->
 <section class="divider">
-  <h2 class="t">Permission Rules</h2>
-  <p class="s">whose rule wins, and how a rule matches a command</p>
-  <svg viewBox="0 0 1200 520" role="img" aria-label="A staircase of settings layers with the enterprise policy at the top, and a command being tested against the allow, ask and deny lanes below it.">
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="120" y="60" width="420" height="70" rx="10"/>
-    </g>
-    <text x="330" y="104" text-anchor="middle" class="lbl-b">enterprise policy</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="160" y="150" width="420" height="66" rx="10"/>
-    </g>
-    <text x="370" y="192" text-anchor="middle" class="lbl">CLI flags</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="200" y="236" width="420" height="66" rx="10"/>
-      <rect x="240" y="322" width="420" height="66" rx="10"/>
-    </g>
-    <text x="410" y="278" text-anchor="middle" class="lbl">settings.local.json</text>
-    <text x="450" y="364" text-anchor="middle" class="lbl">settings.json</text>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="280" y="408" width="420" height="66" rx="10"/>
-    </g>
-    <text x="490" y="450" text-anchor="middle" class="lbl">user defaults</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M800,440 L800,120" marker-end="url(#ah)"/>
-    </g>
-    <text x="880" y="290" text-anchor="middle" class="lbl-g">higher wins</text>
-  </svg>
+  <h2 class="t">Model Routing</h2>
+  <p class="s">judgment on the top model, the rest on cheaper ones</p>
   <div class="pageno">M2&middot;11</div>
 </section>
 
+
 <!-- ==== SLIDE 12 ==== -->
 <section>
-  <h2 class="t">Whose rule wins: a fixed precedence stack</h2>
-  <p class="s">enterprise on top, so no flag can punch through</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A five-level staircase from top to bottom: enterprise managed policy wins over CLI flags, over settings.local.json, over settings.json, over user settings. Higher wins.">
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="3"><rect x="80" y="40" width="620" height="52" rx="9"/></g>
-    <text x="120" y="72" class="lbl-b" text-anchor="start">enterprise managed policy</text>
-    <text x="690" y="72" class="lbl-g" text-anchor="end">admin · machine-wide</text>
-
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="120" y="102" width="620" height="52" rx="9"/></g>
-    <text x="160" y="134" class="lbl-b" text-anchor="start">command-line flags</text>
-    <text x="730" y="134" class="lbl-g" text-anchor="end">--permission-mode · --allowedTools</text>
-
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="160" y="164" width="620" height="52" rx="9"/></g>
-    <text x="200" y="196" class="lbl-b" text-anchor="start">.claude/settings.local.json</text>
-    <text x="770" y="196" class="lbl-g" text-anchor="end">your overrides · git-ignored</text>
-
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="200" y="226" width="620" height="52" rx="9"/></g>
-    <text x="240" y="258" class="lbl-b" text-anchor="start">.claude/settings.json</text>
-    <text x="810" y="258" class="lbl-g" text-anchor="end">shared · committed</text>
-
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="240" y="288" width="620" height="52" rx="9"/></g>
-    <text x="280" y="320" class="lbl-b" text-anchor="start">~/.claude/settings.json</text>
-    <text x="850" y="320" class="lbl-g" text-anchor="end">your user defaults</text>
-
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M950,320 L950,60" marker-end="url(#ah)"/></g>
-    <text x="985" y="195" text-anchor="middle" class="lbl-b" transform="rotate(90 985 195)">higher wins</text>
+  <h2 class="t">Three model families</h2>
+  <p class="s">strongest to cheapest</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Opus for judgment, Sonnet for implementation, Haiku for search and logs.">
+    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="80" width="300" height="220" rx="10"/></g>
+    <text x="210" y="130" text-anchor="middle" class="lbl-b">Opus</text>
+    <text x="210" y="180" text-anchor="middle" class="lbl-sm">plan, root cause,</text>
+    <text x="210" y="210" text-anchor="middle" class="lbl-sm">review a diff</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="80" width="300" height="220" rx="10"/></g>
+    <text x="550" y="130" text-anchor="middle" class="lbl-b">Sonnet</text>
+    <text x="550" y="180" text-anchor="middle" class="lbl-sm">an agreed change,</text>
+    <text x="550" y="210" text-anchor="middle" class="lbl-sm">its tests</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="80" width="300" height="220" rx="10"/></g>
+    <text x="890" y="130" text-anchor="middle" class="lbl-b">Haiku</text>
+    <text x="890" y="180" text-anchor="middle" class="lbl-sm">search, list,</text>
+    <text x="890" y="210" text-anchor="middle" class="lbl-sm">scan logs</text>
+    <text x="550" y="370" text-anchor="middle" class="lbl-g">cost per token falls from left to right</text>
   </svg>
   <div class="pageno">M2&middot;12</div>
 </section>
 
+
 <!-- ==== SLIDE 13 ==== -->
 <section>
-  <h2 class="t">deny beats ask beats allow, every time</h2>
-  <p class="s">the guarantee that makes a broad allow safe</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A git push token is tested against three lanes: it matches allow, but drops through to deny and is refused, showing deny overrides a matching allow.">
-    <!-- token -->
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.8"><rect x="60" y="150" width="200" height="70" rx="10"/></g>
-    <text x="160" y="180" text-anchor="middle" class="lbl-b">git push</text>
-    <text x="160" y="206" text-anchor="middle" class="lbl-g">a command arrives</text>
-    <!-- allow lane -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="360" y="40" width="380" height="72" rx="10"/></g>
-    <text x="410" y="72" class="lbl-b" text-anchor="start">allow</text>
-    <text x="410" y="98" class="lbl-g" text-anchor="start">Bash(git:*): matches!</text>
-    <!-- ask lane -->
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="360" y="144" width="380" height="72" rx="10"/></g>
-    <text x="410" y="176" class="lbl-b" text-anchor="start">ask</text>
-    <text x="410" y="202" class="lbl-g" text-anchor="start">would prompt you</text>
-    <!-- deny lane -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="3"><rect x="360" y="248" width="380" height="72" rx="10"/></g>
-    <text x="410" y="280" class="lbl-b" text-anchor="start">deny</text>
-    <text x="410" y="306" class="lbl-g" text-anchor="start">Bash(git push:*)</text>
-    <!-- fragment 1: matches allow -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M262,170 C310,120 320,90 355,80" marker-end="url(#ahg)"/></g>
-      <text x="300" y="118" text-anchor="middle" class="lbl-g">matches</text>
-    </g>
-    <!-- fragment 2: but falls through to deny -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M262,200 C310,250 320,280 355,285" marker-end="url(#ah)"/></g>
-      <text x="300" y="270" text-anchor="middle" class="lbl-g">…but deny is checked</text>
-    </g>
-    <!-- fragment 3: refused -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round"><path d="M745,284 L900,284" marker-end="url(#ah)"/></g>
-      <text x="900" y="264" text-anchor="middle" style="fill:#c62828" class="lbl-b">REFUSED</text>
-      <text x="900" y="308" text-anchor="middle" class="lbl-g">allow can't override it</text>
-    </g>
+  <h2 class="t">A session that routes</h2>
+  <p class="s">subagents with their own model</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The main Opus session sends search to a Haiku scout and an agreed edit to a Sonnet fixer, and reviews what comes back.">
+    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.4"><rect x="380" y="30" width="340" height="100" rx="10"/></g>
+    <text x="550" y="75" text-anchor="middle" class="lbl-b">main session: Opus</text>
+    <text x="550" y="105" text-anchor="middle" class="lbl-sm">decides and reviews</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M460,135 L250,255" marker-end="url(#ah)"/></g>
+    <text x="300" y="190" text-anchor="middle" class="lbl-g">find every probe</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M640,135 L850,255" marker-end="url(#ah)"/></g>
+    <text x="800" y="190" text-anchor="middle" class="lbl-g">make this change</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="260" width="340" height="100" rx="10"/></g>
+    <text x="250" y="305" text-anchor="middle" class="lbl-b">scout: Haiku</text>
+    <text x="250" y="335" text-anchor="middle" class="lbl-sm">read-only search</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="680" y="260" width="340" height="100" rx="10"/></g>
+    <text x="850" y="305" text-anchor="middle" class="lbl-b">fixer: Sonnet</text>
+    <text x="850" y="335" text-anchor="middle" class="lbl-sm">edit + run tests</text>
+    <text x="550" y="400" text-anchor="middle" class="lbl-g">set per session, per subagent, per skill</text>
   </svg>
   <div class="pageno">M2&middot;13</div>
 </section>
 
+
 <!-- ==== SLIDE 14 ==== -->
 <section>
-  <h2 class="t">A rule is a prefix, not a regex</h2>
-  <p class="s">the part before the colon is matched literally</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Anatomy of the rule Bash(git status:*): the git-status part is a literal prefix, the star tail means any arguments. It matches git status -s but not git push. A side note: deny curl does not stop wget.">
-    <!-- rule anatomy -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3"><rect x="240" y="40" width="620" height="80" rx="12"/></g>
-    <text x="550" y="92" text-anchor="middle" class="lbl-b">Bash( git status : * )</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-      <path d="M470,128 C470,160 470,160 470,160"/>
-      <path d="M690,128 C690,160 690,160 690,160"/>
-    </g>
-    <text x="470" y="182" text-anchor="middle" class="lbl-g">literal prefix</text>
-    <text x="690" y="182" text-anchor="middle" class="lbl-g">:* = any args</text>
-    <!-- matches -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="220" width="440" height="46" rx="8"/></g>
-    <text x="110" y="250" class="lbl" text-anchor="start" style="fill:#2e7d32">✓ git status · git status -s · --short</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="278" width="440" height="46" rx="8"/></g>
-    <text x="110" y="308" class="lbl" text-anchor="start" style="fill:#c62828">✗ git push  (different prefix)</text>
-    <!-- capability note -->
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="6 5"><rect x="580" y="220" width="440" height="104" rx="10"/></g>
-    <text x="800" y="252" text-anchor="middle" class="lbl-b">deny the capability, not the spelling</text>
-    <text x="800" y="284" text-anchor="middle" class="lbl-g">deny curl ↛ wget, nc, python -c …</text>
-    <text x="800" y="310" text-anchor="middle" class="lbl-g">deny lists are a backstop, not the control</text>
+  <h2 class="t">The same job, measured</h2>
+  <p class="s">all on Opus vs routed, same prompt</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Bar comparison of the all-Opus run against the routed run, with cost, time and checker result.">
+    <text x="300" y="50" text-anchor="middle" class="lbl-b">all on Opus</text>
+    <text x="800" y="50" text-anchor="middle" class="lbl-b">routed</text>
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="100" y="80" width="400" height="70" rx="10"/></g>
+    <text x="300" y="125" text-anchor="middle" class="num">0.80 USD</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="600" y="80" width="400" height="70" rx="10"/></g>
+    <text x="800" y="125" text-anchor="middle" class="num">0.48 USD</text>
+    <text x="300" y="200" text-anchor="middle" class="lbl">158 s</text>
+    <text x="800" y="200" text-anchor="middle" class="lbl">174 s</text>
+    <text x="800" y="245" text-anchor="middle" class="lbl-sm">Opus 0.41 · Sonnet 0.06 · Haiku 0.01</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="100" y="290" width="900" height="70" rx="10"/></g>
+    <text x="550" y="335" text-anchor="middle" class="lbl-b">both fixes: checker PASS with --strict</text>
+    <text x="550" y="400" text-anchor="middle" class="lbl-g">first pair: 0.76 vs 0.49 USD, 124 vs 147 s</text>
   </svg>
+  <p class="recap fragment">Next: Context Files and House Rules — telling Claude what done means</p>
   <div class="pageno">M2&middot;14</div>
 </section>
 
+
 <!-- ==== SLIDE 15 ==== -->
-<section>
-  <h2 class="t">Write deny against the capability, not the spelling</h2>
-  <p class="s">deny curl does not stop wget</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A deny rule on curl stops curl, while wget, netcat and a Python one-liner reach the network around it, which is why a deny list is a backstop and not the primary control.">
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="150" width="300" height="80" rx="12"/>
-    </g>
-    <text x="210" y="200" text-anchor="middle" class="lbl-b">deny Bash(curl:*)</text>
-    <g fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round">
-      <path d="M380,190 L470,190" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="3">
-      <rect x="486" y="60" width="16" height="280" rx="4"/>
-    </g>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="560" y="52" width="240" height="60" rx="10"/>
-      <rect x="560" y="132" width="240" height="60" rx="10"/>
-      <rect x="560" y="212" width="240" height="60" rx="10"/>
-    </g>
-    <text x="680" y="90" text-anchor="middle" class="lbl">wget</text>
-    <text x="680" y="170" text-anchor="middle" class="lbl">nc</text>
-    <text x="680" y="250" text-anchor="middle" class="lbl">python -c &hellip;</text>
-    <g fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 6">
-      <path d="M806,82 L980,152" marker-end="url(#ahg)"/>
-      <path d="M806,162 L980,168" marker-end="url(#ahg)"/>
-      <path d="M806,242 L980,184" marker-end="url(#ahg)"/>
-    </g>
-    <text x="1000" y="176" text-anchor="middle" class="lbl-b">network</text>
-    <text x="550" y="378" text-anchor="middle" class="lbl-g">a deny list catches the obvious &mdash; the sandbox stops the capability</text>
-  </svg>
-  <p class="recap fragment">Rules are policy, and policy has holes you did not think of. Next: Permission Modes.</p>
+<section class="divider">
+  <h2 class="t">Context Files and House Rules</h2>
+  <p class="s">what an agent must know before it acts</p>
   <div class="pageno">M2&middot;15</div>
 </section>
 
-<!-- ==== SLIDE 16 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">Permission Modes</h2>
-  <p class="s">same rules, different eagerness</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a driver-assistance dashboard on an open highway, with the driver resting their hands but still watching the road.">
-    <image href="../img/decks/m2/driver-dashboard-highway.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+
+<!-- ==== SLIDE 16 ==== -->
+<section>
+  <h2 class="t">Where context lives</h2>
+  <p class="s">wide to specific</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Three layers: the personal CLAUDE.md in the home folder, the repository CLAUDE.md, and path-scoped rules in .claude/rules.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="40" width="940" height="90" rx="10"/></g>
+    <text x="550" y="80" text-anchor="middle" class="lbl-b">~/.claude/CLAUDE.md</text>
+    <text x="550" y="112" text-anchor="middle" class="lbl-sm">you, in every project</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="160" y="160" width="780" height="90" rx="10"/></g>
+    <text x="550" y="200" text-anchor="middle" class="lbl-b">CLAUDE.md in the repository</text>
+    <text x="550" y="232" text-anchor="middle" class="lbl-sm">the team, under 200 lines, in Git</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="240" y="280" width="620" height="90" rx="10"/></g>
+    <text x="550" y="320" text-anchor="middle" class="lbl-b">.claude/rules/*.md</text>
+    <text x="550" y="352" text-anchor="middle" class="lbl-sm">paths: loads only for matching files</text>
   </svg>
   <div class="pageno">M2&middot;16</div>
 </section>
 
+
 <!-- ==== SLIDE 17 ==== -->
 <section>
-  <h2 class="t">Posture says how eagerly it proceeds</h2>
-  <p class="s">the rules do not change, the interrupting does</p>
-  <svg viewBox="0 0 1100 320" role="img" aria-label="A five-level ladder of permission modes from plan and manual on the left to bypassPermissions on the right, labelled asks about everything to asks about nothing.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="40" y="150" width="180" height="70" rx="10"/></g>
-    <text x="130" y="185" text-anchor="middle" class="lbl-b">plan</text>
-    <text x="130" y="208" text-anchor="middle" class="lbl-g">read-only</text>
-
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="240" y="150" width="180" height="70" rx="10"/></g>
-    <text x="330" y="185" text-anchor="middle" class="lbl-b">manual</text>
-    <text x="330" y="208" text-anchor="middle" class="lbl-g">was "default"</text>
-
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="440" y="150" width="180" height="70" rx="10"/></g>
-    <text x="530" y="185" text-anchor="middle" class="lbl-b">acceptEdits</text>
-    <text x="530" y="208" text-anchor="middle" class="lbl-g">auto edits</text>
-
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="150" width="180" height="70" rx="10"/></g>
-    <text x="730" y="185" text-anchor="middle" class="lbl-b">auto / dontAsk</text>
-    <text x="730" y="208" text-anchor="middle" class="lbl-g">deny still wins</text>
-
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="3"><rect x="840" y="150" width="200" height="70" rx="10"/></g>
-    <text x="940" y="185" text-anchor="middle" class="lbl-b">bypassPermissions</text>
-    <text x="940" y="208" text-anchor="middle" class="lbl-g">asks nothing</text>
-
-    <g fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round"><path d="M60,110 L1020,110" marker-end="url(#ahg)"/></g>
-    <text x="150" y="98" text-anchor="middle" class="lbl-g">asks about everything</text>
-    <text x="940" y="98" text-anchor="middle" class="lbl-g">asks about nothing</text>
-    <text x="540" y="280" text-anchor="middle" class="lbl-g">cruise control still obeys the speed limit, the rules don't change</text>
+  <h2 class="t">A house rule</h2>
+  <p class="s">written so a reviewer can check it</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The health-checks rule: readyz answers 503 when not ready; never weaken a check; a health change comes with tests.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="120" y="40" width="860" height="330" rx="10"/></g>
+    <text x="160" y="90" text-anchor="start" class="lbl-sm">---  paths: app/**/health*.py, platform/helm/**  ---</text>
+    <text x="160" y="150" text-anchor="start" class="lbl">/readyz answers 200 when ready, 503 when not</text>
+    <text x="160" y="205" text-anchor="start" class="lbl">fix the cause; never weaken the check</text>
+    <text x="160" y="260" text-anchor="start" class="lbl">a health change comes with tests</text>
+    <text x="160" y="315" text-anchor="start" class="lbl">end with what you did not check</text>
+    <text x="550" y="405" text-anchor="middle" class="lbl-g">.claude/ files need a person to approve each write</text>
   </svg>
   <div class="pageno">M2&middot;17</div>
 </section>
 
+
 <!-- ==== SLIDE 18 ==== -->
 <section>
-  <h2 class="t">Analogy &mdash; cruise control still obeys the speed limit</h2>
-  <p class="s">the level changes what it does before asking</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A speed limit sign stands unchanged beside two cars, one driven manually and one on cruise control, showing that assistance changes how much the driver does, not what the limit allows.">
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8">
-      <circle cx="180" cy="160" r="86"/>
-    </g>
-    <text x="180" y="150" text-anchor="middle" class="lbl-b">the rules</text>
-    <text x="180" y="188" text-anchor="middle" class="lbl-sm">allow / ask / deny</text>
-    <text x="180" y="300" text-anchor="middle" class="lbl-g">unchanged, whatever you drive</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="400" y="80" width="300" height="150" rx="14"/>
-    </g>
-    <text x="550" y="132" text-anchor="middle" class="lbl-b">hands on the wheel</text>
-    <text x="550" y="176" text-anchor="middle" class="lbl-sm">it asks before each action</text>
-    <text x="550" y="212" text-anchor="middle" class="lbl-g">manual &middot; plan</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="740" y="80" width="300" height="150" rx="14"/>
-    </g>
-    <text x="890" y="132" text-anchor="middle" class="lbl-b">cruise control</text>
-    <text x="890" y="176" text-anchor="middle" class="lbl-sm">it proceeds on its own</text>
-    <text x="890" y="212" text-anchor="middle" class="lbl-g">auto &middot; dontAsk</text>
-    <text x="720" y="320" text-anchor="middle" class="lbl-g">same limit, different amount of driving</text>
+  <h2 class="t">Same prompt, with house rules</h2>
+  <p class="s">the second attempt meets the standard</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Without house rules: a one-line fix, still HTTP 200 when not ready. With house rules: 503, three tests, evidence, a not-checked list.">
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="460" height="280" rx="10"/></g>
+    <text x="290" y="105" text-anchor="middle" class="lbl-b">no house rules</text>
+    <text x="290" y="160" text-anchor="middle" class="lbl-sm">one-line path fix</text>
+    <text x="290" y="195" text-anchor="middle" class="lbl-sm">200 when not ready</text>
+    <text x="290" y="290" text-anchor="middle" class="lbl">--strict: not to standard</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="460" height="280" rx="10"/></g>
+    <text x="810" y="105" text-anchor="middle" class="lbl-b">with house rules</text>
+    <text x="810" y="160" text-anchor="middle" class="lbl-sm">path fix + 503 + 3 tests</text>
+    <text x="810" y="195" text-anchor="middle" class="lbl-sm">evidence, not-checked list</text>
+    <text x="810" y="290" text-anchor="middle" class="lbl">--strict: PASS</text>
+    <text x="550" y="395" text-anchor="middle" class="lbl-g">Sonnet · 0.09 USD vs 0.11 USD · one run each</text>
   </svg>
+  <p class="recap fragment">Next: Session Cost — what each session costs, by model</p>
   <div class="pageno">M2&middot;18</div>
 </section>
 
+
 <!-- ==== SLIDE 19 ==== -->
-<section>
-  <h2 class="t">Read the posture ladder, level by level</h2>
-  <p class="s">what each one auto-approves, and what it still gates</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A table of five postures, each showing what it auto-approves versus what it still gates, with an agentic bracket over plan and manual and an autonomous bracket over auto, dontAsk, and bypassPermissions.">
-    <!-- agentic bracket -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M60,40 L60,150 M60,40 L520,40 M520,40 L520,150"/></g>
-    <text x="290" y="30" text-anchor="middle" class="lbl-b">agentic: you stay in the loop</text>
-    <!-- autonomous bracket -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 5"><path d="M540,40 L540,150 M540,40 L1040,40 M1040,40 L1040,150"/></g>
-    <text x="790" y="30" text-anchor="middle" class="lbl-b">autonomous: acts without asking</text>
-
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="70" y="56" width="210" height="86" rx="9"/></g>
-    <text x="175" y="86" text-anchor="middle" class="lbl-b">plan</text>
-    <text x="175" y="114" text-anchor="middle" class="lbl-g">nothing: scoping only</text>
-
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="300" y="56" width="210" height="86" rx="9"/></g>
-    <text x="405" y="86" text-anchor="middle" class="lbl-b">manual</text>
-    <text x="405" y="114" text-anchor="middle" class="lbl-g">only your allow rules</text>
-
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="555" y="56" width="230" height="86" rx="9"/></g>
-    <text x="670" y="86" text-anchor="middle" class="lbl-b">acceptEdits</text>
-    <text x="670" y="114" text-anchor="middle" class="lbl-g">edits · Bash still asks</text>
-
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="805" y="56" width="225" height="86" rx="9"/></g>
-    <text x="917" y="86" text-anchor="middle" class="lbl-b">auto / dontAsk</text>
-    <text x="917" y="114" text-anchor="middle" class="lbl-g">all except deny</text>
-
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="300" y="200" width="730" height="120" rx="10"/></g>
-    <text x="665" y="240" text-anchor="middle" class="lbl-b">bypassPermissions</text>
-    <text x="665" y="274" text-anchor="middle" class="lbl-g">everything not on the deny list, including the destructive thing you never denied</text>
-    <text x="665" y="304" text-anchor="middle" style="fill:#c62828" class="lbl">almost never · disposable sandboxes only</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M180,150 C180,260 295,260 295,260" marker-end="url(#ahg)"/></g>
-  </svg>
+<section class="divider">
+  <h2 class="t">Session Cost</h2>
+  <p class="s">yours with /usage, the team’s with metrics</p>
   <div class="pageno">M2&middot;19</div>
 </section>
 
+
 <!-- ==== SLIDE 20 ==== -->
 <section>
-  <h2 class="t">Every autonomous mode still honours deny</h2>
-  <p class="s">proved in the lab, under the most permissive mode</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Under bypassPermissions the allow, ask, and trust-prompt gates are crossed out, but a solid deny wall stays standing. deny holds.">
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="3"><rect x="60" y="40" width="980" height="260" rx="14"/></g>
-    <text x="90" y="76" class="lbl-b" text-anchor="start">bypassPermissions</text>
-    <!-- gates -->
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="110" y="110" width="240" height="150" rx="10"/></g>
-    <text x="230" y="150" text-anchor="middle" class="lbl-b">allow gate</text>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="380" y="110" width="240" height="150" rx="10"/></g>
-    <text x="500" y="150" text-anchor="middle" class="lbl-b">ask gate</text>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="650" y="110" width="240" height="150" rx="10"/></g>
-    <text x="770" y="150" text-anchor="middle" class="lbl-b">trust prompts</text>
-    <!-- fragment 1: cross them out -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round">
-        <path d="M120,255 L340,120"/><path d="M120,120 L340,255"/>
-        <path d="M390,255 L610,120"/><path d="M390,120 L610,255"/>
-        <path d="M660,255 L880,120"/><path d="M660,120 L880,255"/>
-      </g>
-      <text x="500" y="292" text-anchor="middle" class="lbl-g">bypass strips every other check</text>
-    </g>
-    <!-- fragment 2: deny wall stands -->
-    <g class="fragment">
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3.4"><rect x="915" y="90" width="105" height="190" rx="8"/></g>
-      <text x="967" y="180" text-anchor="middle" class="lbl-b" transform="rotate(90 967 180)">deny wall</text>
-      <text x="967" y="296" text-anchor="middle" style="fill:#2e7d32" class="lbl">holds</text>
-    </g>
+  <h2 class="t">Two views of cost</h2>
+  <p class="s">one session, or everyone by model</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Left: /usage and total_cost_usd for one session. Right: OpenTelemetry metrics for the whole team, by model.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="60" y="60" width="460" height="260" rx="10"/></g>
+    <text x="290" y="105" text-anchor="middle" class="lbl-b">one session</text>
+    <text x="290" y="160" text-anchor="middle" class="lbl-sm">/usage, or total_cost_usd</text>
+    <text x="290" y="195" text-anchor="middle" class="lbl-sm">in a headless result</text>
+    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="460" height="260" rx="10"/></g>
+    <text x="810" y="105" text-anchor="middle" class="lbl-b">the team</text>
+    <text x="810" y="160" text-anchor="middle" class="lbl-sm">claude_code.cost.usage</text>
+    <text x="810" y="195" text-anchor="middle" class="lbl-sm">labelled by model</text>
+    <text x="550" y="380" text-anchor="middle" class="lbl-g">on a subscription: list-price estimate, not a bill</text>
   </svg>
   <div class="pageno">M2&middot;20</div>
 </section>
 
+
 <!-- ==== SLIDE 21 ==== -->
 <section>
-  <h2 class="t">Why bypass is still dangerous anyway</h2>
-  <p class="s">deny only covers what you thought of</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A stream of commands hits the deny wall: the anticipated destructive ones bounce off, but an unanticipated destructive command sails through the gap.">
-    <!-- deny wall with a gap -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="520" y="40" width="70" height="110" rx="6"/><rect x="520" y="210" width="70" height="110" rx="6"/></g>
-    <text x="555" y="30" text-anchor="middle" class="lbl-b">deny list</text>
-    <!-- anticipated commands bounce -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-      <path d="M120,90 L515,90"/><path d="M515,90 C480,60 460,120 430,95" marker-end="url(#ah)"/>
-      <path d="M120,270 L515,270"/><path d="M515,270 C480,240 460,300 430,275" marker-end="url(#ah)"/>
-    </g>
-    <text x="240" y="76" class="lbl" text-anchor="start">rm -rf   (denied)</text>
-    <text x="240" y="256" class="lbl" text-anchor="start">read .env   (denied)</text>
-    <text x="300" y="130" class="lbl-g" text-anchor="start" style="fill:#2e7d32">bounces</text>
-    <!-- unanticipated sails through -->
-    <g fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round"><path d="M120,180 L980,180" marker-end="url(#ah)"/></g>
-    <text x="130" y="214" class="lbl" text-anchor="start" style="fill:#c62828">a command you never thought to deny</text>
-    <text x="820" y="216" text-anchor="middle" style="fill:#c62828" class="lbl-b">sails through</text>
+  <h2 class="t">Metrics without a gateway</h2>
+  <p class="s">Claude Code pushes, Prometheus stores</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Claude Code with telemetry enabled pushes OTLP every 10 seconds to Prometheus; Grafana shows cost by model.">
+    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="150" width="280" height="110" rx="10"/></g>
+    <text x="180" y="195" text-anchor="middle" class="lbl-b">claude session</text>
+    <text x="180" y="228" text-anchor="middle" class="lbl-sm">TELEMETRY=1</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M325,205 L425,205" marker-end="url(#ah)"/></g>
+    <text x="375" y="185" text-anchor="middle" class="lbl-g">OTLP</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="435" y="150" width="260" height="110" rx="10"/></g>
+    <text x="565" y="195" text-anchor="middle" class="lbl-b">Prometheus</text>
+    <text x="565" y="228" text-anchor="middle" class="lbl-sm">OTLP receiver</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M700,205 L800,205" marker-end="url(#ah)"/></g>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="810" y="150" width="250" height="110" rx="10"/></g>
+    <text x="935" y="195" text-anchor="middle" class="lbl-b">Grafana</text>
+    <text x="935" y="228" text-anchor="middle" class="lbl-sm">cost by model</text>
+    <text x="550" y="340" text-anchor="middle" class="lbl-g">no collector, no API key</text>
   </svg>
-  <p class="recap fragment">Pick the posture from what can go wrong here. Next: Availability vs Auto-Approval.</p>
   <div class="pageno">M2&middot;21</div>
 </section>
 
-<!-- ==== SLIDE 22 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">Availability vs Auto-Approval</h2>
-  <p class="s">the distinction that catches nearly everyone</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: an airport security hall where a fast-track lane moves quickly while the ordinary lanes stay open with a checkpoint.">
-    <image href="../img/decks/m2/airport-fast-lane.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+
+<!-- ==== SLIDE 22 ==== -->
+<section>
+  <h2 class="t">What the labels tell you</h2>
+  <p class="s">model, and who spent it</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Each metric carries model and query_source (main session or subagent), and also the account and email of whoever ran it.">
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="60" width="940" height="80" rx="10"/></g>
+    <text x="550" y="110" text-anchor="middle" class="lbl">model = claude-haiku-5-5 | claude-sonnet-5-5 | claude-opus-5-5</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="170" width="940" height="80" rx="10"/></g>
+    <text x="550" y="220" text-anchor="middle" class="lbl">query_source = main | subagent</text>
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="280" width="940" height="80" rx="10"/></g>
+    <text x="550" y="330" text-anchor="middle" class="lbl">user email, account: personal data on a shared Prometheus</text>
   </svg>
+  <p class="recap fragment">Next: Summary</p>
   <div class="pageno">M2&middot;22</div>
 </section>
 
+
 <!-- ==== SLIDE 23 ==== -->
 <section>
-  <h2 class="t">--allowedTools opens a fast lane, it does not close the others</h2>
-  <p class="s">a convenience, not a restriction</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="An airport analogy: allowedTools opens a fast-pass lane for Read and Edit, but the Bash lane stays open with a checkpoint that prompts. Closing a lane needs disallowedTools or deny.">
-    <!-- fast lane -->
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="70" y="50" width="600" height="64" rx="10"/></g>
-    <text x="100" y="90" class="lbl-b" text-anchor="start">Read, Edit: fast-pass lane (--allowedTools)</text>
-    <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M680,82 L1010,82" marker-end="url(#ahg)"/></g>
-    <text x="850" y="70" text-anchor="middle" style="fill:#2e7d32" class="lbl-g">runs, no prompt</text>
-    <!-- bash lane still open, with checkpoint -->
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="70" y="140" width="600" height="64" rx="10"/></g>
-    <text x="100" y="180" class="lbl-b" text-anchor="start">Bash: lane still OPEN</text>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="150" width="120" height="44" rx="6"/></g>
-    <text x="560" y="178" text-anchor="middle" class="lbl-g">checkpoint</text>
-    <g fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round"><path d="M680,172 L1010,172" marker-end="url(#ahg)"/></g>
-    <text x="850" y="160" text-anchor="middle" style="fill:#f57c00" class="lbl-g">prompts you, still available</text>
-    <!-- closed lane -->
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="70" y="230" width="600" height="64" rx="10"/></g>
-    <text x="100" y="270" class="lbl-b" text-anchor="start">--disallowedTools / deny: lane CLOSED</text>
-    <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round"><path d="M690,240 L760,290 M690,290 L760,240"/></g>
-    <text x="880" y="270" text-anchor="middle" style="fill:#c62828" class="lbl-g">unavailable, a real boundary</text>
+  <h2 class="t">Summary</h2>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Five points: check the evidence, choose the mode by the task, route judgment and work, write house rules, measure cost by model.">
+    <text x="120" y="70" text-anchor="start" class="lbl">1  a green check proves only what it tests</text>
+    <text x="120" y="135" text-anchor="start" class="lbl">2  plan to understand, auto to change, you deploy</text>
+    <text x="120" y="200" text-anchor="start" class="lbl">3  judgment on Opus, search and edits routed</text>
+    <text x="120" y="265" text-anchor="start" class="lbl">4  house rules say what done means here</text>
+    <text x="120" y="330" text-anchor="start" class="lbl">5  cost by model, from Claude Code’s own metrics</text>
   </svg>
   <div class="pageno">M2&middot;23</div>
 </section>
 
+
 <!-- ==== SLIDE 24 ==== -->
 <section>
-  <h2 class="t">Two questions, two different mechanisms</h2>
-  <p class="s">removal is a different flag from auto-approval</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="A decision tree: if the tool is in disallowed tools or deny it is unavailable, otherwise if it is in allowed tools it runs without prompting, and if neither it is available but prompts every time.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="380" y="30" width="340" height="80" rx="12"/>
-    </g>
-    <text x="550" y="66" text-anchor="middle" class="lbl-b">in --disallowedTools</text>
-    <text x="550" y="96" text-anchor="middle" class="lbl-b">or deny?</text>
-    <g fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round">
-      <path d="M380,86 L200,150" marker-end="url(#ah)"/>
-    </g>
-    <text x="272" y="108" text-anchor="middle" class="lbl-sm">yes</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="40" y="156" width="300" height="86" rx="12"/>
-    </g>
-    <text x="190" y="196" text-anchor="middle" class="lbl-b">unavailable</text>
-    <text x="190" y="226" text-anchor="middle" class="lbl-sm">it cannot use it at all</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round">
-      <path d="M550,116 L550,168" marker-end="url(#ah)"/>
-    </g>
-    <text x="586" y="150" class="lbl-sm">no</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="380" y="176" width="340" height="80" rx="12"/>
-    </g>
-    <text x="550" y="212" text-anchor="middle" class="lbl-b">in --allowedTools</text>
-    <text x="550" y="242" text-anchor="middle" class="lbl-b">or an allow rule?</text>
-    <g fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round">
-      <path d="M720,216 L820,290" marker-end="url(#ah)"/>
-    </g>
-    <g fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round">
-      <path d="M470,262 L380,320" marker-end="url(#ahg)"/>
-    </g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="760" y="296" width="300" height="86" rx="12"/>
-    </g>
-    <text x="910" y="336" text-anchor="middle" class="lbl-b">runs, no prompt</text>
-    <text x="910" y="366" text-anchor="middle" class="lbl-sm">the fast lane</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="120" y="326" width="300" height="86" rx="12"/>
-    </g>
-    <text x="270" y="366" text-anchor="middle" class="lbl-b">available, gated</text>
-    <text x="270" y="396" text-anchor="middle" class="lbl-sm">it prompts you each time</text>
+  <h2 class="t">What you will do as part of the lab</h2>
+  <p class="s">the project, about 30 minutes</p>
+  <svg viewBox="0 0 1430 260" role="img" aria-label="Six cards: plan, fix, catch the masked fix, write house rules, route, see cost.">
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="70" width="225" height="130" rx="10"/></g><text x="142" y="125" text-anchor="middle" class="lbl-b">Plan</text><text x="142" y="160" text-anchor="middle" class="lbl-sm">find the cause</text></g>
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="275" y="70" width="225" height="130" rx="10"/></g><text x="387" y="125" text-anchor="middle" class="lbl-b">Fix</text><text x="387" y="160" text-anchor="middle" class="lbl-sm">auto mode, you deploy</text></g>
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="520" y="70" width="225" height="130" rx="10"/></g><text x="632" y="125" text-anchor="middle" class="lbl-b">Catch</text><text x="632" y="160" text-anchor="middle" class="lbl-sm">the masked fix</text></g>
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="765" y="70" width="225" height="130" rx="10"/></g><text x="877" y="125" text-anchor="middle" class="lbl-b">Rules</text><text x="877" y="160" text-anchor="middle" class="lbl-sm">CLAUDE.md + rules</text></g>
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="1010" y="70" width="225" height="130" rx="10"/></g><text x="1122" y="125" text-anchor="middle" class="lbl-b">Route</text><text x="1122" y="160" text-anchor="middle" class="lbl-sm">Opus vs routed</text></g>
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="1255" y="70" width="225" height="130" rx="10"/></g><text x="1367" y="125" text-anchor="middle" class="lbl-b">Cost</text><text x="1367" y="160" text-anchor="middle" class="lbl-sm">Grafana by model</text></g>
   </svg>
   <div class="pageno">M2&middot;24</div>
 </section>
 
-<!-- ==== SLIDE 25 ==== -->
-<section>
-  <h2 class="t">The read-only agent that is not read-only</h2>
-  <p class="s">Bash is still there, it just asks first</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A session started with allowed tools set to read and edit still lists Bash among its tools, so the agent can run shell commands after a prompt, which under a bypass posture would not even appear.">
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="50" width="440" height="80" rx="12"/>
-    </g>
-    <text x="280" y="98" text-anchor="middle" class="lbl-b">claude --allowedTools "Read,Edit"</text>
-    <text x="280" y="164" text-anchor="middle" class="lbl">what you believed you built</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="120" y="190" width="150" height="56" rx="8"/>
-      <rect x="290" y="190" width="150" height="56" rx="8"/>
-    </g>
-    <text x="195" y="226" text-anchor="middle" class="lbl-sm">Read</text>
-    <text x="365" y="226" text-anchor="middle" class="lbl-sm">Edit</text>
-    <text x="280" y="300" text-anchor="middle" class="lbl-g">a read-and-edit-only agent</text>
-    <g fill="none" stroke="#c62828" stroke-width="2.8" stroke-linecap="round">
-      <path d="M520,200 L600,200" marker-end="url(#ah)"/>
-    </g>
-    <text x="820" y="164" text-anchor="middle" class="lbl">what you actually have</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="640" y="190" width="140" height="56" rx="8"/>
-      <rect x="800" y="190" width="140" height="56" rx="8"/>
-    </g>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="960" y="190" width="120" height="56" rx="8"/>
-    </g>
-    <text x="710" y="226" text-anchor="middle" class="lbl-sm">Read</text>
-    <text x="870" y="226" text-anchor="middle" class="lbl-sm">Edit</text>
-    <text x="1020" y="226" text-anchor="middle" class="lbl-sm">Bash</text>
-    <text x="1020" y="278" text-anchor="middle" class="lbl-g">prompts</text>
-    <text x="820" y="340" text-anchor="middle" class="lbl-g">under bypassPermissions it would not even prompt</text>
-  </svg>
-  <p class="recap fragment">Approval asks; availability refuses. Next: The Sandbox.</p>
-  <div class="pageno">M2&middot;25</div>
-</section>
 
-<!-- ==== SLIDE 26 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">The Sandbox</h2>
-  <p class="s">a wall around capabilities, not a rule about commands</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a sealed laboratory airlock with a researcher inside, nothing leaving except through the lock.">
-    <image href="../img/decks/m2/biosafety-airlock.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
-  <div class="pageno">M2&middot;26</div>
-</section>
-
-<!-- ==== SLIDE 27 ==== -->
-<section>
-  <h2 class="t">Bash is the universal escape hatch</h2>
-  <p class="s">one tool that can phrase anything a new way</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="Permission rules gate each named tool, but the Bash tool opens onto the whole machine: the network, the home directory and the credentials, which no list of command names can fully enclose.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="60" width="200" height="60" rx="10"/>
-      <rect x="60" y="140" width="200" height="60" rx="10"/>
-      <rect x="60" y="220" width="200" height="60" rx="10"/>
-    </g>
-    <text x="160" y="98" text-anchor="middle" class="lbl-sm">Read</text>
-    <text x="160" y="178" text-anchor="middle" class="lbl-sm">Edit</text>
-    <text x="160" y="258" text-anchor="middle" class="lbl-sm">WebFetch</text>
-    <text x="160" y="330" text-anchor="middle" class="lbl-g">each one, gated by name</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="380" y="130" width="220" height="90" rx="12"/>
-    </g>
-    <text x="490" y="182" text-anchor="middle" class="lbl-b">Bash</text>
-    <g fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round">
-      <path d="M606,160 L740,96" marker-end="url(#ah)"/>
-      <path d="M606,176 L740,176" marker-end="url(#ah)"/>
-      <path d="M606,192 L740,256" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="750" y="66" width="290" height="60" rx="10"/>
-      <rect x="750" y="146" width="290" height="60" rx="10"/>
-      <rect x="750" y="226" width="290" height="60" rx="10"/>
-    </g>
-    <text x="895" y="104" text-anchor="middle" class="lbl-sm">the network</text>
-    <text x="895" y="184" text-anchor="middle" class="lbl-sm">files outside the project</text>
-    <text x="895" y="264" text-anchor="middle" class="lbl-sm">~/.ssh, ~/.aws</text>
-    <text x="550" y="370" text-anchor="middle" class="lbl-g">you cannot enumerate every dangerous spelling</text>
-  </svg>
-  <div class="pageno">M2&middot;27</div>
-</section>
-
-<!-- ==== SLIDE 28 ==== -->
-<section>
-  <h2 class="t">The sandbox blocks the capability, at the OS level</h2>
-  <p class="s">no network, no writes outside the project</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A sandbox box wraps a shell. Reads and writes inside the project are allowed; network egress hits a proxy 403; writes to ~/.ssh, /etc, ~/.aws are blocked. Fail-closed: no sandbox, no command.">
-    <!-- sandbox box -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-dasharray="4 6"><rect x="60" y="60" width="360" height="220" rx="14"/></g>
-    <text x="240" y="94" text-anchor="middle" class="lbl-b">Bash sandbox (OS-enforced)</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="140" y="140" width="200" height="90" rx="10"/></g>
-    <text x="240" y="180" text-anchor="middle" class="lbl-b">the shell</text>
-    <text x="240" y="210" text-anchor="middle" class="lbl-g">command runs here</text>
-    <!-- allowed inside -->
-    <g fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"><path d="M240,232 C240,262 240,262 240,262"/></g>
-    <text x="240" y="300" text-anchor="middle" style="fill:#2e7d32" class="lbl">✓ read / write inside project</text>
-    <!-- network blocked -->
-    <g fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"><path d="M420,120 L700,120" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="710" y="94" width="330" height="52" rx="9"/></g>
-    <text x="875" y="126" text-anchor="middle" class="lbl">✗ network egress → proxy 403</text>
-    <text x="560" y="108" text-anchor="middle" class="lbl-g">incl. localhost</text>
-    <!-- fs outside blocked -->
-    <g fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"><path d="M420,200 L700,200" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="710" y="174" width="330" height="52" rx="9"/></g>
-    <text x="875" y="206" text-anchor="middle" class="lbl">✗ write ~/.ssh · /etc · ~/.aws</text>
-    <!-- fail closed -->
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="710" y="248" width="330" height="52" rx="9"/></g>
-    <text x="875" y="280" text-anchor="middle" class="lbl-b">fail-closed: no sandbox, no command</text>
-  </svg>
-  <div class="pageno">M2&middot;28</div>
-</section>
-
-<!-- ==== SLIDE 29 ==== -->
-<section>
-  <h2 class="t">What refusal actually looks like</h2>
-  <p class="s">the proxy answers, not the socket</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="Two real refusals from the lab: an outbound request returns CONNECT tunnel failed with response 403 from the proxy, and a request to a service on localhost fails to connect at all.">
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="60" width="980" height="120" rx="12"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="60" y="60" width="980" height="44" rx="12"/>
-    </g>
-    <text x="90" y="92" class="lbl-sm">curl https://example.com &nbsp;&mdash;&nbsp; outbound</text>
-    <text x="90" y="152" class="lbl">curl: (56) CONNECT tunnel failed, response 403</text>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="210" width="980" height="120" rx="12"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="60" y="210" width="980" height="44" rx="12"/>
-    </g>
-    <text x="90" y="242" class="lbl-sm">curl localhost:8081/healthz &nbsp;&mdash;&nbsp; your own machine</text>
-    <text x="90" y="302" class="lbl">curl: (7) Failed to connect to localhost port 8081</text>
-    <text x="550" y="378" text-anchor="middle" class="lbl-g">"the network" includes the service running beside you</text>
-  </svg>
-  <div class="pageno">M2&middot;29</div>
-</section>
-
-<!-- ==== SLIDE 30 ==== -->
-<section>
-  <h2 class="t">Fail-closed: no sandbox, no command</h2>
-  <p class="s">the property that separates real from comforting</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="When the sandbox cannot be applied, one design runs the command unsandboxed and the other refuses it; Northstar refuses, because a sandbox that quietly disappears gives confidence exactly when protection is gone.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="370" y="30" width="360" height="76" rx="12"/>
-    </g>
-    <text x="550" y="66" text-anchor="middle" class="lbl-b">the sandbox cannot apply</text>
-    <text x="550" y="94" text-anchor="middle" class="lbl-sm">unsupported platform, misconfig</text>
-    <g fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round">
-      <path d="M420,112 L250,180" marker-end="url(#ah)"/>
-    </g>
-    <g fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round">
-      <path d="M680,112 L850,180" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="70" y="190" width="380" height="120" rx="12"/>
-    </g>
-    <text x="260" y="238" text-anchor="middle" class="lbl-b">fail-open</text>
-    <text x="260" y="276" text-anchor="middle" class="lbl-sm">runs it anyway, unprotected</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="650" y="190" width="380" height="120" rx="12"/>
-    </g>
-    <text x="840" y="238" text-anchor="middle" class="lbl-b">fail-closed</text>
-    <text x="840" y="276" text-anchor="middle" class="lbl-sm">refuses the command</text>
-    <text x="550" y="370" text-anchor="middle" class="lbl-g">a wall that vanishes quietly is worse than no wall</text>
-  </svg>
-  <p class="recap fragment">Rules are the policy; the sandbox is the floor. Next: The Three Gates in Order.</p>
-  <div class="pageno">M2&middot;30</div>
-</section>
-
-<!-- ==== SLIDE 31 — DIVIDER ==== -->
-<section class="divider">
-  <h2 class="t">The Three Gates in Order</h2>
-  <p class="s">the toolbox, the paperwork and the physics</p>
-  <svg viewBox="0 0 1200 460" role="img" aria-label="An action passes three gates in order, availability then permission then sandbox, with a stop branch at each one before it is allowed to run.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="180" width="200" height="90" rx="12"/>
-    </g>
-    <text x="160" y="232" text-anchor="middle" class="lbl-b">an action</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M266,225 L326,225" marker-end="url(#ah)"/>
-      <path d="M506,225 L566,225" marker-end="url(#ah)"/>
-      <path d="M746,225 L806,225" marker-end="url(#ah)"/>
-      <path d="M986,225 L1046,225" marker-end="url(#ah)"/>
-      <path d="M406,180 L406,110" marker-end="url(#ah)"/>
-      <path d="M646,180 L646,110" marker-end="url(#ah)"/>
-      <path d="M886,180 L886,110" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="332" y="180" width="170" height="90" rx="12"/>
-      <rect x="572" y="180" width="170" height="90" rx="12"/>
-      <rect x="812" y="180" width="170" height="90" rx="12"/>
-    </g>
-    <text x="417" y="218" text-anchor="middle" class="lbl-sm">availability</text>
-    <text x="417" y="250" text-anchor="middle" class="lbl-g">removed?</text>
-    <text x="657" y="218" text-anchor="middle" class="lbl-sm">permission</text>
-    <text x="657" y="250" text-anchor="middle" class="lbl-g">deny / ask / allow</text>
-    <text x="897" y="218" text-anchor="middle" class="lbl-sm">sandbox</text>
-    <text x="897" y="250" text-anchor="middle" class="lbl-g">reachable?</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="326" y="40" width="160" height="62" rx="10"/>
-      <rect x="566" y="40" width="160" height="62" rx="10"/>
-      <rect x="806" y="40" width="160" height="62" rx="10"/>
-    </g>
-    <text x="406" y="78" text-anchor="middle" class="lbl-sm">refused</text>
-    <text x="646" y="78" text-anchor="middle" class="lbl-sm">refused</text>
-    <text x="886" y="78" text-anchor="middle" class="lbl-sm">blocked</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="1052" y="180" width="120" height="90" rx="12"/>
-    </g>
-    <text x="1112" y="232" text-anchor="middle" class="lbl-b">runs</text>
-    <text x="600" y="400" text-anchor="middle" class="lbl-g">independent on purpose &mdash; any one of them can stop it</text>
-  </svg>
-  <div class="pageno">M2&middot;31</div>
-</section>
-
-<!-- ==== SLIDE 32 ==== -->
-<section>
-  <h2 class="t">Every action passes three gates, in order</h2>
-  <p class="s">the toolbox, the paperwork, the physics</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="A pipeline: an action passes gate one availability, gate two permission and posture, gate three sandbox, each with its own stop branch, before it runs.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.8"><rect x="40" y="140" width="150" height="70" rx="10"/></g>
-    <text x="115" y="172" text-anchor="middle" class="lbl-b">action</text>
-    <text x="115" y="198" text-anchor="middle" class="lbl-g">wants to run</text>
-    <!-- gate 1 -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M192,175 L250,175" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="255" y="135" width="180" height="80" rx="10"/></g>
-      <text x="345" y="168" text-anchor="middle" class="lbl-b">1 availability</text>
-      <text x="345" y="196" text-anchor="middle" class="lbl-g">tool removed?</text>
-      <g fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round"><path d="M345,215 L345,290" marker-end="url(#ah)"/></g>
-      <text x="345" y="315" text-anchor="middle" style="fill:#c62828" class="lbl-g">unavailable</text>
-    </g>
-    <!-- gate 2 -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M437,175 L495,175" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="135" width="180" height="80" rx="10"/></g>
-      <text x="590" y="168" text-anchor="middle" class="lbl-b">2 permission</text>
-      <text x="590" y="196" text-anchor="middle" class="lbl-g">deny? ask? +posture</text>
-      <g fill="none" stroke="#c62828" stroke-width="2.4" stroke-linecap="round"><path d="M590,215 L590,290" marker-end="url(#ah)"/></g>
-      <text x="590" y="315" text-anchor="middle" style="fill:#c62828" class="lbl-g">refused / prompts</text>
-    </g>
-    <!-- gate 3 + runs -->
-    <g class="fragment">
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M682,175 L740,175" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="745" y="135" width="180" height="80" rx="10"/></g>
-      <text x="835" y="168" text-anchor="middle" class="lbl-b">3 sandbox</text>
-      <text x="835" y="196" text-anchor="middle" class="lbl-g">network / outside?</text>
-      <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round"><path d="M927,175 L985,175" marker-end="url(#ah)"/></g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="3"><rect x="990" y="145" width="90" height="60" rx="10"/></g>
-      <text x="1035" y="180" text-anchor="middle" style="fill:#2e7d32" class="lbl-b">runs</text>
-    </g>
-  </svg>
-  <div class="pageno">M2&middot;32</div>
-</section>
-
-<!-- ==== SLIDE 33 ==== -->
-<section>
-  <h2 class="t">Layers, not alternatives</h2>
-  <p class="s">the rule is the policy, the sandbox is the floor</p>
-  <svg viewBox="0 0 1100 380" role="img" aria-label="Permission rules sit above the sandbox as two stacked layers: the rules decide what the agent may attempt, and the sandbox decides what those attempts can physically reach.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="140" y="60" width="820" height="110" rx="14"/>
-    </g>
-    <text x="550" y="106" text-anchor="middle" class="lbl-b">permission rules</text>
-    <text x="550" y="144" text-anchor="middle" class="lbl-sm">what the agent may attempt</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="140" y="200" width="820" height="110" rx="14"/>
-    </g>
-    <text x="550" y="246" text-anchor="middle" class="lbl-b">the sandbox</text>
-    <text x="550" y="284" text-anchor="middle" class="lbl-sm">what those attempts can physically reach</text>
-    <text x="550" y="356" text-anchor="middle" class="lbl-g">allowed by the rules, and still stopped by the wall</text>
-  </svg>
-  <div class="pageno">M2&middot;33</div>
-</section>
-
-<!-- ==== SLIDE 34 ==== -->
-<section>
-  <h2 class="t">What these boundaries do not give you</h2>
-  <p class="s">the honest limits, before you trust them</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="Three honest limits: a deny list only covers what you anticipated, the sandbox applies to shell commands rather than every tool, and a permission boundary does not review whether the change itself is correct.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="50" width="980" height="86" rx="12"/>
-      <rect x="60" y="160" width="980" height="86" rx="12"/>
-      <rect x="60" y="270" width="980" height="86" rx="12"/>
-    </g>
-    <text x="100" y="102" class="lbl">a deny list only covers the commands you thought of</text>
-    <text x="100" y="212" class="lbl">the sandbox wraps shell commands, not every path to the outside</text>
-    <text x="100" y="322" class="lbl">none of it reviews whether the change is correct &mdash; that is the grader</text>
-  </svg>
-  <p class="recap fragment">Boundaries make the agent safe to run, not right. Next: what you carry into the lab.</p>
-  <div class="pageno">M2&middot;34</div>
-</section>
-
-<!-- ==== SLIDE 35 ==== -->
-<section>
-  <h2 class="t">What you carry into the lab</h2>
-  <p class="s">five things to configure deliberately</p>
-  <svg viewBox="0 0 1100 440" role="img" aria-label="Five numbered rows: authenticate once, deny beats ask beats allow, posture per task, allowed tools is not removal, and the sandbox fails closed.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <circle cx="140" cy="60" r="26"/>
-      <circle cx="140" cy="150" r="26"/>
-      <circle cx="140" cy="240" r="26"/>
-      <circle cx="140" cy="330" r="26"/>
-      <circle cx="140" cy="420" r="26"/>
-    </g>
-    <text x="140" y="70" text-anchor="middle" class="lbl-b">1</text>
-    <text x="140" y="160" text-anchor="middle" class="lbl-b">2</text>
-    <text x="140" y="250" text-anchor="middle" class="lbl-b">3</text>
-    <text x="140" y="340" text-anchor="middle" class="lbl-b">4</text>
-    <text x="140" y="430" text-anchor="middle" class="lbl-b">5</text>
-    <text x="200" y="70" class="lbl-b">auth is machine-level; permissions are per project</text>
-    <text x="200" y="160" class="lbl-b">deny beats ask beats allow, in every mode</text>
-    <text x="200" y="250" class="lbl-b">pick the posture from what can go wrong here</text>
-    <text x="200" y="340" class="lbl-b">--allowedTools is convenience, not removal</text>
-    <text x="200" y="430" class="lbl-b">the sandbox stops capabilities, and fails closed</text>
-  </svg>
-  <div class="pageno">M2&middot;35</div>
-</section>
-
-<!-- ==== SLIDE 36 ==== -->
-<section>
-  <h2 class="t">What you will do as part of the lab</h2>
-  <p class="s">six steps, about an hour</p>
-  <svg viewBox="0 0 1430 220" role="img" aria-label="Six lab steps revealed one at a time: read the inherited policy file, hit the read-only agent trap, run one task under four postures, prove deny beats allow under the most permissive mode, turn on the sandbox and watch a network call refused, and write the policy down before grading it.">
-    <g class="fragment" data-fragment-index="1" transform="translate(30,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.2"><rect x="44" y="24" width="52" height="64" rx="6"/></g><g fill="none" stroke="#757575" stroke-width="2"><path d="M56,44 L84,44"/><path d="M56,58 L84,58"/><path d="M56,72 L76,72"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">read the policy</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">settings.json</text>
-    </g>
-    <g class="fragment" data-fragment-index="2" transform="translate(275,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.2"><path d="M70,26 L106,86 L34,86 Z"/></g><text x="70" y="78" text-anchor="middle" class="lbl-b">!</text>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">the read-only trap</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">Bash is still there</text>
-    </g>
-    <g class="fragment" data-fragment-index="3" transform="translate(520,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.2"><rect x="30" y="72" width="34" height="22" rx="4"/><rect x="52" y="50" width="34" height="22" rx="4"/><rect x="74" y="28" width="34" height="22" rx="4"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">four postures</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">one task, Shift+Tab</text>
-    </g>
-    <g class="fragment" data-fragment-index="4" transform="translate(765,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.2"><path d="M70,22 L106,38 L106,70 L70,94 L34,70 L34,38 Z"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">deny beats allow</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">BLOCKED, file survives</text>
-    </g>
-    <g class="fragment" data-fragment-index="5" transform="translate(1010,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.2"><rect x="30" y="30" width="80" height="20" rx="3"/><rect x="30" y="54" width="80" height="20" rx="3"/><rect x="30" y="78" width="80" height="20" rx="3"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">turn on the sandbox</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">403 from the proxy</text>
-    </g>
-    <g class="fragment" data-fragment-index="6" transform="translate(1255,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7">
-        <rect x="0" y="10" width="140" height="100" rx="10"/>
-      </g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.2"><circle cx="70" cy="56" r="32"/></g><g fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linecap="round"><path d="M54,58 L66,70 L88,42"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">write it down</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">grade.sh m2</text>
-    </g>
-  </svg>
-  <div class="pageno">M2&middot;36</div>
-</section>
 
 
 

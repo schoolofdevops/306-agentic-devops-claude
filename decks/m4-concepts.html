@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4: Model, Effort and Cost &middot; Agentic DevOps with Claude Code</title>
+<title>M4: Agentic Skills</title>
 
 <!-- ============================================================
      CourseSmith whiteboard deck skeleton (self-contained).
      Style contract: templates/deck/whiteboard-style-guide.md
-     Course: Agentic DevOps with Claude Code · Module 4 (M4)
-             Model, Effort and Cost
+     Course: Agentic DevOps with Claude · Module 4 (M4)
+             Agentic Skills
      Zero external requests: reveal.js 5.x runtime + Patrick Hand
      woff2 are inlined below. Keep it that way.
      ============================================================ -->
@@ -144,859 +144,235 @@ footer, header, hgroup, main, menu, nav, section {
 
 <div class="reveal"><div class="slides">
 
-<section data-auto-animate>
-  <p class="kicker">MODULE 4 &nbsp;&middot;&nbsp; AGENTIC DEVOPS WITH CLAUDE CODE</p>
-  <h2 class="t" style="font-size:2.2em">Model, Effort and Cost</h2>
-  <p class="s" style="font-size:1.1em">Staffing each task, then metering what it spent</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Two dials, one for the model and one for the effort, feed a task which produces a run, and the run produces a metered record of tokens, cost and duration.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="60" width="240" height="90" rx="12"/>
-      <rect x="60" y="180" width="240" height="90" rx="12"/>
-    </g>
-    <text x="180" y="100" text-anchor="middle" class="lbl-b">model</text>
-    <text x="180" y="132" text-anchor="middle" class="lbl-g">which candidate</text>
-    <text x="180" y="220" text-anchor="middle" class="lbl-b">effort</text>
-    <text x="180" y="252" text-anchor="middle" class="lbl-g">how hard they think</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M306,110 L410,150" marker-end="url(#ah)"/>
-      <path d="M306,220 L410,180" marker-end="url(#ah)"/>
-      <path d="M636,165 L740,165" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="420" y="120" width="210" height="92" rx="12"/>
-    </g>
-    <text x="525" y="176" text-anchor="middle" class="lbl-b">the run</text>
-    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="750" y="70" width="290" height="196" rx="12"/>
-    </g>
-    <text x="895" y="112" text-anchor="middle" class="lbl-b">the record</text>
-    <text x="895" y="156" text-anchor="middle" class="lbl-sm">tokens in and out</text>
-    <text x="895" y="196" text-anchor="middle" class="lbl-sm">cost in dollars</text>
-    <text x="895" y="236" text-anchor="middle" class="lbl-sm">how long it took</text>
-    <text x="550" y="320" text-anchor="middle" class="lbl-g">staff it, meter it, then operate it</text>
+<!-- ==== SLIDE 1 — TITLE ==== -->
+<section>
+  <p class="kicker">MODULE 4</p>
+  <h2 class="t" style="font-size:1.9em">Agentic Skills</h2>
+  <p class="s" style="font-size:1.1em">the runbook as a tested skill</p>
+  <svg viewBox="0 0 1100 370" role="img" aria-label="A wiki page becomes a skill folder, which is tested by an eval and shipped in a plugin.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="7 6"><rect x="40" y="120" width="220" height="120" rx="10"/></g><text x="150" y="171" text-anchor="middle" class="lbl-b">wiki page</text><text x="150" y="205" text-anchor="middle" class="lbl-sm">RB-07</text>
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="330" y="120" width="220" height="120" rx="10"/></g><text x="440" y="171" text-anchor="middle" class="lbl-b">skill</text><text x="440" y="205" text-anchor="middle" class="lbl-sm">steps + script</text>
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="620" y="120" width="200" height="120" rx="10"/></g><text x="720" y="171" text-anchor="middle" class="lbl-b">eval</text><text x="720" y="205" text-anchor="middle" class="lbl-sm">fires? right?</text>
+    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="890" y="120" width="180" height="120" rx="10"/></g><text x="980" y="171" text-anchor="middle" class="lbl-b">plugin</text><text x="980" y="205" text-anchor="middle" class="lbl-sm">one install</text>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M265,180 L325,180" marker-end="url(#ah)"/></g>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M555,180 L615,180" marker-end="url(#ah)"/></g>
+    <g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M825,180 L885,180" marker-end="url(#ah)"/></g>
+    <text x="550" y="330" text-anchor="middle" class="lbl-g">the same steps every time, and proof</text>
   </svg>
-  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Lesson + Lab + Quiz</p>
+  <p class="credit"><b>Gourav Shah</b> &nbsp;&middot;&nbsp; School of DevOps &amp; AI &nbsp;&middot;&nbsp; Agentic DevOps with Claude</p>
   <div class="pageno">M4&middot;01</div>
 </section>
 
+<!-- ==== SLIDE 2 ==== -->
 <section>
   <h2 class="t">What will you learn?</h2>
-  <p class="s">six things, and the lab measures all of them</p>
-  <svg viewBox="0 0 1100 380" role="img" aria-label="A numbered contents list of the six chapters: model as a staffing decision, effort, staffing the roles, the invisible run, the agent run ledger, and budgets and regression.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="70" width="44" height="44" rx="8"/>
-    </g>
-    <text x="92" y="100" text-anchor="middle" class="lbl-b">1</text>
-    <text x="134" y="100" class="lbl-b">Opus, Sonnet and Haiku</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="170" width="44" height="44" rx="8"/>
-    </g>
-    <text x="92" y="200" text-anchor="middle" class="lbl-b">2</text>
-    <text x="134" y="200" class="lbl-b">Effort</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="70" y="270" width="44" height="44" rx="8"/>
-    </g>
-    <text x="92" y="300" text-anchor="middle" class="lbl-b">3</text>
-    <text x="134" y="300" class="lbl-b">Model and Effort per Role</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="70" width="44" height="44" rx="8"/>
-    </g>
-    <text x="622" y="100" text-anchor="middle" class="lbl-b">4</text>
-    <text x="664" y="100" class="lbl-b">OpenTelemetry for Claude Code</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="170" width="44" height="44" rx="8"/>
-    </g>
-    <text x="622" y="200" text-anchor="middle" class="lbl-b">5</text>
-    <text x="664" y="200" class="lbl-b">The Agent Run Ledger</text>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <rect x="600" y="270" width="44" height="44" rx="8"/>
-    </g>
-    <text x="622" y="300" text-anchor="middle" class="lbl-b">6</text>
-    <text x="664" y="300" class="lbl-b">Budgets and Regression</text>
+  <p class="s">six chapters, then the project</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Contents: Same Alert, Two Procedures, What a Skill Is, Skills, Context Files, Rules, Scripts for Arithmetic, Testing a Skill, Sharing as a Plugin">
+    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="60" width="44" height="44" rx="8"/></g><text x="112" y="91" text-anchor="middle" class="lbl-b">1</text><text x="152" y="91" text-anchor="start" class="lbl-b">Same Alert, Two Procedures</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="155" width="44" height="44" rx="8"/></g><text x="112" y="186" text-anchor="middle" class="lbl-b">2</text><text x="152" y="186" text-anchor="start" class="lbl-b">What a Skill Is</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="90" y="250" width="44" height="44" rx="8"/></g><text x="112" y="281" text-anchor="middle" class="lbl-b">3</text><text x="152" y="281" text-anchor="start" class="lbl-b">Skills, Context Files, Rules</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="610" y="60" width="44" height="44" rx="8"/></g><text x="632" y="91" text-anchor="middle" class="lbl-b">4</text><text x="672" y="91" text-anchor="start" class="lbl-b">Scripts for Arithmetic</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="610" y="155" width="44" height="44" rx="8"/></g><text x="632" y="186" text-anchor="middle" class="lbl-b">5</text><text x="672" y="186" text-anchor="start" class="lbl-b">Testing a Skill</text><g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2"><rect x="610" y="250" width="44" height="44" rx="8"/></g><text x="632" y="281" text-anchor="middle" class="lbl-b">6</text><text x="672" y="281" text-anchor="start" class="lbl-b">Sharing as a Plugin</text>
   </svg>
   <div class="pageno">M4&middot;02</div>
 </section>
 
+<!-- ==== SLIDE 3 ==== -->
 <section class="divider">
-  <h2 class="t">Opus, Sonnet and Haiku</h2>
-  <p class="s">three tiers, and what each one costs you</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a manager interviewing three candidates with different resumes for the same shift.">
-    <image href="../img/decks/m4/interviewing-three-candidates.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Same Alert, Two Procedures</h2>
+  <p class="s">a runbook nobody runs the same way</p>
   <div class="pageno">M4&middot;03</div>
 </section>
 
+<!-- ==== SLIDE 4 ==== -->
 <section>
-  <h2 class="t">You already know how to staff a team</h2>
-  <p class="s">the same judgement, applied to a model</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A match-person-to-job box sits above four dials: capability, speed, cost, and failure cost. Below, two example rows: a cheap rename drawn green and an expensive production migration drawn red.">
-    <!-- the matching box -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3">
-      <rect x="370" y="24" width="360" height="70" rx="12"/>
-    </g>
-    <text x="550" y="66" text-anchor="middle" class="lbl-b">match the person → the job</text>
-    <!-- four dials -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <circle cx="185" cy="180" r="40"/>
-      <circle cx="428" cy="180" r="40"/>
-      <circle cx="671" cy="180" r="40"/>
-      <circle cx="914" cy="180" r="40"/>
-    </g>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2" stroke-linecap="round">
-      <path d="M550,100 L200,142"/><path d="M550,100 L430,140"/>
-      <path d="M550,100 L660,140"/><path d="M550,100 L900,142"/>
-    </g>
-    <text x="185" y="187" text-anchor="middle" class="lbl-sm">capability</text>
-    <text x="428" y="187" text-anchor="middle" class="lbl-sm">speed</text>
-    <text x="671" y="187" text-anchor="middle" class="lbl-sm">cost</text>
-    <text x="914" y="187" text-anchor="middle" class="lbl-sm">failure cost</text>
-    <!-- two example rows -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="150" y="262" width="360" height="72" rx="11"/>
-    </g>
-    <text x="330" y="294" text-anchor="middle" class="lbl-b">a rename across 40 files</text>
-    <text x="330" y="322" text-anchor="middle" class="lbl-g">cheap to get wrong → whoever's free</text>
-    <g filter="url(#rough)" fill="var(--p-red)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="590" y="262" width="360" height="72" rx="11"/>
-    </g>
-    <text x="770" y="294" text-anchor="middle" class="lbl-b">a production migration</text>
-    <text x="770" y="322" text-anchor="middle" class="lbl-g">expensive to get wrong → someone you trust</text>
+  <h2 class="t">Three runs, no skill</h2>
+  <p class="s">same alert, same evidence, Sonnet</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Without a skill: the cause right three times, but two sets of steps, three report layouts and no error share.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="320" height="250" rx="10"/></g><text x="200" y="149" text-anchor="middle" class="lbl-b">cause</text><text x="200" y="183" text-anchor="middle" class="lbl-sm">right</text><text x="200" y="217" text-anchor="middle" class="lbl-sm">3 of 3</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="50" width="320" height="250" rx="10"/></g><text x="550" y="149" text-anchor="middle" class="lbl-b">steps</text><text x="550" y="183" text-anchor="middle" class="lbl-sm">2 different sets</text><text x="550" y="217" text-anchor="middle" class="lbl-sm">3 different orders</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="50" width="320" height="250" rx="10"/></g><text x="900" y="149" text-anchor="middle" class="lbl-b">report</text><text x="900" y="183" text-anchor="middle" class="lbl-sm">3 layouts</text><text x="900" y="217" text-anchor="middle" class="lbl-sm">no error share</text><text x="550" y="360" text-anchor="middle" class="lbl-g">one run quoted 45 errors in the window; it was 12</text>
   </svg>
   <div class="pageno">M4&middot;04</div>
 </section>
 
+<!-- ==== SLIDE 5 ==== -->
 <section>
-  <h2 class="t">Analogy &mdash; hiring for a shift</h2>
-  <p class="s">three candidates, three different day rates</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Three résumé cards along a capability-versus-cost line: Opus for deepest judgment at highest cost, Sonnet as the balanced sensible default, and Haiku as the fast cheapest option for mechanical work.">
-    <!-- Opus -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="60" y="56" width="300" height="196" rx="13"/>
-    </g>
-    <text x="210" y="98" text-anchor="middle" class="lbl-b">Opus</text>
-    <text x="210" y="136" text-anchor="middle" class="lbl-g">deepest judgment</text>
-    <text x="210" y="168" text-anchor="middle" class="lbl-g">highest cost</text>
-    <text x="210" y="214" text-anchor="middle" class="lbl-sm">architecture · security</text>
-    <text x="210" y="238" text-anchor="middle" class="lbl-sm">ambiguous debugging</text>
-    <!-- Sonnet -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="400" y="56" width="300" height="196" rx="13"/>
-    </g>
-    <text x="550" y="98" text-anchor="middle" class="lbl-b">Sonnet</text>
-    <text x="550" y="136" text-anchor="middle" class="lbl-g">balanced, strong</text>
-    <text x="550" y="168" text-anchor="middle" class="lbl-g">middle cost</text>
-    <text x="550" y="214" text-anchor="middle" class="lbl-sm">most investigation</text>
-    <text x="550" y="238" text-anchor="middle" class="lbl-sm">day-to-day ops work</text>
-    <!-- Haiku -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="740" y="56" width="300" height="196" rx="13"/>
-    </g>
-    <text x="890" y="98" text-anchor="middle" class="lbl-b">Haiku</text>
-    <text x="890" y="136" text-anchor="middle" class="lbl-g">fast, mechanical</text>
-    <text x="890" y="168" text-anchor="middle" class="lbl-g">lowest cost</text>
-    <text x="890" y="214" text-anchor="middle" class="lbl-sm">summaries · changelogs</text>
-    <text x="890" y="238" text-anchor="middle" class="lbl-sm">high-volume simple work</text>
-    <!-- the capability-vs-cost line -->
-    <g fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round">
-      <path d="M60,300 L1040,300"/>
-    </g>
-    <text x="150" y="330" text-anchor="middle" class="lbl-g">more capable · costlier</text>
-    <text x="950" y="330" text-anchor="middle" class="lbl-g">faster · cheaper</text>
-    <text x="550" y="330" text-anchor="middle" class="lbl-b">right fit, not "the best"</text>
+  <h2 class="t">Three runs, with the skill</h2>
+  <p class="s">the same alert again</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="With the skill: the same steps, one report layout and the script&#x27;s 53.8% in every run.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="320" height="250" rx="10"/></g><text x="200" y="149" text-anchor="middle" class="lbl-b">cause</text><text x="200" y="183" text-anchor="middle" class="lbl-sm">right</text><text x="200" y="217" text-anchor="middle" class="lbl-sm">3 of 3</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="50" width="320" height="250" rx="10"/></g><text x="550" y="149" text-anchor="middle" class="lbl-b">steps</text><text x="550" y="183" text-anchor="middle" class="lbl-sm">1 set</text><text x="550" y="217" text-anchor="middle" class="lbl-sm">probes, script, versions, logs</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="50" width="320" height="250" rx="10"/></g><text x="900" y="149" text-anchor="middle" class="lbl-b">report</text><text x="900" y="183" text-anchor="middle" class="lbl-sm">1 layout</text><text x="900" y="217" text-anchor="middle" class="lbl-sm">53.8% every run</text><text x="550" y="360" text-anchor="middle" class="lbl-g">about 0.08 USD a run, either way</text>
   </svg>
   <div class="pageno">M4&middot;05</div>
 </section>
 
-<section>
-  <h2 class="t">Overpaying is invisible until the bill arrives</h2>
-  <p class="s">a frontier model summarising a log file</p>
-  <svg viewBox="0 0 1100 350" role="img" aria-label="A red panel shows a staff engineer flown in to reset a password, it works and you overpaid. A multiplier across every engineer, every branch, all day turns the small overpay into a red budget-line box.">
-    <!-- the overpay scene -->
-    <g filter="url(#rough)" fill="var(--p-red)" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="70" width="380" height="150" rx="13"/>
-    </g>
-    <text x="250" y="112" text-anchor="middle" class="lbl-b">staff engineer flown in</text>
-    <text x="250" y="146" text-anchor="middle" class="lbl">to reset one password</text>
-    <text x="250" y="196" text-anchor="middle" class="lbl-g" fill="#c62828">it works, and you overpaid</text>
-    <!-- multiplier -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M445,145 C500,145 520,145 560,145" marker-end="url(#ah)"/>
-    </g>
-    <text x="720" y="98" text-anchor="middle" class="lbl-g">× every engineer</text>
-    <text x="720" y="130" text-anchor="middle" class="lbl-g">× every branch</text>
-    <text x="720" y="162" text-anchor="middle" class="lbl-g">× all day</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M840,145 C890,145 905,145 945,145" marker-end="url(#ah)"/>
-    </g>
-    <!-- budget line -->
-    <g filter="url(#rough)" fill="var(--p-red)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="720" y="238" width="320" height="76" rx="12"/>
-    </g>
-    <text x="880" y="272" text-anchor="middle" class="lbl-b">a budget line</text>
-    <text x="880" y="300" text-anchor="middle" class="lbl-g">finance asks about this</text>
-    <text x="360" y="278" text-anchor="middle" class="lbl-g">once a day = a rounding error</text>
-    <text x="360" y="306" text-anchor="middle" class="lbl-g">by everyone, all day = real money</text>
-  </svg>
+<!-- ==== SLIDE 6 ==== -->
+<section class="divider">
+  <h2 class="t">What a Skill Is</h2>
+  <p class="s">a folder Claude opens when the job matches</p>
   <div class="pageno">M4&middot;06</div>
 </section>
 
+<!-- ==== SLIDE 7 ==== -->
 <section>
-  <h2 class="t">Memorise the decision, not the roster</h2>
-  <p class="s">model names change; the question does not</p>
-  <svg viewBox="0 0 1100 330" role="img" aria-label="A crossed-out red claim that model-X is the cheap one gives way to a green box holding the durable four-way decision: capability, latency, price, and failure cost, which outlives any roster.">
-    <!-- old: crossed out -->
-    <g filter="url(#rough)" fill="var(--p-red)" stroke="#757575" stroke-width="2.4" stroke-dasharray="9 7">
-      <rect x="80" y="90" width="360" height="110" rx="12"/>
-    </g>
-    <text x="260" y="135" text-anchor="middle" class="lbl-b">"model-X is the cheap one"</text>
-    <text x="260" y="170" text-anchor="middle" class="lbl-g">a fact with an expiry date</text>
-    <!-- the cross-out stroke -->
-    <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="2.8" stroke-linecap="round">
-      <path d="M100,192 L420,98"/>
-    </g>
-    <!-- arrow -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M448,145 C500,145 520,145 566,145" marker-end="url(#ah)"/>
-    </g>
-    <!-- new: the decision -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="580" y="72" width="440" height="150" rx="13"/>
-    </g>
-    <text x="800" y="112" text-anchor="middle" class="lbl-b">the 4-way decision</text>
-    <text x="800" y="150" text-anchor="middle" class="lbl">capability · latency · price · failure cost</text>
-    <text x="800" y="190" text-anchor="middle" class="lbl-g">outlives any roster</text>
-    <text x="550" y="272" text-anchor="middle" class="lbl-g">when the lineup changes, re-run the same four-way judgment against the new options</text>
+  <h2 class="t">A drawer of recipe cards</h2>
+  <p class="s">the cook reads labels first</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Labels are read first, the card is taken out when it matches, the attached sheet only when needed.">
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="300" height="260" rx="10"/></g><text x="190" y="164" text-anchor="middle" class="lbl-b">the label</text><text x="190" y="198" text-anchor="middle" class="lbl-sm">name + description</text><text x="190" y="232" text-anchor="middle" class="lbl-sm">always read</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="60" width="300" height="260" rx="10"/></g><text x="550" y="164" text-anchor="middle" class="lbl-b">the card</text><text x="550" y="198" text-anchor="middle" class="lbl-sm">SKILL.md steps</text><text x="550" y="232" text-anchor="middle" class="lbl-sm">taken out to cook</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="760" y="60" width="300" height="260" rx="10"/></g><text x="910" y="164" text-anchor="middle" class="lbl-b">the attached sheet</text><text x="910" y="198" text-anchor="middle" class="lbl-sm">reference, script</text><text x="910" y="232" text-anchor="middle" class="lbl-sm">only when a step says</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M345,190 L395,190" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M705,190 L755,190" marker-end="url(#ah)"/></g>
   </svg>
-  <p class="recap fragment">Staff the task, not the org chart. Next: Effort.</p>
   <div class="pageno">M4&middot;07</div>
 </section>
 
-<section class="divider">
-  <h2 class="t">Effort</h2>
-  <p class="s">how hard the same person works on it</p>
-  <svg viewBox="0 0 1200 460" role="img" aria-label="The same worker answers a question three ways: a quick gut read, a considered answer, and a deep worked-through answer, each taking longer than the last.">
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="80" y="150" width="300" height="140" rx="12"/></g>
-    <text x="230" y="210" text-anchor="middle" class="lbl-b">gut read</text>
-    <text x="230" y="250" text-anchor="middle" class="lbl-g">seconds</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="440" y="130" width="300" height="180" rx="12"/></g>
-    <text x="590" y="205" text-anchor="middle" class="lbl-b">think it through</text>
-    <text x="590" y="250" text-anchor="middle" class="lbl-g">longer, and better</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="800" y="110" width="320" height="220" rx="12"/></g>
-    <text x="960" y="200" text-anchor="middle" class="lbl-b">go away and work it out</text>
-    <text x="960" y="250" text-anchor="middle" class="lbl-g">slowest, and not always better</text>
-    <text x="600" y="400" text-anchor="middle" class="lbl-g">same person, three amounts of thinking</text>
+<!-- ==== SLIDE 8 ==== -->
+<section>
+  <h2 class="t">Three layers of loading</h2>
+  <p class="s">what costs context, and when</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Descriptions load every session, the body on use, reference files and scripts on demand.">
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="330" height="120" rx="10"/></g><text x="205" y="101" text-anchor="middle" class="lbl-b">every session</text><text x="205" y="135" text-anchor="middle" class="lbl-sm">name + description</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="7 6"><rect x="40" y="200" width="330" height="120" rx="10"/></g><text x="205" y="251" text-anchor="middle" class="lbl-b">about 340 tokens</text><text x="205" y="285" text-anchor="middle" class="lbl-sm">for the whole pack</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="400" y="50" width="300" height="120" rx="10"/></g><text x="550" y="101" text-anchor="middle" class="lbl-b">on use</text><text x="550" y="135" text-anchor="middle" class="lbl-sm">SKILL.md body</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="730" y="50" width="330" height="120" rx="10"/></g><text x="895" y="101" text-anchor="middle" class="lbl-b">on demand</text><text x="895" y="135" text-anchor="middle" class="lbl-sm">reference, scripts</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M375,110 L395,110" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M705,110 L725,110" marker-end="url(#ah)"/></g><text x="880" y="250" text-anchor="middle" class="lbl-b">${CLAUDE_SKILL_DIR}</text><text x="880" y="290" text-anchor="middle" class="lbl-g">the skill&#x27;s own folder</text>
   </svg>
   <div class="pageno">M4&middot;08</div>
 </section>
 
+<!-- ==== SLIDE 9 ==== -->
 <section>
-  <h2 class="t">Effort is the second dial</h2>
-  <p class="s">same model, different amount of thinking</p>
-  <svg viewBox="0 0 1100 350" role="img" aria-label="Two panels either side of an effort dial. On the left, a green gut-read panel for an obvious question is instant and cheap. On the right, a blue think-it-through panel for an ambiguous question spends more tokens and time.">
-    <!-- gut read -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="60" y="70" width="360" height="200" rx="13"/>
-    </g>
-    <text x="240" y="112" text-anchor="middle" class="lbl-b">"give me your gut read"</text>
-    <text x="240" y="152" text-anchor="middle" class="lbl">which log line is the error?</text>
-    <text x="240" y="204" text-anchor="middle" class="lbl-g">instant · cheap</text>
-    <text x="240" y="236" text-anchor="middle" class="lbl-g">deep analysis just burns money</text>
-    <!-- the dial -->
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.6">
-      <circle cx="550" cy="170" r="52"/>
-    </g>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round">
-      <path d="M550,170 L582,138"/>
-    </g>
-    <text x="550" y="252" text-anchor="middle" class="lbl-b">effort dial</text>
-    <!-- think it through -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="2.8">
-      <rect x="680" y="70" width="360" height="200" rx="13"/>
-    </g>
-    <text x="860" y="112" text-anchor="middle" class="lbl-b">"go away and think"</text>
-    <text x="860" y="152" text-anchor="middle" class="lbl">why does it fail only under load?</text>
-    <text x="860" y="204" text-anchor="middle" class="lbl-g">more tokens · more time</text>
-    <text x="860" y="236" text-anchor="middle" class="lbl-g">the deliberate, show-your-working version</text>
-    <text x="550" y="316" text-anchor="middle" class="lbl-g">same person, same model, you just turned the reasoning dial</text>
+  <h2 class="t">Installed, valid, silent</h2>
+  <p class="s">the description is all Claude reads to decide</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="A description that named one alert never fired on a not-ready request; describe what and when, in people&#x27;s words.">
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="480" height="130" rx="10"/></g><text x="280" y="106" text-anchor="middle" class="lbl-b">&quot;RB-07 for the</text><text x="280" y="140" text-anchor="middle" class="lbl-sm">OrdersApiHighErrorRate alert&quot;</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="50" width="480" height="130" rx="10"/></g><text x="820" y="106" text-anchor="middle" class="lbl-b">&quot;orders-api says it is not ready</text><text x="820" y="140" text-anchor="middle" class="lbl-sm">and the deploy is stuck&quot;</text><text x="550" y="240" text-anchor="middle" class="lbl-b">fired 0 times in 5 runs</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="160" y="280" width="780" height="100" rx="10"/></g><text x="550" y="321" text-anchor="middle" class="lbl-b">what it does + when, in people&#x27;s words</text><text x="550" y="355" text-anchor="middle" class="lbl-sm">+ when not</text>
   </svg>
   <div class="pageno">M4&middot;09</div>
 </section>
 
-<section>
-  <h2 class="t">Maximum everything is not the safe default</h2>
-  <p class="s">you pay for thinking the task did not need</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="A two-by-two grid with model on one axis and effort on the other. The cheap-plus-low corner is green, the mixed corners are orange, and the expensive-plus-high top-right corner is outlined red and tagged fine sometimes but waste as a default.">
-    <!-- axes -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round">
-      <path d="M170,300 L790,300" marker-end="url(#ahg)"/>
-      <path d="M170,300 L170,40" marker-end="url(#ahg)"/>
-    </g>
-    <text x="480" y="336" text-anchor="middle" class="lbl-g">model → more capable · costlier</text>
-    <text x="150" y="170" text-anchor="middle" class="lbl-g" transform="rotate(-90 150 170)">effort → harder thinking</text>
-    <!-- cells -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="188" y="196" width="280" height="96" rx="10"/>
-    </g>
-    <text x="328" y="238" text-anchor="middle" class="lbl-b">cheap + low</text>
-    <text x="328" y="266" text-anchor="middle" class="lbl-g">changelog, summary</text>
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="486" y="196" width="280" height="96" rx="10"/>
-    </g>
-    <text x="626" y="238" text-anchor="middle" class="lbl-b">expensive + low</text>
-    <text x="626" y="266" text-anchor="middle" class="lbl-g">capability, quick call</text>
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.2">
-      <rect x="188" y="88" width="280" height="96" rx="10"/>
-    </g>
-    <text x="328" y="130" text-anchor="middle" class="lbl-b">cheap + high</text>
-    <text x="328" y="158" text-anchor="middle" class="lbl-g">thrifty deep reasoning</text>
-    <g filter="url(#rough)" fill="var(--p-red)" stroke="#c62828" stroke-width="3">
-      <rect x="486" y="88" width="280" height="96" rx="10"/>
-    </g>
-    <text x="626" y="126" text-anchor="middle" class="lbl-b">expensive + high</text>
-    <text x="626" y="154" text-anchor="middle" class="lbl-g" fill="#c62828">fine sometimes · a default = waste</text>
-    <!-- the question -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-dasharray="9 7">
-      <rect x="820" y="150" width="250" height="90" rx="12"/>
-    </g>
-    <text x="945" y="188" text-anchor="middle" class="lbl-b">wrong answer</text>
-    <text x="945" y="216" text-anchor="middle" class="lbl-b">costs how much?</text>
-  </svg>
+<!-- ==== SLIDE 10 ==== -->
+<section class="divider">
+  <h2 class="t">Skills, Context Files, Rules</h2>
+  <p class="s">which holds what</p>
   <div class="pageno">M4&middot;10</div>
 </section>
 
+<!-- ==== SLIDE 11 ==== -->
 <section>
-  <h2 class="t">Where the extra thinking actually pays</h2>
-  <p class="s">judgement yes, transformation no</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="High effort pays on tasks with genuine judgement such as a plan or a review, and returns nothing on deterministic transformation such as reformatting or summarising a known file.">
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="60" width="460" height="260" rx="14"/></g>
-    <text x="290" y="112" text-anchor="middle" class="lbl-b">worth the effort</text>
-    <text x="290" y="170" text-anchor="middle" class="lbl">a plan with trade-offs</text>
-    <text x="290" y="216" text-anchor="middle" class="lbl">a review that must catch the subtle one</text>
-    <text x="290" y="262" text-anchor="middle" class="lbl">a diagnosis from partial evidence</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="580" y="60" width="460" height="260" rx="14"/></g>
-    <text x="810" y="112" text-anchor="middle" class="lbl-b">not worth it</text>
-    <text x="810" y="170" text-anchor="middle" class="lbl">reformatting a file</text>
-    <text x="810" y="216" text-anchor="middle" class="lbl">summarising output you already trust</text>
-    <text x="810" y="262" text-anchor="middle" class="lbl">running a script and reading the verdict</text>
-    <text x="550" y="378" text-anchor="middle" class="lbl-g">and in the lab you measure it rather than assuming</text>
+  <h2 class="t">Which holds what</h2>
+  <p class="s">they load at different times</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="CLAUDE.md holds facts for every session, rules hold what must not bend, a skill holds a procedure loaded on use.">
+    <text x="470" y="40" text-anchor="middle" class="lbl-g">holds</text><text x="860" y="40" text-anchor="middle" class="lbl-g">Northstar example</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="240" height="85" rx="10"/></g><text x="160" y="110" text-anchor="middle" class="lbl-b">CLAUDE.md</text><text x="470" y="112" text-anchor="middle" class="lbl">facts, every session</text><text x="860" y="112" text-anchor="middle" class="lbl-sm">agents never deploy</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="170" width="240" height="85" rx="10"/></g><text x="160" y="220" text-anchor="middle" class="lbl-b">rules/*.md</text><text x="470" y="222" text-anchor="middle" class="lbl">what must not bend</text><text x="860" y="222" text-anchor="middle" class="lbl-sm">readiness answers 503</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="280" width="240" height="85" rx="10"/></g><text x="160" y="330" text-anchor="middle" class="lbl-b">a skill</text><text x="470" y="332" text-anchor="middle" class="lbl">a procedure, on use</text><text x="860" y="332" text-anchor="middle" class="lbl-sm">the triage steps</text>
   </svg>
-  <p class="recap fragment">Two dials, set per task. Next: Model and Effort per Role.</p>
   <div class="pageno">M4&middot;11</div>
 </section>
 
+<!-- ==== SLIDE 12 ==== -->
 <section class="divider">
-  <h2 class="t">Model and Effort per Role</h2>
-  <p class="s">matching the pair of dials to the job</p>
-  <svg viewBox="0 0 1200 460" role="img" aria-label="Four operational roles arranged by what it costs to be wrong: a summariser and a triager on the cheap side, a reviewer and a planner on the expensive side.">
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M100,380 L1100,380" marker-end="url(#ah)"/></g>
-    <text x="180" y="420" text-anchor="middle" class="lbl-g">cheap to be wrong</text>
-    <text x="1000" y="420" text-anchor="middle" class="lbl-g">expensive to be wrong</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="100" y="240" width="250" height="100" rx="12"/></g>
-    <text x="225" y="300" text-anchor="middle" class="lbl-b">summariser</text>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="380" y="200" width="250" height="100" rx="12"/></g>
-    <text x="505" y="260" text-anchor="middle" class="lbl-b">triager</text>
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="660" y="150" width="250" height="100" rx="12"/></g>
-    <text x="785" y="210" text-anchor="middle" class="lbl-b">reviewer</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="880" y="60" width="270" height="100" rx="12"/></g>
-    <text x="1015" y="120" text-anchor="middle" class="lbl-b">planner</text>
-  </svg>
+  <h2 class="t">Scripts for Arithmetic</h2>
+  <p class="s">one right answer goes in code</p>
   <div class="pageno">M4&middot;12</div>
 </section>
 
+<!-- ==== SLIDE 13 ==== -->
 <section>
-  <h2 class="t">Staff the four roles by their failure cost</h2>
-  <p class="s">what does a wrong answer cost here?</p>
-  <svg viewBox="0 0 1100 360" role="img" aria-label="Four role boxes fan out to their staffing chips: investigator to balanced medium effort, implementer to balanced or top tier, reviewer to top tier high effort, and summarizer to the cheapest model at low effort.">
-    <!-- roles -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="60" y="40" width="240" height="64" rx="10"/>
-      <rect x="60" y="128" width="240" height="64" rx="10"/>
-      <rect x="60" y="216" width="240" height="64" rx="10"/>
-      <rect x="60" y="292" width="240" height="52" rx="10"/>
-    </g>
-    <text x="180" y="70" text-anchor="middle" class="lbl-b">Investigator</text>
-    <text x="180" y="94" text-anchor="middle" class="lbl-g">finds the problem</text>
-    <text x="180" y="158" text-anchor="middle" class="lbl-b">Implementer</text>
-    <text x="180" y="182" text-anchor="middle" class="lbl-g">makes the change</text>
-    <text x="180" y="246" text-anchor="middle" class="lbl-b">Reviewer</text>
-    <text x="180" y="270" text-anchor="middle" class="lbl-g">judges it safe</text>
-    <text x="180" y="324" text-anchor="middle" class="lbl-b">Summarizer</text>
-    <!-- arrows -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-linecap="round">
-      <path d="M305,72 L556,110" marker-end="url(#ahg)"/>
-      <path d="M305,160 L556,168" marker-end="url(#ahg)"/>
-      <path d="M305,248 L556,232" marker-end="url(#ahg)"/>
-      <path d="M305,318 L556,300" marker-end="url(#ahg)"/>
-    </g>
-    <!-- staffing chips -->
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="560" y="82" width="480" height="56" rx="10"/>
-      <rect x="560" y="152" width="480" height="56" rx="10"/>
-    </g>
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="560" y="222" width="480" height="56" rx="10"/>
-    </g>
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="560" y="292" width="480" height="52" rx="10"/>
-    </g>
-    <text x="800" y="116" text-anchor="middle" class="lbl">balanced · medium: Opus only if truly ambiguous</text>
-    <text x="800" y="186" text-anchor="middle" class="lbl">balanced for routine · top-tier for complex</text>
-    <text x="800" y="256" text-anchor="middle" class="lbl">top-tier · high: almost always pay for the best</text>
-    <text x="800" y="324" text-anchor="middle" class="lbl">cheapest · low</text>
+  <h2 class="t">Counters count since start-up</h2>
+  <p class="s">the inventory fault, orders-api</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Dividing the totals gives 4.5 percent, under the alert threshold; the window gives 31.6 percent.">
+    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="480" height="230" rx="10"/></g><text x="280" y="149" text-anchor="middle" class="lbl-b">totals, divided</text><text x="280" y="183" text-anchor="middle" class="lbl-sm">42 / 934</text><text x="280" y="217" text-anchor="middle" class="lbl-sm">4.5%: below the alert</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="580" y="60" width="480" height="230" rx="10"/></g><text x="820" y="149" text-anchor="middle" class="lbl-b">the window, subtracted</text><text x="820" y="183" text-anchor="middle" class="lbl-sm">12 / 38</text><text x="820" y="217" text-anchor="middle" class="lbl-sm">31.6%</text><text x="550" y="350" text-anchor="middle" class="lbl-g">same files; only one reading is right</text>
   </svg>
   <div class="pageno">M4&middot;13</div>
 </section>
 
+<!-- ==== SLIDE 14 ==== -->
 <section>
-  <h2 class="t">Same task type, opposite staffing</h2>
-  <p class="s">the reviewer and the summariser both read a diff</p>
-  <svg viewBox="0 0 1100 350" role="img" aria-label="Two panels of the same task type. The reviewer, drawn blue, catches the subtle bug on the top model where underpaying is a false economy. The summarizer, drawn green, restates a diff on the cheapest model where paying more is pure waste.">
-    <!-- reviewer -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="60" y="60" width="440" height="200" rx="13"/>
-    </g>
-    <text x="280" y="102" text-anchor="middle" class="lbl-b">Reviewer</text>
-    <text x="280" y="140" text-anchor="middle" class="lbl">catch the subtle bug, the security hole</text>
-    <text x="280" y="176" text-anchor="middle" class="lbl-g">a judgment call, mistakes are costly</text>
-    <text x="280" y="228" text-anchor="middle" class="lbl-b">top model · high effort</text>
-    <!-- summarizer -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="600" y="60" width="440" height="200" rx="13"/>
-    </g>
-    <text x="820" y="102" text-anchor="middle" class="lbl-b">Summarizer</text>
-    <text x="820" y="140" text-anchor="middle" class="lbl">restate a diff as a changelog</text>
-    <text x="820" y="176" text-anchor="middle" class="lbl-g">transcription, mistakes are cheap, obvious</text>
-    <text x="820" y="228" text-anchor="middle" class="lbl-b">cheapest model · low effort</text>
-    <!-- payoff annotations -->
-    <text x="280" y="292" text-anchor="middle" class="lbl-g" fill="#2e7d32">underpaying = false economy</text>
-    <text x="820" y="292" text-anchor="middle" class="lbl-g" fill="#c62828">paying more = pure waste</text>
-    <!-- the band -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="9 7">
-      <rect x="230" y="308" width="640" height="36" rx="9"/>
-    </g>
-    <text x="550" y="332" text-anchor="middle" class="lbl-g">same task type · opposite staffing, the <tspan class="lbl-b">failure cost</tspan> decides</text>
+  <h2 class="t">Who did the arithmetic</h2>
+  <p class="s">the same evidence, recorded runs</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Without a skill the runs chose their own definition; with steps and no script they were right at three times the cost; the script was right and cheapest.">
+    <text x="420" y="40" text-anchor="middle" class="lbl-g">result</text><text x="860" y="40" text-anchor="middle" class="lbl-g">per run</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="280" height="85" rx="10"/></g><text x="180" y="110" text-anchor="middle" class="lbl-b">no skill, own idea</text><text x="420" y="112" text-anchor="middle" class="lbl">totals or one path</text><text x="860" y="112" text-anchor="middle" class="lbl">~0.10 USD</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="170" width="280" height="85" rx="10"/></g><text x="180" y="220" text-anchor="middle" class="lbl-b">steps, no script</text><text x="420" y="222" text-anchor="middle" class="lbl">85.9%, 3 of 3</text><text x="860" y="222" text-anchor="middle" class="lbl">16 turns, 0.25 USD</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="280" width="280" height="85" rx="10"/></g><text x="180" y="330" text-anchor="middle" class="lbl-b">the script</text><text x="420" y="332" text-anchor="middle" class="lbl">85.9%</text><text x="860" y="332" text-anchor="middle" class="lbl">6 turns, 0.08 USD</text>
   </svg>
   <div class="pageno">M4&middot;14</div>
 </section>
 
+<!-- ==== SLIDE 15 ==== -->
 <section>
-  <h2 class="t">The pair, written down per role</h2>
-  <p class="s">a default you can put in the repository</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A table of four roles with the model tier and effort level each one is staffed at by default: summariser cheap and low, triager cheap and medium, reviewer capable and high, planner capable and high.">
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="50" width="980" height="70" rx="10"/>
-      <rect x="60" y="136" width="980" height="70" rx="10"/>
-      <rect x="60" y="222" width="980" height="70" rx="10"/>
-      <rect x="60" y="308" width="980" height="70" rx="10"/>
-    </g>
-    <text x="110" y="94" class="lbl-b">summariser</text>
-    <text x="110" y="180" class="lbl-b">triager</text>
-    <text x="110" y="266" class="lbl-b">reviewer</text>
-    <text x="110" y="352" class="lbl-b">planner</text>
-    <text x="520" y="94" class="lbl">cheap tier</text>
-    <text x="520" y="180" class="lbl">cheap tier</text>
-    <text x="520" y="266" class="lbl">capable tier</text>
-    <text x="520" y="352" class="lbl">capable tier</text>
-    <text x="820" y="94" class="lbl-g">low effort</text>
-    <text x="820" y="180" class="lbl-g">medium effort</text>
-    <text x="820" y="266" class="lbl-g">high effort</text>
-    <text x="820" y="352" class="lbl-g">high effort</text>
+  <h2 class="t">Where each part goes</h2>
+  <p class="s">one right answer: script; judgment: steps</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Arithmetic in a script, judgment in the steps, the cause table and report format in reference files.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="320" height="270" rx="10"/></g><text x="200" y="159" text-anchor="middle" class="lbl-b">script</text><text x="200" y="193" text-anchor="middle" class="lbl-sm">error share</text><text x="200" y="227" text-anchor="middle" class="lbl-sm">refuses on bad data</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="50" width="320" height="270" rx="10"/></g><text x="550" y="159" text-anchor="middle" class="lbl-b">steps</text><text x="550" y="193" text-anchor="middle" class="lbl-sm">order, which row</text><text x="550" y="227" text-anchor="middle" class="lbl-sm">what to quote</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="50" width="320" height="270" rx="10"/></g><text x="900" y="159" text-anchor="middle" class="lbl-b">reference</text><text x="900" y="193" text-anchor="middle" class="lbl-sm">cause table</text><text x="900" y="227" text-anchor="middle" class="lbl-sm">report format</text><text x="550" y="380" text-anchor="middle" class="lbl-g">a refusal is an answer; a guessed number is not</text>
   </svg>
-  <p class="recap fragment">Price the mistake, then pick the pair. Next: OpenTelemetry for Claude Code.</p>
   <div class="pageno">M4&middot;15</div>
 </section>
 
+<!-- ==== SLIDE 16 ==== -->
 <section class="divider">
-  <h2 class="t">OpenTelemetry for Claude Code</h2>
-  <p class="s">work you paid for and cannot see</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a contractor finishing a job and walking away without leaving an invoice or a timesheet.">
-    <image href="../img/decks/m4/contractor-no-paperwork.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
-  </svg>
+  <h2 class="t">Testing a Skill</h2>
+  <p class="s">the course&#x27;s first eval</p>
   <div class="pageno">M4&middot;16</div>
 </section>
 
+<!-- ==== SLIDE 17 ==== -->
 <section>
-  <h2 class="t">Every run spends, and then the evidence is gone</h2>
-  <p class="s">no invoice, no timesheet, no line items</p>
-  <svg viewBox="0 0 1100 350" role="img" aria-label="A finished green wall shows the good work. Beside it, three red dashed papers (invoice, timesheet, materials list) are crossed out, tagged you cannot see any of it. A band reads good work is not the same as accountable work.">
-    <!-- the finished wall -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="70" y="70" width="330" height="180" rx="8"/>
-    </g>
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="1.8">
-      <path d="M70,130 L400,130"/><path d="M70,190 L400,190"/>
-      <path d="M180,70 L180,130"/><path d="M290,130 L290,190"/><path d="M180,190 L180,250"/>
-    </g>
-    <text x="235" y="290" text-anchor="middle" class="lbl-b">the finished wall</text>
-    <text x="235" y="316" text-anchor="middle" class="lbl-g">the work is good, you can see it</text>
-    <!-- the missing paperwork -->
-    <g filter="url(#rough)" fill="var(--p-red)" stroke="#757575" stroke-width="2.2" stroke-dasharray="6 6">
-      <rect x="620" y="70" width="360" height="52" rx="9"/>
-      <rect x="620" y="134" width="360" height="52" rx="9"/>
-      <rect x="620" y="198" width="360" height="52" rx="9"/>
-    </g>
-    <text x="800" y="103" text-anchor="middle" class="lbl">invoice: what did it cost?</text>
-    <text x="800" y="167" text-anchor="middle" class="lbl">timesheet: how long, how many trips?</text>
-    <text x="800" y="231" text-anchor="middle" class="lbl">materials list: what did it use?</text>
-    <g filter="url(#rough)" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round">
-      <path d="M630,244 L972,76"/>
-    </g>
-    <text x="800" y="290" text-anchor="middle" class="lbl-g" fill="#c62828">you cannot see any of it</text>
-    <text x="550" y="330" text-anchor="middle" class="lbl-b">good work ≠ accountable work</text>
+  <h2 class="t">Three questions, three kinds of case</h2>
+  <p class="s">claude plugin eval</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Trigger cases, silent cases and planted faults, each with its own graders.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="320" height="250" rx="10"/></g><text x="200" y="149" text-anchor="middle" class="lbl-b">fires?</text><text x="200" y="183" text-anchor="middle" class="lbl-sm">5 phrasings</text><text x="200" y="217" text-anchor="middle" class="lbl-sm">Skill tool called</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="50" width="320" height="250" rx="10"/></g><text x="550" y="149" text-anchor="middle" class="lbl-b">stays quiet?</text><text x="550" y="183" text-anchor="middle" class="lbl-sm">3 other requests</text><text x="550" y="217" text-anchor="middle" class="lbl-sm">Skill called 0 times</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="50" width="320" height="250" rx="10"/></g><text x="900" y="149" text-anchor="middle" class="lbl-b">right answer?</text><text x="900" y="183" text-anchor="middle" class="lbl-sm">3 planted faults</text><text x="900" y="217" text-anchor="middle" class="lbl-sm">cause, format, number</text>
   </svg>
   <div class="pageno">M4&middot;17</div>
 </section>
 
+<!-- ==== SLIDE 18 ==== -->
 <section>
-  <h2 class="t">Analogy &mdash; OpenTelemetry is the diagnostic port</h2>
-  <p class="s">every vehicle exposes the same socket</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="An agent box exposes a labelled OTLP port. A standard reader-slash-collector plugs into it and receives standard readings (tokens, cost, and tool decisions), the software equivalent of a car's speed, fuel, and error codes.">
-    <!-- the agent -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="70" y="90" width="320" height="150" rx="13"/>
-    </g>
-    <text x="230" y="140" text-anchor="middle" class="lbl-b">Claude Code</text>
-    <text x="230" y="176" text-anchor="middle" class="lbl-g">emits about its own operation</text>
-    <!-- the port -->
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="388" y="148" width="70" height="34" rx="5"/>
-    </g>
-    <text x="423" y="210" text-anchor="middle" class="lbl-g">OTLP port</text>
-    <!-- cable to reader -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M458,165 C520,165 540,165 596,165" marker-end="url(#ah)"/>
-    </g>
-    <!-- the reader -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="3">
-      <rect x="610" y="90" width="410" height="150" rx="13"/>
-    </g>
-    <text x="815" y="128" text-anchor="middle" class="lbl-b">standard reader / collector</text>
-    <text x="815" y="166" text-anchor="middle" class="lbl">tokens · cost · each API request &amp; tool decision</text>
-    <text x="815" y="204" text-anchor="middle" class="lbl-g">= a car's speed · fuel · error codes</text>
-    <text x="550" y="292" text-anchor="middle" class="lbl-g">the same protocol your services already speak, no custom sensor rig per agent</text>
+  <h2 class="t">With and without</h2>
+  <p class="s">the baseline says what the skill adds</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="Recorded run: triggers 1 vs 0, silent 1 vs 1, faults 1 vs 0.33; the skill added the format and the number.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="40" width="330" height="110" rx="10"/></g><text x="205" y="86" text-anchor="middle" class="lbl-b">triggers</text><text x="205" y="120" text-anchor="middle" class="lbl-sm">1.00 vs 0.00</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="385" y="40" width="330" height="110" rx="10"/></g><text x="550" y="86" text-anchor="middle" class="lbl-b">silent</text><text x="550" y="120" text-anchor="middle" class="lbl-sm">1.00 vs 1.00</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="730" y="40" width="330" height="110" rx="10"/></g><text x="895" y="86" text-anchor="middle" class="lbl-b">faults</text><text x="895" y="120" text-anchor="middle" class="lbl-sm">1.00 vs 0.33</text><g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="160" y="200" width="780" height="130" rx="10"/></g><text x="550" y="256" text-anchor="middle" class="lbl-b">without the skill the cause was still right;</text><text x="550" y="290" text-anchor="middle" class="lbl-sm">the format and the number were not</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M895,155 L800,195" marker-end="url(#ah)"/></g>
   </svg>
   <div class="pageno">M4&middot;18</div>
 </section>
 
+<!-- ==== SLIDE 19 ==== -->
 <section>
-  <h2 class="t">Two environment variables turn it on</h2>
-  <p class="s">the agent emits, the collector receives</p>
-  <svg viewBox="0 0 1100 330" role="img" aria-label="A pipeline: a Claude Code session emits OTLP metrics and events to a local OpenTelemetry collector that receives and writes to a file, producing a durable, parseable telemetry artifact.">
-    <!-- session -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="50" y="96" width="250" height="120" rx="13"/>
-    </g>
-    <text x="175" y="146" text-anchor="middle" class="lbl-b">Claude Code</text>
-    <text x="175" y="180" text-anchor="middle" class="lbl-g">does the work</text>
-    <!-- hop 1 -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M305,156 C360,156 375,156 420,156" marker-end="url(#ah)"/>
-    </g>
-    <text x="362" y="134" text-anchor="middle" class="lbl-g">OTLP: metrics + events</text>
-    <!-- collector -->
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="430" y="96" width="250" height="120" rx="13"/>
-    </g>
-    <text x="555" y="140" text-anchor="middle" class="lbl-b">local OTel collector</text>
-    <text x="555" y="176" text-anchor="middle" class="lbl-g">receives · writes to file</text>
-    <!-- hop 2 -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M685,156 C740,156 755,156 800,156" marker-end="url(#ah)"/>
-    </g>
-    <!-- artifact -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="810" y="96" width="250" height="120" rx="13"/>
-    </g>
-    <text x="935" y="140" text-anchor="middle" class="lbl-b">telemetry artifact</text>
-    <text x="935" y="176" text-anchor="middle" class="lbl-g">durable · parseable</text>
-    <!-- env var note -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="5 5">
-      <rect x="330" y="256" width="440" height="46" rx="10"/>
-    </g>
-    <text x="550" y="285" text-anchor="middle" class="lbl-g">two env vars: <tspan class="lbl-b">enable flag</tspan> + exporter target</text>
+  <h2 class="t">The grader that caught it</h2>
+  <p class="s">skill fired, cause right, suite green?</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="On the learner path the number grader failed on all three faults because the script never ran; one sentence fixed it.">
+    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="50" width="320" height="200" rx="10"/></g><text x="200" y="141" text-anchor="middle" class="lbl-b">skill-fired</text><text x="200" y="175" text-anchor="middle" class="lbl-sm">pass</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="390" y="50" width="320" height="200" rx="10"/></g><text x="550" y="141" text-anchor="middle" class="lbl-b">cause-right</text><text x="550" y="175" text-anchor="middle" class="lbl-sm">pass</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.4"><rect x="740" y="50" width="320" height="200" rx="10"/></g><text x="900" y="141" text-anchor="middle" class="lbl-b">number-right</text><text x="900" y="175" text-anchor="middle" class="lbl-sm">fail, 3 of 3</text><text x="550" y="310" text-anchor="middle" class="lbl-b">&quot;not computed: Bash was denied&quot;</text><text x="550" y="360" text-anchor="middle" class="lbl-g">fix: run the script as a command of its own</text>
   </svg>
-  <p class="recap fragment">You cannot operate what you cannot see. Next: The Agent Run Ledger.</p>
   <div class="pageno">M4&middot;19</div>
 </section>
 
-<section class="divider">
-  <h2 class="t">The Agent Run Ledger</h2>
-  <p class="s">the invoice you build from the raw timesheet</p>
-  <svg viewBox="0 0 1600 900" role="img" aria-label="Illustration: a dense raw timesheet beside a short itemised invoice built from it.">
-    <image href="../img/decks/m4/timesheet-vs-invoice.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid meet"/>
+<!-- ==== SLIDE 20 ==== -->
+<section>
+  <h2 class="t">Evals and checkers</h2>
+  <p class="s">two different questions</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="An eval tests the skill; the outcome checker tests the result.">
+    <g filter="url(#rough)" fill="#fff2cc" stroke="#1e1e1e" stroke-width="2.4"><rect x="80" y="60" width="420" height="240" rx="10"/></g><text x="290" y="154" text-anchor="middle" class="lbl-b">eval</text><text x="290" y="188" text-anchor="middle" class="lbl-sm">does the skill behave?</text><text x="290" y="222" text-anchor="middle" class="lbl-sm">fires, quiet, right</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="600" y="60" width="420" height="240" rx="10"/></g><text x="810" y="154" text-anchor="middle" class="lbl-b">checker</text><text x="810" y="188" text-anchor="middle" class="lbl-sm">is the outcome there?</text><text x="810" y="222" text-anchor="middle" class="lbl-sm">reads the eval&#x27;s results</text>
   </svg>
   <div class="pageno">M4&middot;20</div>
 </section>
 
-<section>
-  <h2 class="t">The ledger is the invoice, not the timesheet</h2>
-  <p class="s">raw events in, one row per run out</p>
-  <svg viewBox="0 0 1100 350" role="img" aria-label="A gray raw-telemetry stream of events is rolled by an arrow into a green ledger-row invoice listing session, model and effort, tokens, cost, tool calls, approvals and denials, and human interventions, built from the real timesheet, not estimated.">
-    <!-- raw telemetry -->
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="6 6">
-      <rect x="50" y="80" width="250" height="180" rx="12"/>
-    </g>
-    <text x="175" y="116" text-anchor="middle" class="lbl-b">raw telemetry</text>
-    <text x="175" y="150" text-anchor="middle" class="lbl-g">a stream of events</text>
-    <text x="175" y="186" text-anchor="middle" class="lbl-sm">api_request · tool_result</text>
-    <text x="175" y="214" text-anchor="middle" class="lbl-sm">tool_decision · user_prompt</text>
-    <text x="175" y="246" text-anchor="middle" class="lbl-g">the timesheet</text>
-    <!-- arrow -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M305,170 C360,170 378,170 424,170" marker-end="url(#ah)"/>
-    </g>
-    <text x="366" y="150" text-anchor="middle" class="lbl-g">roll up</text>
-    <!-- the invoice -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="434" y="56" width="616" height="228" rx="13"/>
-    </g>
-    <text x="742" y="92" text-anchor="middle" class="lbl-b">one ledger row, the invoice</text>
-    <g class="lbl" text-anchor="start">
-      <text x="466" y="132">session</text>
-      <text x="466" y="166">model + effort</text>
-      <text x="466" y="200">input / output tokens</text>
-      <text x="466" y="234">estimated cost</text>
-    </g>
-    <g class="lbl" text-anchor="start">
-      <text x="760" y="132">tool calls + failures</text>
-      <text x="760" y="166">approvals / denials</text>
-      <text x="760" y="200">human interventions</text>
-      <text x="760" y="234">wall-clock duration</text>
-    </g>
-    <text x="742" y="316" text-anchor="middle" class="lbl-g">built from the real timesheet, <tspan class="lbl-b" fill="#2e7d32">not estimated</tspan></text>
-  </svg>
+<!-- ==== SLIDE 21 ==== -->
+<section class="divider">
+  <h2 class="t">Sharing as a Plugin</h2>
+  <p class="s">the skills pack, in one command</p>
   <div class="pageno">M4&middot;21</div>
 </section>
 
+<!-- ==== SLIDE 22 ==== -->
 <section>
-  <h2 class="t">From raw event to one row</h2>
-  <p class="s">the collector receives, the ledger summarises</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="A stream of raw telemetry events arrives at the collector and is reduced by the ledger script into a single summarised row for the run.">
-    <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="60" y="60" width="300" height="46" rx="8"/>
-      <rect x="60" y="120" width="300" height="46" rx="8"/>
-      <rect x="60" y="180" width="300" height="46" rx="8"/>
-      <rect x="60" y="240" width="300" height="46" rx="8"/>
-    </g>
-    <text x="210" y="92" text-anchor="middle" class="lbl-sm">api_request event</text>
-    <text x="210" y="152" text-anchor="middle" class="lbl-sm">tool_decision event</text>
-    <text x="210" y="212" text-anchor="middle" class="lbl-sm">api_request event</text>
-    <text x="210" y="272" text-anchor="middle" class="lbl-sm">&hellip; and more</text>
-    <text x="210" y="330" text-anchor="middle" class="lbl-g">the raw timesheet</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M376,176 L470,176" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="480" y="136" width="180" height="80" rx="12"/></g>
-    <text x="570" y="184" text-anchor="middle" class="lbl-b">ledger.py</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"><path d="M676,176 L770,176" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8"><rect x="780" y="126" width="260" height="100" rx="12"/></g>
-    <text x="910" y="170" text-anchor="middle" class="lbl-b">one run, one row</text>
-    <text x="910" y="204" text-anchor="middle" class="lbl-sm">model, tokens, cost, time</text>
-    <text x="550" y="378" text-anchor="middle" class="lbl-g">the invoice you can actually read</text>
+  <h2 class="t">Plugin and marketplace</h2>
+  <p class="s">skills/ is the northstar-ops plugin</p>
+  <svg viewBox="0 0 1100 420" role="img" aria-label="The marketplace lists the northstar-ops plugin in skills/, which holds house-rules and on-call-triage.">
+    <g filter="url(#rough)" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.4"><rect x="40" y="60" width="330" height="250" rx="10"/></g><text x="205" y="159" text-anchor="middle" class="lbl-b">marketplace.json</text><text x="205" y="193" text-anchor="middle" class="lbl-sm">northstar</text><text x="205" y="227" text-anchor="middle" class="lbl-sm">source: ./skills</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="430" y="60" width="300" height="250" rx="10"/></g><text x="580" y="176" text-anchor="middle" class="lbl-b">plugin.json</text><text x="580" y="210" text-anchor="middle" class="lbl-sm">northstar-ops 0.1.0</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="790" y="40" width="270" height="120" rx="10"/></g><text x="925" y="91" text-anchor="middle" class="lbl-b">house-rules</text><text x="925" y="125" text-anchor="middle" class="lbl-sm">Module 2</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.4"><rect x="790" y="200" width="270" height="120" rx="10"/></g><text x="925" y="251" text-anchor="middle" class="lbl-b">on-call-triage</text><text x="925" y="285" text-anchor="middle" class="lbl-sm">Module 4</text><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M375,185 L425,185" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M735,160 L785,110" marker-end="url(#ah)"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M735,210 L785,260" marker-end="url(#ah)"/></g><text x="550" y="380" text-anchor="middle" class="lbl-b">claude plugin install northstar-ops --marketplace ./</text>
   </svg>
   <div class="pageno">M4&middot;22</div>
 </section>
 
+<!-- ==== SLIDE 23 ==== -->
 <section>
-  <h2 class="t">What one real run actually cost</h2>
-  <p class="s">the fields, with numbers from the lab</p>
-  <svg viewBox="0 0 1100 420" role="img" aria-label="One ledger row from the lab showing the model, the effort, the input and output tokens, the cached tokens, the cost in dollars and the duration in milliseconds.">
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8"><rect x="60" y="40" width="980" height="300" rx="14"/></g>
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.2"><rect x="60" y="40" width="980" height="52" rx="14"/></g>
-    <text x="90" y="76" class="lbl-b">one row of the ledger</text>
-    <text x="100" y="134" class="lbl">model: claude-sonnet-5 &nbsp;&middot;&nbsp; effort: high</text>
-    <text x="100" y="184" class="lbl">output_tokens: 406 &nbsp;&middot;&nbsp; cache_read: 142,675</text>
-    <text x="100" y="234" class="lbl">duration_ms: 8,832</text>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="80" y="258" width="420" height="60" rx="10"/></g>
-    <text x="290" y="296" text-anchor="middle" class="lbl-b">cost_usd: 0.20794</text>
-    <text x="780" y="296" text-anchor="middle" class="lbl-g">one question, priced to five decimal places</text>
-    <text x="550" y="396" text-anchor="middle" class="lbl-g">this row is what a budget, an alert and a regression check all read</text>
+  <h2 class="t">Summary</h2>
+  <svg viewBox="0 0 1100 400" role="img" aria-label="Six summary points.">
+    <text x="110" y="60" text-anchor="start" class="lbl">1  without a skill: right cause, a new procedure every run</text><text x="110" y="120" text-anchor="start" class="lbl">2  the description decides when a skill is used</text><text x="110" y="180" text-anchor="start" class="lbl">3  facts in CLAUDE.md, rules that hold, procedures in skills</text><text x="110" y="240" text-anchor="start" class="lbl">4  one right answer: a script; judgment: the steps</text><text x="110" y="300" text-anchor="start" class="lbl">5  test fires, quiet and right, with a baseline</text><text x="110" y="360" text-anchor="start" class="lbl">6  share the pack as a versioned plugin</text>
   </svg>
-  <p class="recap fragment">A row per run is what makes cost operable. Next: Budgets and Regression.</p>
   <div class="pageno">M4&middot;23</div>
 </section>
 
-<section class="divider">
-  <h2 class="t">Budgets and Regression</h2>
-  <p class="s">turning the ledger into a control</p>
-  <svg viewBox="0 0 1200 440" role="img" aria-label="The ledger feeds three controls: a per-run budget, an alert when spending drifts, and a regression check that compares this run against the last known good one.">
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.8"><rect x="60" y="160" width="280" height="110" rx="12"/></g>
-    <text x="200" y="225" text-anchor="middle" class="lbl-b">the ledger</text>
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round">
-      <path d="M346,190 L470,100" marker-end="url(#ah)"/>
-      <path d="M346,215 L470,215" marker-end="url(#ah)"/>
-      <path d="M346,240 L470,330" marker-end="url(#ah)"/>
-    </g>
-    <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6">
-      <rect x="480" y="50" width="380" height="100" rx="12"/>
-      <rect x="480" y="165" width="380" height="100" rx="12"/>
-      <rect x="480" y="280" width="380" height="100" rx="12"/>
-    </g>
-    <text x="670" y="110" text-anchor="middle" class="lbl">a per-run budget</text>
-    <text x="670" y="225" text-anchor="middle" class="lbl">an alert on drift</text>
-    <text x="670" y="340" text-anchor="middle" class="lbl">a regression check</text>
+<!-- ==== SLIDE 24 ==== -->
+<section>
+  <h2 class="t">What you will do as part of the lab</h2>
+  <p class="s">the project, about 30 minutes</p>
+  <svg viewBox="0 0 1430 260" role="img" aria-label="Six cards: same alert, silent, write, eval, again, pack.">
+    <g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="30" y="70" width="210" height="130" rx="10"/></g><text x="135" y="126" text-anchor="middle" class="lbl-b">Same alert</text><text x="135" y="160" text-anchor="middle" class="lbl-sm">3 runs, no skill</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="260" y="70" width="210" height="130" rx="10"/></g><text x="365" y="126" text-anchor="middle" class="lbl-b">Silent</text><text x="365" y="160" text-anchor="middle" class="lbl-sm">a draft that never fires</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="490" y="70" width="210" height="130" rx="10"/></g><text x="595" y="126" text-anchor="middle" class="lbl-b">Write</text><text x="595" y="160" text-anchor="middle" class="lbl-sm">steps + script</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="720" y="70" width="210" height="130" rx="10"/></g><text x="825" y="126" text-anchor="middle" class="lbl-b">Eval</text><text x="825" y="160" text-anchor="middle" class="lbl-sm">with and without</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="950" y="70" width="210" height="130" rx="10"/></g><text x="1055" y="126" text-anchor="middle" class="lbl-b">Again</text><text x="1055" y="160" text-anchor="middle" class="lbl-sm">3 runs, with it</text></g><g class="fragment"><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.4"><rect x="1180" y="70" width="210" height="130" rx="10"/></g><text x="1285" y="126" text-anchor="middle" class="lbl-b">Pack</text><text x="1285" y="160" text-anchor="middle" class="lbl-sm">plugin, one install</text></g>
   </svg>
   <div class="pageno">M4&middot;24</div>
 </section>
-
-<section>
-  <h2 class="t">Three controls fall out of one ledger</h2>
-  <p class="s">budget, alert, regression check</p>
-  <svg viewBox="0 0 1100 340" role="img" aria-label="Three numbered rows: a per-role budget ceiling, an orange spend alert flagging any run over N tokens, and a blue model regression check where a task that cost ten cents now costs a dollar, with the ledger as the baseline that makes the drift visible.">
-    <!-- row 1 -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-      <circle cx="105" cy="72" r="30"/>
-    </g>
-    <text x="105" y="82" text-anchor="middle" class="num">1</text>
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="160" y="40" width="880" height="66" rx="11"/>
-    </g>
-    <text x="185" y="72" text-anchor="start" class="lbl-b">per-role budget</text>
-    <text x="185" y="96" text-anchor="start" class="lbl-g">a token/cost ceiling per role: a summarizer that suddenly costs like a reviewer is wrong</text>
-    <!-- row 2 -->
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.4">
-      <circle cx="105" cy="168" r="30"/>
-    </g>
-    <text x="105" y="178" text-anchor="middle" class="num">2</text>
-    <g filter="url(#rough)" fill="var(--p-orange)" stroke="#1e1e1e" stroke-width="2.4">
-      <rect x="160" y="136" width="880" height="66" rx="11"/>
-    </g>
-    <text x="185" y="168" text-anchor="start" class="lbl-b">spend alert</text>
-    <text x="185" y="192" text-anchor="start" class="lbl-g">flag any single run over N tokens: catch the runaway before it becomes a bill</text>
-    <!-- row 3 -->
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="2.4">
-      <circle cx="105" cy="264" r="30"/>
-    </g>
-    <text x="105" y="274" text-anchor="middle" class="num">3</text>
-    <g filter="url(#rough)" fill="var(--p-blue)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="160" y="232" width="880" height="66" rx="11"/>
-    </g>
-    <text x="185" y="264" text-anchor="start" class="lbl-b">model regression check: the sharpest</text>
-    <text x="185" y="288" text-anchor="start" class="lbl-g">a task that cost $0.10 last week now costs $1.00 → something changed · the ledger is the baseline</text>
-    <text x="550" y="330" text-anchor="middle" class="lbl-g">diagnose → change → verify from M1, applied to cost</text>
-  </svg>
-  <div class="pageno">M4&middot;25</div>
-</section>
-
-<section>
-  <h2 class="t">A per-run budget is a cost SLO</h2>
-  <p class="s">you already run SLOs on everything else</p>
-  <svg viewBox="0 0 1100 330" role="img" aria-label="A familiar green service SLO (a latency and error budget with an alarm) maps across to a purple agent cost SLO, a token budget per run with an alarm. A band reads the agent gets operated on like any system you run.">
-    <!-- service SLO -->
-    <g filter="url(#rough)" fill="var(--p-green)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="60" y="80" width="380" height="150" rx="13"/>
-    </g>
-    <text x="250" y="122" text-anchor="middle" class="lbl-b">service SLO</text>
-    <text x="250" y="160" text-anchor="middle" class="lbl">latency / error budget</text>
-    <text x="250" y="196" text-anchor="middle" class="lbl-g">+ alarm when spent too fast</text>
-    <!-- map arrow -->
-    <g fill="none" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round">
-      <path d="M445,155 C520,155 540,155 606,155" marker-end="url(#ah)"/>
-    </g>
-    <text x="525" y="134" text-anchor="middle" class="lbl-g">same contract</text>
-    <!-- agent cost SLO -->
-    <g filter="url(#rough)" fill="var(--p-purple)" stroke="#1e1e1e" stroke-width="3">
-      <rect x="620" y="80" width="400" height="150" rx="13"/>
-    </g>
-    <text x="820" y="122" text-anchor="middle" class="lbl-b">agent cost SLO</text>
-    <text x="820" y="160" text-anchor="middle" class="lbl">token budget per run</text>
-    <text x="820" y="196" text-anchor="middle" class="lbl-g">+ alarm when breached</text>
-    <!-- band -->
-    <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-dasharray="9 7">
-      <rect x="230" y="266" width="640" height="44" rx="10"/>
-    </g>
-    <text x="550" y="294" text-anchor="middle" class="lbl-g">the agent is a system you operate now, <tspan class="lbl-b">so it gets operated on like one</tspan></text>
-  </svg>
-  <div class="pageno">M4&middot;26</div>
-</section>
-
-<section>
-  <h2 class="t">The budget check is a script with an exit code</h2>
-  <p class="s">a gate CI can fail on, not a dashboard</p>
-  <svg viewBox="0 0 1100 400" role="img" aria-label="The budget check script returns exit code zero when a run is within budget and a non-zero code when it is over budget or the input is missing, so a pipeline can fail on it.">
-    <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="60" y="150" width="330" height="100" rx="12"/></g>
-    <text x="225" y="210" text-anchor="middle" class="lbl-b">budget-check.sh</text>
-    <g fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"><path d="M396,175 L520,110" marker-end="url(#ah)"/></g>
-    <g fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"><path d="M396,225 L520,290" marker-end="url(#ah)"/></g>
-    <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="530" y="60" width="500" height="100" rx="12"/></g>
-    <text x="780" y="102" text-anchor="middle" class="lbl-b">within budget &rarr; exit 0</text>
-    <text x="780" y="136" text-anchor="middle" class="lbl-g">the pipeline carries on</text>
-    <g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="530" y="240" width="500" height="100" rx="12"/></g>
-    <text x="780" y="282" text-anchor="middle" class="lbl-b">over budget &rarr; non-zero</text>
-    <text x="780" y="316" text-anchor="middle" class="lbl-g">and a missing file fails too, not passes</text>
-  </svg>
-  <p class="recap fragment">Fail closed on cost, the same as on correctness. Next: what you carry into the lab.</p>
-  <div class="pageno">M4&middot;27</div>
-</section>
-
-<section>
-  <h2 class="t">What you carry into the lab</h2>
-  <p class="s">five habits that keep spend visible</p>
-  <svg viewBox="0 0 1100 440" role="img" aria-label="Five numbered rows: staff the task by failure cost, treat effort as a second dial, turn on telemetry, keep one ledger row per run, and gate on the budget.">
-    <g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2">
-      <circle cx="140" cy="60" r="26"/><circle cx="140" cy="150" r="26"/><circle cx="140" cy="240" r="26"/><circle cx="140" cy="330" r="26"/><circle cx="140" cy="420" r="26"/>
-    </g>
-    <text x="140" y="70" text-anchor="middle" class="lbl-b">1</text>
-    <text x="140" y="160" text-anchor="middle" class="lbl-b">2</text>
-    <text x="140" y="250" text-anchor="middle" class="lbl-b">3</text>
-    <text x="140" y="340" text-anchor="middle" class="lbl-b">4</text>
-    <text x="140" y="430" text-anchor="middle" class="lbl-b">5</text>
-    <text x="200" y="70" class="lbl-b">staff the task by what a wrong answer costs</text>
-    <text x="200" y="160" class="lbl-b">effort is a second dial, not a synonym for better</text>
-    <text x="200" y="250" class="lbl-b">turn telemetry on before you need the evidence</text>
-    <text x="200" y="340" class="lbl-b">one ledger row per run, priced and timed</text>
-    <text x="200" y="430" class="lbl-b">gate on the budget with an exit code</text>
-  </svg>
-  <div class="pageno">M4&middot;28</div>
-</section>
-
-<section>
-  <h2 class="t">What you will do as part of the lab</h2>
-  <p class="s">six steps, about an hour</p>
-  <svg viewBox="0 0 1430 220" role="img" aria-label="Six lab steps revealed one at a time: have Claude write the collector config, export a run and read the raw event, build the agent run ledger, compare two models on the same task, compare effort levels, and gate the run on a budget with an exit code.">
-    <g class="fragment" data-fragment-index="1" transform="translate(30,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.2"><rect x="44" y="24" width="52" height="64" rx="6"/></g><g fill="none" stroke="#757575" stroke-width="2"><path d="M56,44 L84,44"/><path d="M56,58 L84,58"/><path d="M56,72 L76,72"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">write the collector</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">Claude drafts it</text>
-    </g>
-    <g class="fragment" data-fragment-index="2" transform="translate(275,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.2"><rect x="30" y="28" width="80" height="48" rx="10"/></g><g fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="round"><path d="M50,76 L46,94 L66,76"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">export a run</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">read the raw event</text>
-    </g>
-    <g class="fragment" data-fragment-index="3" transform="translate(520,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.2"><rect x="26" y="30" width="88" height="18" rx="3"/><rect x="26" y="52" width="88" height="18" rx="3"/><rect x="26" y="74" width="88" height="18" rx="3"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">build the ledger</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">one row per run</text>
-    </g>
-    <g class="fragment" data-fragment-index="4" transform="translate(765,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"><path d="M70,24 L70,92"/><path d="M30,44 L110,44"/><circle cx="34" cy="66" r="14"/><circle cx="106" cy="72" r="14"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">compare models</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">same task, both</text>
-    </g>
-    <g class="fragment" data-fragment-index="5" transform="translate(1010,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.2"><path d="M70,26 L106,86 L34,86 Z"/></g><text x="70" y="78" text-anchor="middle" class="lbl-b">!</text>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">compare effort</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">be ready to be wrong</text>
-    </g>
-    <g class="fragment" data-fragment-index="6" transform="translate(1255,0)">
-      <g filter="url(#rough)" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="8 7"><rect x="0" y="10" width="140" height="100" rx="10"/></g>
-      <g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.2"><circle cx="70" cy="56" r="32"/></g><g fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linecap="round"><path d="M54,58 L66,70 L88,42"/></g>
-      <text x="70" y="150" text-anchor="middle" class="lbl-b">gate on budget</text>
-      <text x="70" y="182" text-anchor="middle" class="lbl-sm">exit 0 or fail</text>
-    </g>
-  </svg>
-  <div class="pageno">M4&middot;29</div>
-</section>
-
-
-
-
-
-
 
 </div></div>
 
