@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agentic DevOps with Claude — Module 9: Observability and SLOs with an Agent</title>
+<title>Agentic DevOps with Claude — Module 9: Instrumentation and Observability with Agents</title>
 
 <!-- ============================================================
      CourseSmith whiteboard deck skeleton (self-contained).
      Style contract: templates/deck/whiteboard-style-guide.md
-     Tokens: Agentic DevOps with Claude 9 Observability and SLOs with an Agent
+     Tokens: Agentic DevOps with Claude 9 Instrumentation and Observability with Agents
               M9 (e.g. M1)
      Zero external requests: reveal.js 5.x runtime + Patrick Hand
      woff2 are inlined below. Keep it that way.
@@ -144,7 +144,7 @@ footer, header, hgroup, main, menu, nav, section {
 
 <section>
   <p class="kicker">MODULE 9</p>
-  <h2 class="t" style="font-size:1.75em">Observability and SLOs with an Agent</h2>
+  <h2 class="t" style="font-size:1.75em">Instrumentation and Observability with Agents</h2>
   <p class="s">when should the on-call engineer be paged?</p>
   <svg viewBox="0 0 1200 390" role="img" aria-label="A chain from the code, read by the agent, to metrics counted per route, to the SLI for one user action, to the SLO, a budget of failures, to a page with two windows. Two red boxes below: a blind objective, quiet while the service fails, and a guessed threshold, tied to no budget. A green line: cause the failure, and watch it page."><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.8"><rect x="20" y="40" width="200" height="110" rx="12"/></g><text x="120" y="89" text-anchor="middle" class="lbl-b">the code</text><text x="120" y="117" text-anchor="middle" class="lbl-sm">read by the agent</text><path d="M226,95 L252,95" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.8"><rect x="260" y="40" width="200" height="110" rx="12"/></g><text x="360" y="89" text-anchor="middle" class="lbl-b">metrics</text><text x="360" y="117" text-anchor="middle" class="lbl-sm">counted per route</text><path d="M466,95 L492,95" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.8"><rect x="500" y="40" width="200" height="110" rx="12"/></g><text x="600" y="89" text-anchor="middle" class="lbl-b">the SLI</text><text x="600" y="117" text-anchor="middle" class="lbl-sm">one user action</text><path d="M706,95 L732,95" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.8"><rect x="740" y="40" width="200" height="110" rx="12"/></g><text x="840" y="89" text-anchor="middle" class="lbl-b">the SLO</text><text x="840" y="117" text-anchor="middle" class="lbl-sm">a budget of failures</text><path d="M946,95 L972,95" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah)"/><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.8"><rect x="980" y="40" width="200" height="110" rx="12"/></g><text x="1080" y="89" text-anchor="middle" class="lbl-b">a page</text><text x="1080" y="117" text-anchor="middle" class="lbl-sm">two windows</text><g class="fragment" data-fragment-index="1"><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="100" y="210" width="460" height="100" rx="12"/></g><text x="330" y="254" text-anchor="middle" class="lbl-b">a blind objective</text><text x="330" y="282" text-anchor="middle" class="lbl-sm">quiet while the service fails</text></g><g class="fragment" data-fragment-index="2"><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.8"><rect x="640" y="210" width="460" height="100" rx="12"/></g><text x="870" y="254" text-anchor="middle" class="lbl-b">a guessed threshold</text><text x="870" y="282" text-anchor="middle" class="lbl-sm">tied to no budget</text></g><g class="fragment" data-fragment-index="3"><text x="600" y="370" text-anchor="middle" class="lbl-b" style="fill:#2e7d32">cause the failure, and watch it page</text></g></svg>
   <p class="credit"><b>Gourav Shah</b> &nbsp;·&nbsp; Agentix Academy by School of DevOps &nbsp;·&nbsp; Lesson + Project + Quiz</p>
